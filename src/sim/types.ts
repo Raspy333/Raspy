@@ -21,6 +21,11 @@ export const ALL_CLASSES: PlayerClass[] = [
 ];
 export type ResourceType = 'rage' | 'mana' | 'energy';
 
+// The two Ashen Coliseum arena maps. Defined here (the shared type home) so the
+// SimEvent union and IWorld can name it without importing data.ts. The slot→map
+// assignment and display names live in sim/data.ts.
+export type ArenaMap = 'coliseum' | 'labyrinth';
+
 export interface Vec3 {
   x: number;
   y: number;
@@ -286,7 +291,7 @@ export interface DungeonDef {
   entry: { x: number; z: number }; // player arrival point (instance-local)
   exitOffset: { x: number; z: number }; // exit portal (instance-local)
   spawns: DungeonSpawn[];
-  interior: 'crypt' | 'sanctum'; // renderer + collider interior builder key
+  interior: 'crypt' | 'sanctum' | 'temple'; // renderer + collider interior builder key
   suggestedPlayers: number;
   enterText: string;
   leaveText: string;
@@ -318,6 +323,24 @@ export interface BuildingDef {
   rot: number;
 }
 
+// A single placed piece of the KayKit Medieval Hexagon kit (Mog's Castle):
+// keep, towers, curtain walls, gatehouse, service buildings, banners, clutter.
+// `model` names a hexagon asset registered in the renderer's PROP_ASSET_DEFS;
+// w/d/h are the world-space size the renderer scales the model to, and the
+// footprint the collider blocks against. `collide` picks the collider shape
+// ('none' for walkable clutter and the gate arch).
+export interface CastlePieceDef {
+  model: string;
+  x: number;
+  z: number;
+  rot: number;
+  w: number;
+  d: number;
+  h: number;
+  collide?: 'obb' | 'circle' | 'none';
+  cr?: number; // circle-collider radius override (defaults to max(w,d)/2)
+}
+
 // Static prop placement per zone — the renderer builds meshes from these and
 // the collider grid blocks movement against them, so they must stay in sync.
 export interface ZonePropsDef {
@@ -333,12 +356,13 @@ export interface ZonePropsDef {
   ruinRings: { x: number; z: number; ringR: number; columns: number }[];
   fences: { x1: number; z1: number; x2: number; z2: number }[];
   graveyards: { x: number; z: number }[]; // 6-headstone cluster anchor
+  castle?: CastlePieceDef[]; // KayKit hexagon castle pieces (Mog's Castle)
 }
 
 export function emptyZoneProps(): ZonePropsDef {
   return {
     buildings: [], wells: [], stalls: [], mines: [], docks: [], tents: [],
-    crates: [], campfires: [], mudHuts: [], ruinRings: [], fences: [], graveyards: [],
+    crates: [], campfires: [], mudHuts: [], ruinRings: [], fences: [], graveyards: [], castle: [],
   };
 }
 
@@ -537,10 +561,15 @@ export type SimEvent = { pid?: number } & (
   // Ashen Coliseum 1v1 arena: queue state, match lifecycle, and rating result
   | { type: 'arenaQueued'; position: number }
   | { type: 'arenaUnqueued' }
-  | { type: 'arenaFound'; oppName: string; oppClass: PlayerClass; oppLevel: number }
+  | { type: 'arenaFound'; oppName: string; oppClass: PlayerClass; oppLevel: number; map: ArenaMap; mapName: string }
   | { type: 'arenaCountdown'; seconds: number }
   | { type: 'arenaStart' }
-  | { type: 'arenaEnd'; won: boolean; draw: boolean; oppName: string; ratingBefore: number; ratingAfter: number }
+  // the optional side-bet locked in at the end of the wager window; pot is the
+  // whole purse (both stakes), stake is each fighter's matched contribution
+  | { type: 'arenaWagerLocked'; pot: number; stake: number }
+  // goldDelta is this player's net copper from the wager: +stake won, -stake
+  // lost, 0 for a draw (refunded) or an unwagered bout
+  | { type: 'arenaEnd'; won: boolean; draw: boolean; oppName: string; ratingBefore: number; ratingAfter: number; goldDelta: number }
   | { type: 'heal2'; sourceId: number; targetId: number; amount: number; crit: boolean; ability: string }
   // visual-only cue for the renderer: spell projectiles, dot ticks, aoe novas
   | { type: 'spellfx'; sourceId: number; targetId: number; school: string; fx: 'projectile' | 'tick' | 'nova' }
