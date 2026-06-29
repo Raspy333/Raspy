@@ -4,6 +4,7 @@ import { sanitizeRemovedZone1Content } from '../src/sim/removed_zone1_content';
 import type { CharacterState, MarketSave } from '../src/sim/sim';
 import type { ArenaFormat, PlayerClass } from '../src/sim/types';
 import { seedChatFilterDefaults } from './chat_filter_db';
+import { REALM_SCHEMA, seedDefaultRealm } from './realm_db';
 import type { ChatLogRow } from './chat_log';
 import { isUniqueViolation } from './http_util';
 import { OAUTH_SCHEMA } from './oauth_db';
@@ -428,9 +429,16 @@ export async function ensureSchema(): Promise<void> {
     await client.query(SCHEMA);
     await client.query(SOCIAL_SCHEMA);
     await client.query(OAUTH_SCHEMA);
+    // The realm registry (#475) depends on accounts(id), so it is applied after
+    // the core SCHEMA.
+    await client.query(REALM_SCHEMA);
     // Seed the chat-filter word lists + config on first boot only (idempotent).
     // Runs under the same advisory lock so concurrent realm boots don't race.
     await seedChatFilterDefaults(client);
+    // Register this process's env realm as an `active` registry row so the
+    // realm-list screen is DB-backed from the first request (idempotent,
+    // race-safe under the same lock).
+    await seedDefaultRealm(client);
     await client.query('COMMIT');
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {});
