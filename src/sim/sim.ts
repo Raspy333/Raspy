@@ -183,6 +183,7 @@ import {
 import { prestige as prestigeImpl, updateRested } from './progression/xp';
 import { advancePendingProjectiles, type PendingProjectile } from './projectile_travel';
 import { sanitizeRemovedZone1Content } from './removed_zone1_content';
+import { normalizeSimRates } from './rates';
 import { Rng } from './rng';
 import { persistedResource } from './serialize_resource';
 import { createSimContext, type SimContext, type SimContextHost } from './sim_context';
@@ -291,6 +292,7 @@ import {
   type PlayerClass,
   type QuestProgress,
   type QuestState,
+  type ResolvedSimConfig,
   RUN_SPEED,
   type SimConfig,
   type SimEvent,
@@ -812,7 +814,7 @@ function freshCounters(): RewardCounters {
 // isShamanShock/ignoresDamagePushback) live in combat/casting_lifecycle.ts (C4a).
 
 export class Sim {
-  cfg: Required<Omit<SimConfig, 'noPlayer'>>;
+  cfg: ResolvedSimConfig;
   rng: Rng;
   time = 0;
   tickCount = 0;
@@ -903,6 +905,7 @@ export class Sim {
       playerName: cfg.playerName ?? 'Adventurer',
       devCommands: this.devCommands,
       lockoutNowMs: cfg.lockoutNowMs ?? (() => Math.floor(this.time * 1000)),
+      rates: normalizeSimRates(cfg.rates),
     };
     this.rng = new Rng(cfg.seed);
     // S0b seam: the shared SimContext every extracted slice routes through. Built
