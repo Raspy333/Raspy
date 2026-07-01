@@ -65,6 +65,7 @@ export const GATHERING_PROFESSION_IDS: GatheringProfessionId[] = ['mining', 'log
 // exact patterns/measurements; Cross-cutting: crafts that touch every other craft's
 // output). Flag any correction needed once the doc is reachable.
 
+
 export type CraftPole = 'Material' | 'Experimental' | 'Formal' | 'Cross-cutting';
 
 export interface CraftDef {
