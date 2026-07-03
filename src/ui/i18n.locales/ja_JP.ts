@@ -379,14 +379,17 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'game.hud.lowMana': 'マナ低下',
   'game.hud.lowEnergy': 'エネルギー低下',
   'game.talents.title': 'タレント',
+  'game.talents.choicesTab': '選択',
+  'game.talents.rowUnlockToast': '新しいタレント選択が解放されました!',
+  'game.talents.rowUnlocks': 'レベル{level}で解放',
   'game.talents.classTab': 'クラス',
   'game.talents.specTab': '専門化',
   'game.talents.available': '使用可能',
   'game.talents.spent': '使用済み',
   'game.talents.pointSource':
-    'レベル{first}から{cap}まで、レベルごとにタレントポイントを1獲得します。さらにポイントを得るにはレベルを上げてください。',
+    '選択行はレベル{first}から{cap}まで解放されます。解放済みの各行から1つ選びます。',
   'game.talents.apply': '変更を適用',
-  'game.talents.clear': 'ポイントをリセット',
+  'game.talents.clear': '選択をリセット',
   'game.talents.reset': 'リセット',
   'game.talents.chooseSpec': '専門化を選択',
   'game.talents.noSpec': '専門化未選択',
@@ -406,7 +409,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'game.talents.currentBuildHint':
     '保存ビルドを選び、現在を保存で更新します。エクスポートは選択したビルドを共有します。',
   'game.talents.createBuildHint':
-    '新規ビルドは現在のポイントを別ビルドとして保存します。インポートは共有文字列を貼り付けます。',
+    '新規ビルドは現在の選択を別ビルドとして保存します。インポートは共有文字列を貼り付けます。',
   'game.talents.buildHint': '保存ビルドを選び、現在を保存で更新するか、新規ビルドを作成します。',
   'game.talents.buildInvalid': 'このビルドはまだ有効ではありません。',
   'game.talents.selectBuildFirst': '削除する保存ビルドを選択してください。',
@@ -431,7 +434,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'game.talents.nothingStaged': '適用する変更はありません。',
   'game.talents.pickSpecFirst': 'このツリーを使うには専門化を選択してください。',
   'game.talents.unlockBanner': 'タレント解除!',
-  'game.talents.unlockHint': '最初のタレントポイントを獲得しました。Nでタレントを開きます。',
+  'game.talents.unlockHint': 'タレント選択が利用可能です。Nでタレントを開きます。',
   'game.talents.copy': 'コピー',
   'game.talents.close': '閉じる',
   'game.talents.cancel': 'キャンセル',
@@ -1163,6 +1166,7 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hud.errors.notEnoughMana': 'マナが足りません！',
   'hud.errors.notEnoughResource': '{resource}が足りません！',
   'hud.errors.notEnoughHealth': '体力が足りません。',
+  'hud.errors.nothingToConsume': '消費できる効果がありません。',
   'hud.errors.targetMustDodge': '対象が先に回避する必要があります。',
   'hud.errors.requiresCombo': 'その能力にはコンボポイントが必要です。',
   'hud.errors.requiresForm': '{form}フォームである必要があります。',
@@ -4141,20 +4145,20 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'guide.tag.solo': 'ソロ向き',
   'guide.talentsPage.heading': 'タレントとスペシャライゼーション',
   'guide.talentsPage.howBody':
-    'タレントはレベル10で解放され、上限まで上がる間ポイントを稼ぎ続けます。ポイントはクラスのタレントパネルで振り、複数の配分を保存してビルドを切り替えられます。',
+    '行はレベルに応じて解放され、専門化はレベル10で開きます。シグネチャ能力と熟達を見て専門化を選び、選択タブで解放済みの各行から1つずつ選びます。',
   'guide.talentsPage.howHeading': '仕組み',
   'guide.talentsPage.intro':
-    'タレントは、クラスを自分らしくするための手段です。任意で、寛容で、変更も簡単なので、恐れずに試せます。',
+    'タレントはクラスを自分らしくする仕組みです。任意で、やり直しやすく、簡単に変更できるので安心して試せます。',
   'guide.talentsPage.resetNote':
-    'タレントは戦闘の外であればいつでもリセットできるので、序盤の選択が落とし穴になることはありません。いろいろ試し、好みを見つけ、自由に考えを変えましょう。',
+    '戦闘中でなければいつでも選択をリセットできるため、序盤の選択が罠になることはありません。試して、好みを見つけ、自由に変えられます。',
   'guide.talentsPage.resetTitle': '決定的なものは何もない',
   'guide.talentsPage.shareNote':
-    '完成したビルドは短い共有コードにコピーして、フレンドに渡せます。受け取った相手は、自分のタレントパネルにそのまま貼り付けるだけで読み込めます。',
+    '完成したビルドは短い共有コードとしてコピーして友人に渡せます。友人は自分のタレントパネルに貼り付けて読み込めます。',
   'guide.talentsPage.specsBody':
-    'どのクラスにもいくつかのスペシャライゼーションがあり、それぞれに固有のロールと特徴的な軸があります。ここではそのすべての概要を示します。全アビリティはクラスを開いて確認してください。',
+    '各クラスには複数の専門化があり、それぞれ役割とシグネチャの方向性があります。ここで全体像を確認できます。完全なキットはクラスを開いて見てください。',
   'guide.talentsPage.specsHeading': 'クラス別のスペシャライゼーション',
   'guide.talentsPage.whatBody':
-    'レベルが上がると、アビリティやステータスへの小さく永続的な強化に振るタレントポイントを獲得します。これがクラスの感触を形作り、より高いダメージ、より硬い防御、より強い回復へと傾けていきます。',
+    'レベルが上がると、いくつかの選択肢を持つタレント行が解放されます。各選択はアビリティ、ステータス、道具立てに恒久的な強化を加え、戦闘でのクラスの感触を形作ります。',
   'guide.talentsPage.whatHeading': 'タレントの役割',
   'guide.toc.heading': 'このページの内容',
   'guide.wishPage.heading': '知っておきたかったこと',
@@ -5038,4 +5042,236 @@ export const ja_JP: Partial<Record<TranslationKey, string>> = {
   'hudChrome.dailyRewards.remainingMinutes': '{minutes}分',
   'hudChrome.dailyRewards.sol': '{amount} SOL',
   'hudChrome.dailyRewards.usd': '{amount} USD',
+  'entities.abilities.holy_shock.name': 'ホーリーショック',
+  'entities.abilities.holy_shock.description':
+    '聖なる力で味方を衝撃し、体力を{damage}回復します。（ホーリー特性のシグネチャ）',
+  'entities.abilities.holy_shield.name': 'ホーリーシールド',
+  'entities.abilities.holy_shield.description':
+    '10秒間、聖なる力で自分を守り、防御力を90上げ、近接攻撃者に12の聖属性ダメージを与えます。（プロテクション特性のシグネチャ）',
+  'entities.abilities.repentance.name': '悔悟',
+  'entities.abilities.repentance.description':
+    '敵を最大6秒間瞑想状態にします。ダメージを受けると効果は解除されます。（リトリビューション特性のシグネチャ）',
+  'entities.abilities.bestial_wrath.name': '野獣の怒り',
+  'entities.abilities.bestial_wrath.description':
+    '野獣の怒りに入り、15秒間攻撃力が55上がります。（ビーストマスタリー特性のシグネチャ）',
+  'entities.abilities.trueshot_aura.name': 'トゥルーショットオーラ',
+  'entities.abilities.trueshot_aura.description':
+    '近くの味方を鼓舞し、5分間攻撃力を35上げます。（マークスマンシップ特性のシグネチャ）',
+  'entities.abilities.wyvern_sting.name': 'ワイバーンスティング',
+  'entities.abilities.wyvern_sting.description':
+    '遠距離から敵を刺し、最大4秒間行動不能にします。ダメージを受けると効果は解除されます。（サバイバル特性のシグネチャ）',
+  'entities.abilities.arcane_power.name': 'アーケインパワー',
+  'entities.abilities.arcane_power.description':
+    '10秒間、呪文ダメージが20%、呪文ヘイストが10%上がります。（アーケイン特性のシグネチャ）',
+  'entities.abilities.combustion.name': 'コンバッション',
+  'entities.abilities.combustion.description':
+    '15秒間、呪文クリティカル率が50%上がります。（ファイア特性のシグネチャ）',
+  'entities.abilities.icy_veins.name': 'アイシーヴェインズ',
+  'entities.abilities.icy_veins.description':
+    '10秒間、呪文ヘイストが30%上がり、詠唱の中断と遅延を防ぎます。（フロスト特性のシグネチャ）',
+  'entities.abilities.cone_of_cold.name': 'コーンオブコールド',
+  'entities.abilities.cone_of_cold.description':
+    '近くの敵に冷気を浴びせ、{damage}のフロストダメージを与えます。（メイジタレント）',
+  'entities.abilities.cold_blood.name': 'コールドブラッド',
+  'entities.abilities.cold_blood.description':
+    '殺意を集中し、次の攻撃をクリティカルにします。（アサシネーション特性のシグネチャ）',
+  'entities.abilities.blade_flurry.name': 'ブレードフラリー',
+  'entities.abilities.blade_flurry.description':
+    '刃の連撃を放ち、12秒間攻撃速度を20%上げます。（コンバット特性のシグネチャ）',
+  'entities.abilities.hemorrhage.name': 'ヘモリッジ',
+  'entities.abilities.hemorrhage.description':
+    '敵を攻撃して武器ダメージに加え{damage}を与え、12秒間出血ダメージを与えます。コンボポイントを1得ます。（サブテリティ特性のシグネチャ）',
+  'entities.abilities.power_infusion.name': 'パワーインフュージョン',
+  'entities.abilities.power_infusion.description':
+    '味方に力を注ぎ、15秒間呪文力を28上げます。（ディシプリン特性のシグネチャ）',
+  'entities.abilities.holy_nova.name': 'ホーリーノヴァ',
+  'entities.abilities.holy_nova.description':
+    '聖なる光を爆発させ、近くの味方を{damage}回復し、近くの敵にダメージを与えます。（ホーリー特性のシグネチャ）',
+  'entities.abilities.shadowform.name': 'シャドウフォーム',
+  'entities.abilities.shadowform.description':
+    'シャドウフォームになり、戻るまで影の魔法を強化します。再び唱えると通常形態に戻ります。（シャドウ特性のシグネチャ）',
+  'entities.abilities.elemental_mastery.name': 'エレメンタルマスタリー',
+  'entities.abilities.elemental_mastery.description':
+    '元素の熟達を呼び、次の呪文を即時発動にします。（エレメンタル特性のシグネチャ）',
+  'entities.abilities.shamanistic_rage.name': 'シャーマニスティックレイジ',
+  'entities.abilities.shamanistic_rage.description':
+    'シャーマンの怒りを解放し、マナを160回復します。（エンハンスメント特性のシグネチャ）',
+  'entities.abilities.natures_swiftness.name': '自然の迅速さ',
+  'entities.abilities.natures_swiftness.description':
+    '自然に呼びかけ、次の呪文を即時発動にします。（レストレーション特性のシグネチャ）',
+  'entities.abilities.siphon_life.name': 'サイフォンライフ',
+  'entities.abilities.siphon_life.description':
+    '敵の生命を吸い取り、30秒間で{damage}のシャドウダメージを与え、与えたダメージ分あなたを回復します。（アフリクション特性のシグネチャ）',
+  'entities.abilities.fel_domination.name': 'フェルドミネーション',
+  'entities.abilities.fel_domination.description':
+    '邪悪な力を支配し、次の呪文を即時発動にします。（デモノロジー特性のシグネチャ）',
+  'entities.abilities.conflagrate.name': 'コンフラグレート',
+  'entities.abilities.conflagrate.description':
+    '敵にかかったイモレートを消費して燃え上がらせ、{damage}のファイアダメージを与えます。（デストラクション特性のシグネチャ）',
+  'entities.abilities.moonkin_form.name': 'ムーンキンフォーム',
+  'entities.abilities.moonkin_form.description':
+    'ムーンキンフォームになり、戻るまで呪文詠唱を強化します。再び唱えると通常形態に戻ります。（バランス特性のシグネチャ）',
+  'entities.abilities.feral_charge.name': 'フェラルチャージ',
+  'entities.abilities.feral_charge.description':
+    '敵に突撃し、1秒間足止めします。射程8-25ヤード。（フェラル特性のシグネチャ）',
+  'entities.abilities.swiftmend.name': 'スウィフトメンド',
+  'entities.abilities.swiftmend.description':
+    '味方にかかった継続回復効果を消費し、体力を{damage}回復します。（レストレーション特性のシグネチャ）',
+  'entities.abilities.heroic_leap.name': 'ヒロイックリープ',
+  'entities.abilities.heroic_leap.description':
+    '対象地点へ跳躍し、周囲の敵に {damage} の物理ダメージを与えます。（ウォリアーのタレント）',
+  'entities.abilities.pummel.name': 'パメル',
+  'entities.abilities.pummel.description':
+    '呪文の詠唱を中断し、4秒間その系統の呪文を唱えられなくします。（ウォリアーのタレント）',
+  'entities.abilities.shield_wall.name': 'シールドウォール',
+  'entities.abilities.shield_wall.description':
+    '盾を構え、10秒間アーマーを大きく増加させます。（ウォリアーのタレント）',
+  'entities.abilities.last_stand.name': 'ラストスタンド',
+  'entities.abilities.last_stand.description':
+    '15秒間一時的にスタミナを増加させ、最大体力を増やします。（ウォリアーのタレント）',
+  'entities.abilities.bladestorm.name': 'ブレードストーム',
+  'entities.abilities.bladestorm.description':
+    '鋼の嵐となり、毎秒周囲の敵に {damage} のダメージを与えます。（ウォリアーのタレント）',
+  'entities.abilities.avatar.name': 'アバター',
+  'entities.abilities.avatar.description':
+    '巨像に変身し、20秒間攻撃力を増加させます。（ウォリアーのタレント）',
+  'entities.abilities.rallying_cry.name': 'ラリイングクライ',
+  'entities.abilities.rallying_cry.description':
+    'ラリイングクライを放ち、10秒間周囲の味方の攻撃力を増加させます。（ウォリアーのタレント）',
+  'entities.abilities.counterspell.name': 'カウンタースペル',
+  'entities.abilities.counterspell.description':
+    '敵の呪文詠唱を妨害し、6秒間その系統の呪文を唱えられなくします。（メイジのタレント）',
+  'entities.abilities.ice_lance.name': 'アイスランス',
+  'entities.abilities.ice_lance.description':
+    '氷の破片を投げ、{damage} のフロストダメージを与えます。移動不能の対象には3倍のダメージを与えます。',
+  'entities.abilities.presence_of_mind.name': 'プレゼンスオブマインド',
+  'entities.abilities.presence_of_mind.description':
+    '次の詠唱時間のある呪文を即時発動にします。60秒間持続します。（メイジのタレント）',
+  'entities.abilities.blink.name': 'ブリンク',
+  'entities.abilities.blink.description':
+    '15メートル前方へ瞬間移動し、移動不能効果を解除します。（メイジのタレント）',
+  'entities.abilities.ice_block.name': 'アイスブロック',
+  'entities.abilities.ice_block.description':
+    '氷に身を包み、8秒間大量のダメージを吸収します。（メイジのタレント）',
+  'entities.abilities.deep_freeze.name': 'ディープフリーズ',
+  'entities.abilities.deep_freeze.description':
+    '対象を深く凍結させ、{damage} のフロストダメージを与えて4秒間スタンさせます。（メイジのタレント）',
+  'entities.abilities.meteor.name': 'メテオ',
+  'entities.abilities.meteor.description':
+    '対象地点に隕石を落とし、{damage} の火炎ダメージを与えて地面を燃やします。（メイジのタレント）',
+  'entities.abilities.evocation.name': 'エヴォケーション',
+  'entities.abilities.evocation.description': 'マナを急速に回復します。（メイジのタレント）',
+  'entities.abilities.rebuke.name': '叱責',
+  'entities.abilities.rebuke.description':
+    '詠唱を妨害し、同系統の呪文を 4 秒間使えなくします。（パラディンのタレント）',
+  'entities.abilities.crusader_strike.name': 'クルセイダー ストライク',
+  'entities.abilities.crusader_strike.description':
+    '対象を攻撃し、武器ダメージに加えて {damage} の聖なるダメージを与えます。（パラディンのタレント）',
+  'entities.abilities.holy_wrath.name': '聖なる怒り',
+  'entities.abilities.holy_wrath.description':
+    '聖なる力を解き放ち、近くの敵に {damage} のダメージを与えます。（パラディンのタレント）',
+  'entities.abilities.divine_shield.name': '神聖なる盾',
+  'entities.abilities.divine_shield.description':
+    '聖なる力で身を守り、8 秒間、大量のダメージを吸収します。（パラディンのタレント）',
+  'entities.abilities.avenging_wrath.name': '復讐の翼',
+  'entities.abilities.avenging_wrath.description':
+    '復讐の力を呼び、20 秒間、攻撃力と呪文力を高めます。（パラディンのタレント）',
+  'entities.abilities.hammer_of_wrath.name': '怒りの槌',
+  'entities.abilities.hammer_of_wrath.description':
+    '負傷した敵に聖なる槌を投げつけ、{damage} の神聖ダメージを与えます。体力が20%未満の対象にのみ使用できます。（パラディンのタレント）',
+  'entities.abilities.counter_shot.name': '反撃射撃',
+  'entities.abilities.counter_shot.description':
+    '詠唱を妨害し、同系統の呪文を 4 秒間使えなくします。（ハンターのタレント）',
+  'entities.abilities.frost_trap.name': '氷霜の罠',
+  'entities.abilities.frost_trap.description':
+    '指定地点の敵を凍らせ、3 秒間足止めします。（ハンターのタレント）',
+  'entities.abilities.mend_pet.name': 'ペット治療',
+  'entities.abilities.mend_pet.description':
+    '味方対象を 15 秒かけて {damage} 回復します。（ハンターのタレント）',
+  'entities.abilities.multi_shot.name': '複数射撃',
+  'entities.abilities.multi_shot.description':
+    '複数の矢弾を放ち、近くの敵に {damage} のダメージを与えます。（ハンターのタレント）',
+  'entities.abilities.deterrence.name': '抑止',
+  'entities.abilities.deterrence.description':
+    '10 秒間、回避率を 50% 高めます。（ハンターのタレント）',
+  'entities.abilities.aspect_of_the_wild.name': '野性の相',
+  'entities.abilities.aspect_of_the_wild.description':
+    '野性の力で近くの味方を鼓舞し、5 分間、攻撃力を高めます。（ハンターのタレント）',
+  'entities.abilities.kick.name': 'キック',
+  'entities.abilities.kick.description':
+    '詠唱を妨害し、同系統の呪文を 4 秒間使えなくします。（ローグのタレント）',
+  'entities.abilities.preparation.name': '準備',
+  'entities.abilities.preparation.description':
+    'スプリント、回避、消失のクールダウンを終わらせます。（ローグのタレント）',
+  'entities.abilities.ghostly_strike.name': '幽鬼の一撃',
+  'entities.abilities.ghostly_strike.description':
+    '敵を攻撃し、武器ダメージに加えて {damage} を与え、短時間回避を高めます。コンボポイントを 1 得ます。（ローグのタレント）',
+  'entities.abilities.cloak_of_shadows.name': '影の外套',
+  'entities.abilities.cloak_of_shadows.description':
+    '影で身を包み、5 秒間ダメージを吸収します。（ローグのタレント）',
+  'entities.abilities.shadowstep.name': '影歩き',
+  'entities.abilities.shadowstep.description': '影を通って対象へ移動します。（ローグのタレント）',
+  'entities.abilities.silence.name': '沈黙',
+  'entities.abilities.silence.description': '対象を 4 秒間沈黙させます。（プリーストのタレント）',
+  'entities.abilities.psychic_scream.name': '精神の叫び',
+  'entities.abilities.psychic_scream.description':
+    '近くの敵を最大 4 秒間恐怖させます。ダメージで解除されることがあります。（プリーストのタレント）',
+  'entities.abilities.inner_focus.name': '内なる集中',
+  'entities.abilities.inner_focus.description':
+    '次の呪文を無料にします。60 秒間持続します。（プリーストのタレント）',
+  'entities.abilities.desperate_prayer.name': '絶望の祈り',
+  'entities.abilities.desperate_prayer.description':
+    '即座に自分を {damage} 回復します。（プリーストのタレント）',
+  'entities.abilities.prayer_of_healing.name': '治癒の祈り',
+  'entities.abilities.prayer_of_healing.description':
+    '近くの味方を {damage} 回復します。（プリーストのタレント）',
+  'entities.abilities.mind_sear.name': '精神焼灼',
+  'entities.abilities.mind_sear.description':
+    '対象地点にシャドウエネルギーを集中し、付近の敵に毎秒 {damage} のダメージを与えます。（プリーストのタレント）',
+  'entities.abilities.earthbind.name': '大地の束縛',
+  'entities.abilities.earthbind.description':
+    '近くの敵を大地に縛り、2 秒間移動不能にします。（シャーマンのタレント）',
+  'entities.abilities.healing_stream.name': '癒やしの流れ',
+  'entities.abilities.healing_stream.description':
+    '12 秒かけて味方対象の体力を回復します。（シャーマンのタレント）',
+  'entities.abilities.chain_lightning.name': '連鎖稲妻',
+  'entities.abilities.chain_lightning.description':
+    '対象地点に稲妻を放ち、近くの敵に {damage} のダメージを与えます。（シャーマンのタレント）',
+  'entities.abilities.bloodlust.name': '血の渇望',
+  'entities.abilities.bloodlust.description':
+    '近くの味方を狂熱させ、15 秒間攻撃速度を上げます。（シャーマンのタレント）',
+  'entities.abilities.spell_lock.name': '呪文封じ',
+  'entities.abilities.spell_lock.description':
+    '詠唱を中断し、その系統の呪文を 5 秒間封じます。（ウォーロックのタレント）',
+  'entities.abilities.howl_of_terror.name': '恐怖の遠吠え',
+  'entities.abilities.howl_of_terror.description':
+    '近くの敵を最大 3 秒間恐怖させます。ダメージで解除されることがあります。（ウォーロックのタレント）',
+  'entities.abilities.curse_of_exhaustion.name': '疲弊の呪い',
+  'entities.abilities.curse_of_exhaustion.description':
+    '対象を呪い、12 秒間移動速度を 30% 低下させます。（ウォーロックのタレント）',
+  'entities.abilities.death_coil.name': '死の螺旋',
+  'entities.abilities.death_coil.description':
+    '敵に {damage} の暗黒ダメージを与え、その後3秒間恐怖状態にします。この版では術者を回復しません。（ウォーロックのタレント）',
+  'entities.abilities.chaos_bolt.name': '混沌の矢',
+  'entities.abilities.chaos_bolt.description':
+    '混沌の炎の矢を放ち、{damage} の火炎ダメージを与えます。（ウォーロックのタレント）',
+  'entities.abilities.metamorphosis.name': '悪魔変身',
+  'entities.abilities.metamorphosis.description':
+    '悪魔の力をまとい、20 秒間防御力と攻撃力を高めます。（ウォーロックのタレント）',
+  'entities.abilities.skull_bash.name': '頭蓋砕き',
+  'entities.abilities.skull_bash.description':
+    '詠唱を中断し、その系統の呪文を 4 秒間封じます。（ドルイドのタレント）',
+  'entities.abilities.innervate.name': '啓発',
+  'entities.abilities.innervate.description':
+    '現在のリソースを即座に200回復します。（ドルイドのタレント）',
+  'entities.abilities.frenzied_regeneration.name': '狂乱再生',
+  'entities.abilities.frenzied_regeneration.description':
+    '10 秒かけて体力を回復します。熊形態専用。（ドルイドのタレント）',
+  'entities.abilities.berserk.name': '狂暴化',
+  'entities.abilities.berserk.description': '15 秒間攻撃力を高めます。（ドルイドのタレント）',
+  'entities.abilities.tranquility.name': '静寂',
+  'entities.abilities.tranquility.description':
+    '回復の力を詠唱し、近くの味方を毎秒回復します。（ドルイドのタレント）',
+  'game.talents.readout.rowsSummary': 'タレント: {head}、選択済み行 {picked}/{unlocked}。',
+  'game.talents.readout.specLocked': ' 専門化はレベル {level} で解放されます。',
 };

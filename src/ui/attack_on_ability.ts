@@ -25,11 +25,14 @@ const EFFECT_CLASS: Record<AbilityEffect['type'], AutoAttackClass> = {
   weaponStrike: 'damage',
   directDamage: 'damage',
   interrupt: 'other',
+  silence: 'other',
   finisherDamage: 'damage',
   dot: 'damage',
   aoeDamage: 'damage',
+  aoeHeal: 'other',
   groundAoE: 'damage',
   aoeRoot: 'damage',
+  consumeAura: 'other',
   drainTick: 'damage',
   judgement: 'damage',
   incapacitate: 'breakCC',
@@ -45,12 +48,18 @@ const EFFECT_CLASS: Record<AbilityEffect['type'], AutoAttackClass> = {
   stun: 'other',
   aoeAttackSpeed: 'other',
   aoeAttackPower: 'other',
+  aoeAllyAttackPower: 'other',
+  aoeAllyHaste: 'other',
   selfBuff: 'other',
+  aoeFear: 'breakCC',
   finisherHaste: 'other',
   finisherStun: 'other',
   gainResource: 'other',
+  clearCooldowns: 'other',
   selfDamagePctMax: 'other',
   charge: 'other',
+  repositionToAim: 'other',
+  blinkForward: 'other',
   sunder: 'other',
   taunt: 'other',
   tamePet: 'other',
@@ -71,7 +80,7 @@ export function abilityStartsAutoAttack(effects: AbilityEffect[]): boolean {
   for (const e of effects) {
     const cls = EFFECT_CLASS[e.type];
     if (cls === 'breakCC') return false;
-    if (cls === 'damage') damaging = true;
+    if (cls === 'damage' || (e.type === 'consumeAura' && e.deal !== undefined)) damaging = true;
   }
   return damaging;
 }

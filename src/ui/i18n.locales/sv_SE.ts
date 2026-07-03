@@ -2159,9 +2159,11 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'game.talents.specTab': 'Specialisering',
   'game.talents.spent': 'Lagda',
   'game.talents.title': 'Talanger',
+  'game.talents.choicesTab': 'Val',
+  'game.talents.rowUnlockToast': 'Nytt talangval tillgängligt!',
+  'game.talents.rowUnlocks': 'Låses upp på nivå {level}',
   'game.talents.unlockBanner': 'Talanger upplåsta!',
-  'game.talents.unlockHint':
-    'Du har tjänat din första talangpoäng, tryck på N för att öppna Talanger.',
+  'game.talents.unlockHint': 'Talangval är tillgängliga: tryck på N för att öppna Talanger.',
   'game.xp.lv': 'Nivå',
   'game.xp.maxLevel': 'MAXNIVÅ',
   'game.xp.rested': 'Utvilad',
@@ -3094,20 +3096,20 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'guide.tagline': 'En klassisk MMO du spelar gratis i din webbläsare.',
   'guide.talentsPage.heading': 'Talanger och specialiseringar',
   'guide.talentsPage.howBody':
-    'Talanger låses upp vid nivå 10, och du fortsätter tjäna poäng medan du klättrar mot maxnivån. Du spenderar dem i din klass talangpanel, och du kan spara fler än en uppsättning för att växla mellan byggen.',
+    'Rader låses upp när du levlar, och specialiseringar öppnas på nivå 10. Välj en specialisering för dess signaturförmåga och mästerskap, använd sedan fliken Val för att välja ett alternativ från varje upplåst rad.',
   'guide.talentsPage.howHeading': 'Så fungerar de',
   'guide.talentsPage.intro':
-    'Talanger är hur du gör en klass till din egen. De är frivilliga, förlåtande och lätta att ändra, så du kan experimentera utan rädsla.',
+    'Talanger är hur du gör en klass till din egen. De är valfria, förlåtande och enkla att ändra, så du kan experimentera utan oro.',
   'guide.talentsPage.resetNote':
-    'Du kan återställa dina talanger när som helst du är utanför strid, så ett tidigt val är aldrig en fälla. Prova saker, se vad du gillar, och ändra dig fritt.',
+    'Du kan återställa dina val när du är utanför strid, så ett tidigt val är aldrig en fälla. Prova saker, se vad du gillar och ändra dig fritt.',
   'guide.talentsPage.resetTitle': 'Inget är permanent',
   'guide.talentsPage.shareNote':
-    'Ett färdigt bygge kan kopieras till en kort delbar kod och ges till en vän, som klistrar in den rakt i sin egen talangpanel för att ladda det.',
+    'En färdig build kan kopieras till en kort delningskod och ges till en vän, som klistrar in den direkt i sin egen talangpanel.',
   'guide.talentsPage.specsBody':
-    'Varje klass har en handfull specialiseringar, var och en med sin egen roll och ett kännetecknande fokus. Här är formen på dem alla. Öppna en klass för dess fullständiga uppsättning.',
+    'Varje klass har flera specialiseringar, var och en med egen roll och signaturfokus. Här är formen på dem alla. Öppna en klass för hela kitet.',
   'guide.talentsPage.specsHeading': 'Specialiseringar per klass',
   'guide.talentsPage.whatBody':
-    'När du levlar tjänar du talangpoäng att spendera på små, permanenta förbättringar av dina förmågor och egenskaper. De formar hur en klass känns och lutar den mot mer skada, robustare försvar eller starkare läkning.',
+    'När du går upp i nivå låses talangrader upp med ett litet antal val. Varje val lägger till en permanent förbättring av dina förmågor, värden eller verktyg och formar hur klassen känns i strid.',
   'guide.talentsPage.whatHeading': 'Vad talanger gör',
   'guide.toc.heading': 'På den här sidan',
   'guide.viewer.canvasLabel': 'Roterbar 3D-modell av {name}',
@@ -3340,6 +3342,7 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hud.errors.noTarget': 'Du har inget mål.',
   'hud.errors.notEnoughEnergy': 'Inte tillräckligt med energi!',
   'hud.errors.notEnoughHealth': 'Inte tillräckligt med hälsa.',
+  'hud.errors.nothingToConsume': 'Inget att förtära.',
   'hud.errors.notEnoughMana': 'Inte tillräckligt med mana!',
   'hud.errors.notEnoughRage': 'Inte tillräckligt med raseri!',
   'hud.errors.notEnoughResource': 'Inte tillräckligt med {resource}!',
@@ -5093,4 +5096,234 @@ export const sv_SE: Partial<Record<TranslationKey, string>> = {
   'hudChrome.nativeUpdate.notNow': 'Inte nu',
   'hudChrome.nativeUpdate.title': 'Uppdatering tillgänglig',
   'hudChrome.nativeUpdate.update': 'Uppdatera',
+  'entities.abilities.holy_shock.name': 'Helig chock',
+  'entities.abilities.holy_shock.description':
+    'Chockar ett vänligt mål med helig energi och läker det för {damage}. (Helig signatur)',
+  'entities.abilities.holy_shield.name': 'Helig sköld',
+  'entities.abilities.holy_shield.description':
+    'Skyddar dig med helig kraft i 10 sek, ökar rustning med 90 och slår närstridsangripare för 12 helig skada. (Skyddssignatur)',
+  'entities.abilities.repentance.name': 'Ånger',
+  'entities.abilities.repentance.description':
+    'Försätter fienden i meditation i upp till 6 sek. All skada bryter effekten. (Vedergällningssignatur)',
+  'entities.abilities.bestial_wrath.name': 'Bestialisk vrede',
+  'entities.abilities.bestial_wrath.description':
+    'Driver dig in i bestialisk vrede och ökar attackkraft med 55 i 15 sek. (Odjursmästarsignatur)',
+  'entities.abilities.trueshot_aura.name': 'Träffsäkerhetsaura',
+  'entities.abilities.trueshot_aura.description':
+    'Inspirerar närliggande allierade och ökar attackkraft med 35 i 5 min. (Skytte signatur)',
+  'entities.abilities.wyvern_sting.name': 'Wyvernsting',
+  'entities.abilities.wyvern_sting.description':
+    'Sticker fienden på avstånd och försätter den ur strid i upp till 4 sek. All skada bryter effekten. (Överlevnadssignatur)',
+  'entities.abilities.arcane_power.name': 'Arkan kraft',
+  'entities.abilities.arcane_power.description':
+    'Ökar besvärjelseskada med 20% och besvärjelsehastighet med 10% i 10 sek. (Arkan signatur)',
+  'entities.abilities.combustion.name': 'Förbränning',
+  'entities.abilities.combustion.description':
+    'Ökar kritisk chans med besvärjelser med 50% i 15 sek. (Eldsignatur)',
+  'entities.abilities.icy_veins.name': 'Isiga Ådror',
+  'entities.abilities.icy_veins.description':
+    'Ökar besvärjelsehastighet med 30% och förhindrar avbrott och pushback i 10 sek. (Frostsignatur)',
+  'entities.abilities.cone_of_cold.name': 'Köldkon',
+  'entities.abilities.cone_of_cold.description':
+    'Slår närliggande fiender med frost för {damage} frostskada. (magikertalang)',
+  'entities.abilities.cold_blood.name': 'Kallt blod',
+  'entities.abilities.cold_blood.description':
+    'Fokuserar din dödsavsikt så att din nästa attack blir en kritisk träff. (Lönnmordssignatur)',
+  'entities.abilities.blade_flurry.name': 'Klingflod',
+  'entities.abilities.blade_flurry.description':
+    'Släpper lös en flod av klingor och ökar attackhastighet med 20% i 12 sek. (Stridssignatur)',
+  'entities.abilities.hemorrhage.name': 'Blödning',
+  'entities.abilities.hemorrhage.description':
+    'Slår fienden för vapenskada plus {damage} och orsakar blödningsskada under 12 sek. Ger 1 kombopoäng. (Finesssignatur)',
+  'entities.abilities.power_infusion.name': 'Kraftinfusion',
+  'entities.abilities.power_infusion.description':
+    'Infuserar ett vänligt mål med kraft och ökar besvärjelsekraft med 28 i 15 sek. (Disciplin signatur)',
+  'entities.abilities.holy_nova.name': 'Helig nova',
+  'entities.abilities.holy_nova.description':
+    'Skapar en explosion av heligt ljus, läker närliggande allierade för {damage} och skadar närliggande fiender. (Helig signatur)',
+  'entities.abilities.shadowform.name': 'Skuggform',
+  'entities.abilities.shadowform.description':
+    'Anta skuggform och stärk skuggmagi tills du skiftar tillbaka. Kasta igen för att återgå till normal form. (Skuggsignatur)',
+  'entities.abilities.elemental_mastery.name': 'Elementär mästerskap',
+  'entities.abilities.elemental_mastery.description':
+    'Åkallar elementär mästerskap och gör din nästa besvärjelse omedelbar. (Elementär signatur)',
+  'entities.abilities.shamanistic_rage.name': 'Schamanistisk vrede',
+  'entities.abilities.shamanistic_rage.description':
+    'Släpper lös schamanistisk vrede och återställer 160 mana. (Förstärkningssignatur)',
+  'entities.abilities.natures_swiftness.name': 'Naturens snabbhet',
+  'entities.abilities.natures_swiftness.description':
+    'Åkallar naturen för att göra din nästa besvärjelse omedelbar. (Återställningssignatur)',
+  'entities.abilities.siphon_life.name': 'Livssifon',
+  'entities.abilities.siphon_life.description':
+    'Suger liv från fienden, orsakar {damage} skuggskada under 30 sek och läker dig för skadan som görs. (Lidandesignatur)',
+  'entities.abilities.fel_domination.name': 'Demonisk dominans',
+  'entities.abilities.fel_domination.description':
+    'Behärskar demoniska energier och gör din nästa besvärjelse omedelbar. (Demonologisignatur)',
+  'entities.abilities.conflagrate.name': 'Storbrand',
+  'entities.abilities.conflagrate.description':
+    'Förbrukar din Förbränna på fienden för att antända den för {damage} eldskada. (Förstörelsesignatur)',
+  'entities.abilities.moonkin_form.name': 'Månugglaform',
+  'entities.abilities.moonkin_form.description':
+    'Anta månugglaform och stärk besvärjelser tills du skiftar tillbaka. Kasta igen för att återgå till normal form. (Balanssignatur)',
+  'entities.abilities.feral_charge.name': 'Vild rusning',
+  'entities.abilities.feral_charge.description':
+    'Rusa mot en fiende och rota den i 1 sek. 8-25 m räckvidd. (Vildhetssignatur)',
+  'entities.abilities.swiftmend.name': 'Snabb läkning',
+  'entities.abilities.swiftmend.description':
+    'Förbrukar en läkning över tid-effekt på ett vänligt mål för att läka det för {damage}. (Återställningssignatur)',
+  'entities.abilities.heroic_leap.name': 'Salto heroico',
+  'entities.abilities.heroic_leap.description':
+    'Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)',
+  'entities.abilities.pummel.name': 'Zurrar',
+  'entities.abilities.pummel.description':
+    'Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)',
+  'entities.abilities.shield_wall.name': 'Muro de escudo',
+  'entities.abilities.shield_wall.description':
+    'Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)',
+  'entities.abilities.last_stand.name': 'Última carga',
+  'entities.abilities.last_stand.description':
+    'Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)',
+  'entities.abilities.bladestorm.name': 'Filotormenta',
+  'entities.abilities.bladestorm.description':
+    'Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)',
+  'entities.abilities.avatar.name': 'Avatar',
+  'entities.abilities.avatar.description':
+    'Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)',
+  'entities.abilities.rallying_cry.name': 'Grito de convocación',
+  'entities.abilities.rallying_cry.description':
+    'Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)',
+  'entities.abilities.counterspell.name': 'Contrahechizo',
+  'entities.abilities.counterspell.description':
+    'Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)',
+  'entities.abilities.ice_lance.name': 'Lanza de hielo',
+  'entities.abilities.ice_lance.description':
+    'Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados.',
+  'entities.abilities.presence_of_mind.name': 'Presencia mental',
+  'entities.abilities.presence_of_mind.description':
+    'Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)',
+  'entities.abilities.blink.name': 'Traslación',
+  'entities.abilities.blink.description':
+    'Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)',
+  'entities.abilities.ice_block.name': 'Bloque de hielo',
+  'entities.abilities.ice_block.description':
+    'Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)',
+  'entities.abilities.deep_freeze.name': 'Congelación profunda',
+  'entities.abilities.deep_freeze.description':
+    'Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)',
+  'entities.abilities.meteor.name': 'Meteoro',
+  'entities.abilities.meteor.description':
+    'Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)',
+  'entities.abilities.evocation.name': 'Evocación',
+  'entities.abilities.evocation.description': 'Restaura maná rápidamente. (Talento de mago)',
+  'entities.abilities.rebuke.name': 'Tillrättavisning',
+  'entities.abilities.rebuke.description':
+    'Avbryter besvärjelsekastning och hindrar besvärjelser från den skolan i 4 sek. (paladintalang)',
+  'entities.abilities.crusader_strike.name': 'Korsfararslag',
+  'entities.abilities.crusader_strike.description':
+    'Träffar målet med vapenskada plus {damage} Helig skada. (paladintalang)',
+  'entities.abilities.holy_wrath.name': 'Helig vrede',
+  'entities.abilities.holy_wrath.description':
+    'Släpper lös helig kraft och skadar fiender i närheten för {damage}. (paladintalang)',
+  'entities.abilities.divine_shield.name': 'Gudomlig sköld',
+  'entities.abilities.divine_shield.description':
+    'Skyddar dig med helig kraft och absorberar enorm skada i 8 sek. (paladintalang)',
+  'entities.abilities.avenging_wrath.name': 'Hämnande vrede',
+  'entities.abilities.avenging_wrath.description':
+    'Kallar fram hämnande kraft och ökar attackkraft och besvärjelsekraft i 20 sek. (paladintalang)',
+  'entities.abilities.hammer_of_wrath.name': 'Vredens hammare',
+  'entities.abilities.hammer_of_wrath.description':
+    'Kastar en helig hammare mot en sårad fiende för {damage} Helig skada. Kan bara användas under 20% hälsa. (paladintalang)',
+  'entities.abilities.counter_shot.name': 'Moteld',
+  'entities.abilities.counter_shot.description':
+    'Avbryter besvärjelsekastning och hindrar besvärjelser från den skolan i 4 sek. (jägartalang)',
+  'entities.abilities.frost_trap.name': 'Frostfälla',
+  'entities.abilities.frost_trap.description':
+    'Fryser fiender i målområdet på plats i 3 sek. (jägartalang)',
+  'entities.abilities.mend_pet.name': 'Läk husdjur',
+  'entities.abilities.mend_pet.description':
+    'Läker ett vänligt mål för {damage} under 15 sek. (jägartalang)',
+  'entities.abilities.multi_shot.name': 'Flerskott',
+  'entities.abilities.multi_shot.description':
+    'Avfyrar flera projektiler och träffar fiender i närheten för {damage}. (jägartalang)',
+  'entities.abilities.deterrence.name': 'Avskräckning',
+  'entities.abilities.deterrence.description':
+    'Ökar din chans att ducka med 50% i 10 sek. (jägartalang)',
+  'entities.abilities.aspect_of_the_wild.name': 'Vildmarkens aspekt',
+  'entities.abilities.aspect_of_the_wild.description':
+    'Inspirerar närliggande allierade med vild styrka och ökar attackkraft i 5 min. (jägartalang)',
+  'entities.abilities.kick.name': 'Spark',
+  'entities.abilities.kick.description':
+    'Avbryter besvärjelsekastning och hindrar besvärjelser från den skolan i 4 sek. (skurktalang)',
+  'entities.abilities.preparation.name': 'Förberedelse',
+  'entities.abilities.preparation.description':
+    'Avslutar nedkylningen på Sprint, Evasion och Vanish. (skurktalang)',
+  'entities.abilities.ghostly_strike.name': 'Spöklikt slag',
+  'entities.abilities.ghostly_strike.description':
+    'Träffar fienden med vapenskada plus {damage} och ökar kort undvikande. Ger 1 kombopoäng. (skurktalang)',
+  'entities.abilities.cloak_of_shadows.name': 'Skuggornas mantel',
+  'entities.abilities.cloak_of_shadows.description':
+    'Sveper in dig i skuggor och absorberar skada i 5 sek. (skurktalang)',
+  'entities.abilities.shadowstep.name': 'Skuggsteg',
+  'entities.abilities.shadowstep.description': 'Kliver genom skuggorna mot ditt mål. (skurktalang)',
+  'entities.abilities.silence.name': 'Tystnad',
+  'entities.abilities.silence.description': 'Tystar målet i 4 sek. (skurktalang)',
+  'entities.abilities.psychic_scream.name': 'Psykiskt skrik',
+  'entities.abilities.psychic_scream.description':
+    'Skrämmer fiender i närheten i upp till 4 sek. Skada kan bryta effekten. (prästtalang)',
+  'entities.abilities.inner_focus.name': 'Inre fokus',
+  'entities.abilities.inner_focus.description':
+    'Gör din nästa besvärjelse gratis. Varar 60 sek. (prästtalang)',
+  'entities.abilities.desperate_prayer.name': 'Desperat bön',
+  'entities.abilities.desperate_prayer.description':
+    'Läker dig omedelbart för {damage}. (prästtalang)',
+  'entities.abilities.prayer_of_healing.name': 'Helandets bön',
+  'entities.abilities.prayer_of_healing.description':
+    'Läker närliggande allierade för {damage}. (prästtalang)',
+  'entities.abilities.mind_sear.name': 'Sinnesbränning',
+  'entities.abilities.mind_sear.description':
+    'Kanaliserar skuggenergi i målområdet och skadar fiender i närheten varje sekund för {damage}. (prästtalang)',
+  'entities.abilities.earthbind.name': 'Jordbindning',
+  'entities.abilities.earthbind.description':
+    'Binder fiender i närheten till jorden och rotar dem i 2 sek. (shamantalang)',
+  'entities.abilities.healing_stream.name': 'Helande ström',
+  'entities.abilities.healing_stream.description':
+    'Återställer ett vänligt mål under 12 sek. (shamantalang)',
+  'entities.abilities.chain_lightning.name': 'Kedjeblixt',
+  'entities.abilities.chain_lightning.description':
+    'Slungar blixtar mot målområdet och skadar fiender i närheten för {damage}. (shamantalang)',
+  'entities.abilities.bloodlust.name': 'Blodtörst',
+  'entities.abilities.bloodlust.description':
+    'Piskar upp närliggande allierade och ökar attackhastigheten i 15 sek. (shamantalang)',
+  'entities.abilities.spell_lock.name': 'Besvärjelselås',
+  'entities.abilities.spell_lock.description':
+    'Avbryter besvärjelsekastning och hindrar besvärjelser från den skolan i 5 sek. (warlocktalang)',
+  'entities.abilities.howl_of_terror.name': 'Terrorskrik',
+  'entities.abilities.howl_of_terror.description':
+    'Skrämmer fiender i närheten i upp till 3 sek. Skada kan bryta effekten. (warlocktalang)',
+  'entities.abilities.curse_of_exhaustion.name': 'Utmattningens förbannelse',
+  'entities.abilities.curse_of_exhaustion.description':
+    'Förbannar målet och minskar rörelsehastigheten med 30% i 12 sek. (warlocktalang)',
+  'entities.abilities.death_coil.name': 'Dödsspiral',
+  'entities.abilities.death_coil.description':
+    'Träffar fienden med {damage} Skuggskada och skrämmer den sedan i 3 sek. Den här versionen läker inte kastaren. (warlocktalang)',
+  'entities.abilities.chaos_bolt.name': 'Kaosblixt',
+  'entities.abilities.chaos_bolt.description':
+    'Slungar en kaotisk eldblixt för {damage} Eldskada. (warlocktalang)',
+  'entities.abilities.metamorphosis.name': 'Metamorfos',
+  'entities.abilities.metamorphosis.description':
+    'Antar demonisk kraft och ökar rustning och attackkraft i 20 sek. (warlocktalang)',
+  'entities.abilities.skull_bash.name': 'Skallkross',
+  'entities.abilities.skull_bash.description':
+    'Avbryter besvärjelsekastning och hindrar besvärjelser från den skolan i 4 sek. (druidentalang)',
+  'entities.abilities.innervate.name': 'Innervera',
+  'entities.abilities.innervate.description':
+    'Återställer omedelbart 200 av din nuvarande resurs. (druidentalang)',
+  'entities.abilities.frenzied_regeneration.name': 'Frenetisk regeneration',
+  'entities.abilities.frenzied_regeneration.description':
+    'Regenererar hälsa under 10 sek. Endast Björnform. (druidentalang)',
+  'entities.abilities.berserk.name': 'Berserk',
+  'entities.abilities.berserk.description': 'Ökar attackkraft i 15 sek. (druidentalang)',
+  'entities.abilities.tranquility.name': 'Stillhet',
+  'entities.abilities.tranquility.description':
+    'Kanaliserar återställande energi och läker närliggande allierade varje sekund. (druidentalang)',
 };

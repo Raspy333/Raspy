@@ -24,6 +24,7 @@ import {
 } from '../render/characters/portrait';
 import type { Renderer } from '../render/renderer';
 import { type AugmentCategory, augmentCategory } from '../sim/content/augments';
+import { CHOICE_ROW_LEVELS, isChoiceRowLevel, rowForLevel } from '../sim/content/choice_rows';
 import {
   EVENT_SKIN_TIERS,
   MECH_CHROMAS,
@@ -31,10 +32,16 @@ import {
   type SkinTier,
   skinRankOrder,
 } from '../sim/content/skins';
-import { FIRST_TALENT_LEVEL, type TalentAllocation, talentsFor } from '../sim/content/talents';
+import {
+  computeTalentModifiers,
+  FIRST_TALENT_LEVEL,
+  type TalentAllocation,
+  talentsFor,
+} from '../sim/content/talents';
 import type { ZoneDef } from '../sim/data';
 import {
   ABILITIES,
+  abilitiesKnownAt,
   CLASSES,
   COMPANION_UPGRADE_COSTS,
   DELVE_AFFIXES,
@@ -2681,7 +2688,11 @@ export class Hud {
       this.talentStage = s;
     },
     playerClass: () => this.sim.cfg.playerClass,
-    totalPoints: () => this.sim.talentPoints().total,
+    playerLevel: () => this.sim.player.level,
+    abilityTooltipForGrant: (abilityId) => this.abilityTooltipForGrant(abilityId),
+    chooseRow: (level, optionId) => this.sim.chooseRow(level, optionId),
+    applyTalents: (alloc) => this.sim.applyTalents(alloc),
+    resetRows: () => this.sim.resetRows(),
     currentAllocation: () => this.sim.talents,
     activeLoadout: () => this.sim.activeLoadout,
     loadouts: () => this.sim.loadouts,
@@ -3398,6 +3409,18 @@ export class Hud {
     return html;
   }
 
+  private abilityTooltipForGrant(abilityId: string): string | null {
+    const known = this.sim.known.find((k) => k.def.id === abilityId);
+    if (known) return this.abilityTooltip(known);
+    if (!ABILITIES[abilityId]) return null;
+    const mods = computeTalentModifiers(this.sim.cfg.playerClass, this.sim.talents);
+    mods.grants.push({ ability: abilityId, rank: 1 });
+    const granted = abilitiesKnownAt(this.sim.cfg.playerClass, this.sim.player.level, mods).find(
+      (k) => k.def.id === abilityId,
+    );
+    return granted ? this.abilityTooltip(granted) : null;
+  }
+
   // -------------------------------------------------------------------------
   // Action bar
   // -------------------------------------------------------------------------
@@ -3649,13 +3672,17 @@ export class Hud {
     const consider = (id: string) => {
       if (this.shouldAutoPlaceOnForm(id, this.activeHotbarForm)) autoPlaceAbilityIds.add(id);
     };
+    const newlyLearnedIds = new Set<string>();
     if (this.knownAbilityIdsAtLastSlotSync === null) {
       if (!this.loadedSlotMapFromStorage) {
         for (const id of knownAbilityIds) consider(id);
       }
     } else {
       for (const id of knownAbilityIds) {
-        if (!this.knownAbilityIdsAtLastSlotSync.has(id)) consider(id);
+        if (!this.knownAbilityIdsAtLastSlotSync.has(id)) {
+          consider(id);
+          newlyLearnedIds.add(id);
+        }
       }
     }
     const formToggle = this.formToggleAbilityId();
@@ -3663,6 +3690,19 @@ export class Hud {
     const synced = syncHotbarActions(this.hotbarActions, knownAbilityIds, autoPlaceAbilityIds);
     this.hotbarActions = synced.actions;
     if (synced.changed) this.saveSlotMap();
+    // Announce only abilities learned this sync that did not land on a bar, so
+    // a persistently full bar cannot re-log the same line every update.
+    for (const id of newlyLearnedIds) {
+      if (this.hotbarActions.some((action) => action?.type === 'ability' && action.id === id)) {
+        continue;
+      }
+      const ability = ABILITIES[id];
+      if (!ability) continue;
+      this.log(
+        this.localizeSystemText(`You have learned a new ability: ${ability.name}.`),
+        '#ffd100',
+      );
+    }
     this.knownAbilityIdsAtLastSlotSync = new Set(knownAbilityIds);
   }
 
@@ -4635,9 +4675,10 @@ export class Hud {
     this.syncActiveHotbarForm();
     this.syncSlotMap(); // picks up newly learned abilities mid-session
 
-    // talent buttons glow while the player has unspent points (and a tree exists)
-    const tp = sim.talentPoints();
-    const talGlow = talentsFor(sim.cfg.playerClass) !== null && tp.spent < tp.total;
+    // talent buttons glow while the player has unlocked row picks available
+    const unlockedRows = CHOICE_ROW_LEVELS.filter((level) => sim.player.level >= level).length;
+    const pickedRows = Object.keys(sim.talents.rows ?? {}).length;
+    const talGlow = talentsFor(sim.cfg.playerClass) !== null && pickedRows < unlockedRows;
     document.getElementById('mm-talents')?.classList.toggle('has-points', talGlow);
     document.getElementById('mobile-talents')?.classList.toggle('has-points', talGlow);
 
@@ -6383,10 +6424,18 @@ export class Hud {
           this.log(t('hud.core.levelLog', { level: ev.level }), '#ffd100');
           audio.levelUp();
           if (ev.level === 5) trackMetaPixel('ReachedLevel5', { level: ev.level });
-          // First talent point (and spec) unlock — nudge the player to the panel.
+          // Specialization unlock: nudge the player to the panel.
           if (ev.level === FIRST_TALENT_LEVEL && talentsFor(this.sim.cfg.playerClass)) {
             this.showBanner(t('game.talents.unlockBanner'));
             this.log(t('game.talents.unlockHint'), '#ffd100');
+          }
+          // A new choice row opens at 5/8/11/14/17/20 (PRD: per-row toast).
+          if (
+            isChoiceRowLevel(ev.level) &&
+            rowForLevel(this.sim.cfg.playerClass, ev.level) !== null
+          ) {
+            this.showBanner(t('game.talents.rowUnlockToast'));
+            this.log(t('game.talents.rowUnlockToast'), '#ffd100');
           }
           break;
         }
@@ -7180,6 +7229,7 @@ export class Hud {
       'Not enough energy!': 'hud.errors.notEnoughEnergy',
       'Not enough mana!': 'hud.errors.notEnoughMana',
       'Not enough health.': 'hud.errors.notEnoughHealth',
+      'Nothing to consume.': 'hud.errors.nothingToConsume',
       'Your target must dodge first.': 'hud.errors.targetMustDodge',
       'That ability requires combo points.': 'hud.errors.requiresCombo',
       "You can't do that while shapeshifted.": 'hud.errors.shapeshifted',
@@ -11390,7 +11440,9 @@ function abilityEffectText(res: ResolvedAbility, scaling?: AbilityScaling): stri
       eff.type === 'weaponDamage' ||
       eff.type === 'weaponStrike' ||
       eff.type === 'aoeDamage' ||
+      eff.type === 'aoeHeal' ||
       eff.type === 'aoeRoot' ||
+      eff.type === 'consumeAura' ||
       eff.type === 'finisherDamage' ||
       eff.type === 'drainTick',
   );
@@ -11399,9 +11451,18 @@ function abilityEffectText(res: ResolvedAbility, scaling?: AbilityScaling): stri
       case 'directDamage':
       case 'heal':
       case 'aoeDamage':
+      case 'aoeHeal':
       case 'aoeRoot':
       case 'drainTick':
         return abilityAmountRange(primary.min, primary.max) + suffix(primary);
+      case 'consumeAura':
+        if (primary.deal) {
+          return abilityAmountRange(primary.deal.min, primary.deal.max) + suffix(primary);
+        }
+        if (primary.heal) {
+          return abilityAmountRange(primary.heal.min, primary.heal.max) + suffix(primary);
+        }
+        return '';
       case 'weaponDamage':
       case 'weaponStrike':
         return formatAbilityNumber(primary.bonus);

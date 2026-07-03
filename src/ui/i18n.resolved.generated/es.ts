@@ -85,6 +85,9 @@ export const es: EnTranslations = {
       "title": "Talentos",
       "classTab": "Clase",
       "specTab": "Especialización",
+      "choicesTab": "Elecciones",
+      "rowUnlockToast": "¡Nueva elección de talento disponible!",
+      "rowUnlocks": "Se desbloquea al nivel {level}",
       "available": "Disponibles",
       "spent": "Gastados",
       "pointSource": "Ganas 1 punto de talento por nivel desde el nivel {first} hasta el {cap}. Sube de nivel para conseguir más puntos.",
@@ -143,6 +146,8 @@ export const es: EnTranslations = {
         "noTree": "Tu clase aún no tiene árbol de talentos.",
         "locked": "Aún no has desbloqueado los talentos; comienzan en el nivel {level}.",
         "noSpec": "sin especialización",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Talentos: {head} — {spent}/{total} puntos gastados ({breakdown}).",
         "breakdownClass": "Clase {classPts}",
         "breakdownSpec": "Clase {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const es: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Talentos y especializaciones",
-      "intro": "Los talentos son la forma de hacer tuya una clase. Son opcionales, indulgentes y fáciles de cambiar, así que puedes experimentar sin miedo.",
+      "intro": "Los talentos son la forma de hacer tuya una clase. Son opcionales, flexibles y fáciles de cambiar, así que puedes probar sin miedo.",
       "whatHeading": "Qué hacen los talentos",
-      "whatBody": "A medida que subes de nivel, ganas puntos de talento para gastar en pequeñas mejoras permanentes a tus habilidades y características. Dan forma a cómo se siente una clase, orientándola hacia más daño, una defensa más sólida o una sanación más potente.",
+      "whatBody": "Al subir de nivel se desbloquean filas de talentos con unas pocas elecciones. Cada elección añade una mejora permanente a tus habilidades, estadísticas o herramientas, y cambia cómo se siente tu clase en combate.",
       "howHeading": "Cómo funcionan",
-      "howBody": "Los talentos se desbloquean al nivel 10, y sigues ganando puntos a medida que asciendes hasta el límite. Los gastas en el panel de talentos de tu clase, y puedes guardar más de una configuración para alternar entre builds.",
-      "shareNote": "Una build terminada se puede copiar a un código corto para compartir y entregárselo a un amigo, que lo pega directamente en su propio panel de talentos para cargarla.",
+      "howBody": "Las filas se desbloquean al subir de nivel y las especializaciones se abren en el nivel 10. Elige una especialización por su habilidad distintiva y maestría, luego usa la pestaña Elecciones para elegir una opción de cada fila desbloqueada.",
+      "shareNote": "Una configuración terminada se puede copiar como un código corto para compartir y pasar a un amigo, que lo pega directamente en su panel de talentos para cargarla.",
       "resetTitle": "Nada es permanente",
-      "resetNote": "Puedes restablecer tus talentos en cualquier momento que estés fuera de combate, así que una elección temprana nunca es una trampa. Prueba cosas, descubre lo que te gusta y cambia de opinión con libertad.",
+      "resetNote": "Puedes restablecer tus elecciones cuando estés fuera de combate, así que una elección temprana nunca es una trampa. Prueba opciones, mira qué te gusta y cambia libremente.",
       "specsHeading": "Especializaciones por clase",
-      "specsBody": "Cada clase tiene unas cuantas especializaciones, cada una con su propio rol y un enfoque distintivo. Aquí tienes la forma de todas ellas. Abre una clase para ver su repertorio completo."
+      "specsBody": "Cada clase tiene varias especializaciones, cada una con su propio rol y foco distintivo. Esta es la forma de todas ellas. Abre una clase para ver su kit completo."
     },
     "arenaPage": {
       "heading": "Arena y JcJ",
@@ -3163,6 +3168,7 @@ export const es: EnTranslations = {
       "notEnoughMana": "¡No tienes suficiente maná!",
       "notEnoughResource": "¡No tienes suficiente {resource}!",
       "notEnoughHealth": "No tienes suficiente salud.",
+      "nothingToConsume": "Nada que consumir.",
       "targetMustDodge": "Tu objetivo debe esquivar primero.",
       "requiresCombo": "Esa habilidad requiere puntos de combo.",
       "requiresForm": "Debes estar en forma de {form}.",
@@ -4337,6 +4343,318 @@ export const es: EnTranslations = {
       "berserker_rage": {
         "name": "Ira rabiosa",
         "description": "Entras en una ira rabiosa y generas 20 de ira. (talento de guerrero)"
+      },
+      "heroic_leap": {
+        "name": "Salto heroico",
+        "description": "Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)"
+      },
+      "pummel": {
+        "name": "Zurrar",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)"
+      },
+      "shield_wall": {
+        "name": "Muro de escudo",
+        "description": "Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)"
+      },
+      "last_stand": {
+        "name": "Última carga",
+        "description": "Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)"
+      },
+      "bladestorm": {
+        "name": "Filotormenta",
+        "description": "Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)"
+      },
+      "rallying_cry": {
+        "name": "Grito de convocación",
+        "description": "Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)"
+      },
+      "counterspell": {
+        "name": "Contrahechizo",
+        "description": "Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)"
+      },
+      "ice_lance": {
+        "name": "Lanza de hielo",
+        "description": "Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados."
+      },
+      "presence_of_mind": {
+        "name": "Presencia mental",
+        "description": "Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)"
+      },
+      "blink": {
+        "name": "Traslación",
+        "description": "Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)"
+      },
+      "ice_block": {
+        "name": "Bloque de hielo",
+        "description": "Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)"
+      },
+      "deep_freeze": {
+        "name": "Congelación profunda",
+        "description": "Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)"
+      },
+      "meteor": {
+        "name": "Meteoro",
+        "description": "Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)"
+      },
+      "evocation": {
+        "name": "Evocación",
+        "description": "Restaura maná rápidamente. (Talento de mago)"
+      },
+      "rebuke": {
+        "name": "Reprensión",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (talento de paladín)"
+      },
+      "crusader_strike": {
+        "name": "Golpe de cruzado",
+        "description": "Golpea al objetivo con daño de arma más {damage} de daño Sagrado. (talento de paladín)"
+      },
+      "holy_wrath": {
+        "name": "Cólera Sagrada",
+        "description": "Desata poder sagrado e inflige {damage} de daño a los enemigos cercanos. (talento de paladín)"
+      },
+      "divine_shield": {
+        "name": "Escudo divino",
+        "description": "Te protege con poder sagrado y absorbe una enorme cantidad de daño durante 8 s. (talento de paladín)"
+      },
+      "avenging_wrath": {
+        "name": "Cólera vengativa",
+        "description": "Invoca poder vengativo, lo que aumenta el poder de ataque y el poder con hechizos durante 20 s. (talento de paladín)"
+      },
+      "hammer_of_wrath": {
+        "name": "Martillo de cólera",
+        "description": "Lanza un martillo sagrado a un enemigo herido e inflige {damage} de daño Sagrado. Solo se puede usar por debajo del 20% de salud. (talento de paladín)"
+      },
+      "counter_shot": {
+        "name": "Disparo de contraataque",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (talento de cazador)"
+      },
+      "frost_trap": {
+        "name": "Trampa de Escarcha",
+        "description": "Congela a los enemigos en el área objetivo durante 3 s. (talento de cazador)"
+      },
+      "mend_pet": {
+        "name": "Aliviar mascota",
+        "description": "Sana a un objetivo amistoso {damage} durante 15 s. (talento de cazador)"
+      },
+      "multi_shot": {
+        "name": "Disparo múltiple",
+        "description": "Dispara varios proyectiles que golpean a enemigos cercanos e infligen {damage}. (talento de cazador)"
+      },
+      "deterrence": {
+        "name": "Disuasión",
+        "description": "Aumenta tu probabilidad de esquivar un 50% durante 10 s. (talento de cazador)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Aspecto de lo salvaje",
+        "description": "Inspira a los aliados cercanos con fuerza salvaje, lo que aumenta el poder de ataque durante 5 min. (talento de cazador)"
+      },
+      "kick": {
+        "name": "Patada",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (talento de pícaro)"
+      },
+      "preparation": {
+        "name": "Preparación",
+        "description": "Termina el tiempo de reutilización de Sprint, Evasión y Esfumarse. (talento de pícaro)"
+      },
+      "ghostly_strike": {
+        "name": "Golpe fantasmal",
+        "description": "Golpea al enemigo con daño de arma más {damage} y aumenta brevemente la esquiva. Otorga 1 punto de combo. (talento de pícaro)"
+      },
+      "cloak_of_shadows": {
+        "name": "Capa de las Sombras",
+        "description": "Te envuelve en sombras y absorbe daño durante 5 s. (talento de pícaro)"
+      },
+      "shadowstep": {
+        "name": "Paso de las Sombras",
+        "description": "Das un paso entre las sombras hacia tu objetivo. (talento de pícaro)"
+      },
+      "silence": {
+        "name": "Silencio",
+        "description": "Silencia al objetivo durante 4 s. (talento de sacerdote)"
+      },
+      "psychic_scream": {
+        "name": "Alarido psíquico",
+        "description": "Asusta a los enemigos cercanos hasta 4 s. El daño puede romper el efecto. (talento de sacerdote)"
+      },
+      "inner_focus": {
+        "name": "Enfoque interno",
+        "description": "Hace que tu siguiente hechizo no cueste recursos. Dura 60 s. (talento de sacerdote)"
+      },
+      "desperate_prayer": {
+        "name": "Rezo desesperado",
+        "description": "Te sana al instante {damage}. (talento de sacerdote)"
+      },
+      "prayer_of_healing": {
+        "name": "Rezo de sanación",
+        "description": "Sana a los aliados cercanos {damage}. (talento de sacerdote)"
+      },
+      "mind_sear": {
+        "name": "Abrasamiento mental",
+        "description": "Canaliza energía de las Sombras en el área objetivo, lo que inflige {damage} de daño cada segundo a los enemigos cercanos. (talento de sacerdote)"
+      },
+      "earthbind": {
+        "name": "Nexo terrestre",
+        "description": "Ata a los enemigos cercanos a la tierra y los enraíza durante 2 s. (talento de chamán)"
+      },
+      "healing_stream": {
+        "name": "Corriente de sanación",
+        "description": "Restaura a un objetivo amistoso durante 12 s. (talento de chamán)"
+      },
+      "chain_lightning": {
+        "name": "Cadena de relámpagos",
+        "description": "Lanza relámpagos al área objetivo e inflige {damage} de daño a los enemigos cercanos. (talento de chamán)"
+      },
+      "bloodlust": {
+        "name": "Ansia de sangre",
+        "description": "Enfurece a los aliados cercanos y aumenta la velocidad de ataque durante 15 s. (talento de chamán)"
+      },
+      "spell_lock": {
+        "name": "Bloqueo de hechizo",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 5 s. (talento de brujo)"
+      },
+      "howl_of_terror": {
+        "name": "Aullido de terror",
+        "description": "Asusta a los enemigos cercanos hasta 3 s. El daño puede romper el efecto. (talento de brujo)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Maldición de agotamiento",
+        "description": "Maldice al objetivo y reduce la velocidad de movimiento un 30% durante 12 s. (talento de brujo)"
+      },
+      "death_coil": {
+        "name": "Espiral de la muerte",
+        "description": "Golpea al enemigo con {damage} de daño de las Sombras y luego lo horroriza durante 3 s. Esta versión no sana al lanzador. (talento de brujo)"
+      },
+      "chaos_bolt": {
+        "name": "Descarga de caos",
+        "description": "Lanza una descarga de fuego caótico que inflige {damage} de daño de Fuego. (talento de brujo)"
+      },
+      "metamorphosis": {
+        "name": "Metamorfosis",
+        "description": "Asumes poder demoníaco, lo que aumenta la armadura y el poder de ataque durante 20 s. (talento de brujo)"
+      },
+      "skull_bash": {
+        "name": "Testarazo",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (talento de druida)"
+      },
+      "innervate": {
+        "name": "Estimular",
+        "description": "Restaura al instante 200 de tu recurso actual. (talento de druida)"
+      },
+      "frenzied_regeneration": {
+        "name": "Regeneración frenética",
+        "description": "Regenera salud durante 10 s. Solo Forma de oso. (talento de druida)"
+      },
+      "berserk": {
+        "name": "Rabia",
+        "description": "Aumenta el poder de ataque durante 15 s. (talento de druida)"
+      },
+      "tranquility": {
+        "name": "Tranquilidad",
+        "description": "Canaliza energía restauradora y sana cada segundo a los aliados cercanos. (talento de druida)"
+      },
+      "holy_shock": {
+        "name": "Choque Sagrado",
+        "description": "Sacude a un objetivo amistoso con energía Sagrada y lo sana por {damage}. (habilidad distintiva de Sagrado)"
+      },
+      "holy_shield": {
+        "name": "Escudo Sagrado",
+        "description": "Te protege con poder Sagrado durante 10 s, aumenta la armadura en 90 y golpea a los atacantes cuerpo a cuerpo con 12 de daño Sagrado. (habilidad distintiva de Protección)"
+      },
+      "repentance": {
+        "name": "Arrepentimiento",
+        "description": "Pone al enemigo en estado de meditación hasta 6 s. Cualquier daño rompe el efecto. (habilidad distintiva de Reprensión)"
+      },
+      "bestial_wrath": {
+        "name": "Cólera de las bestias",
+        "description": "Te lanza a una ira bestial, aumentando el poder de ataque en 55 durante 15 s. (habilidad distintiva de Dominio de bestias)"
+      },
+      "trueshot_aura": {
+        "name": "Aura de disparo certero",
+        "description": "Inspira a los aliados cercanos, aumentando el poder de ataque en 35 durante 5 min. (habilidad distintiva de Puntería)"
+      },
+      "wyvern_sting": {
+        "name": "Picadura de dracoleón",
+        "description": "Pica al enemigo a distancia y lo incapacita hasta 4 s. Cualquier daño rompe el efecto. (habilidad distintiva de Supervivencia)"
+      },
+      "arcane_power": {
+        "name": "Poder Arcano",
+        "description": "Aumenta el daño con hechizos un 20% y la celeridad con hechizos un 10% durante 10 s. (habilidad distintiva de Arcano)"
+      },
+      "combustion": {
+        "name": "Combustión",
+        "description": "Aumenta la probabilidad de golpe crítico con hechizos un 50% durante 15 s. (habilidad distintiva de Fuego)"
+      },
+      "icy_veins": {
+        "name": "Venas heladas",
+        "description": "Aumenta la celeridad con hechizos un 30% e impide interrupciones y retroceso de lanzamiento durante 10 s. (habilidad distintiva de Escarcha)"
+      },
+      "cone_of_cold": {
+        "name": "Cono de frío",
+        "description": "Azota a los enemigos cercanos con escarcha e inflige {damage} de daño de Escarcha. (talento de mago)"
+      },
+      "cold_blood": {
+        "name": "Sangre fría",
+        "description": "Concentra tu intención asesina para que tu siguiente ataque sea un golpe crítico. (habilidad distintiva de Asesinato)"
+      },
+      "blade_flurry": {
+        "name": "Aluvión de acero",
+        "description": "Desata una ráfaga de hojas, aumentando la velocidad de ataque un 20% durante 12 s. (habilidad distintiva de Combate)"
+      },
+      "hemorrhage": {
+        "name": "Hemorragia",
+        "description": "Golpea al enemigo con daño de arma más {damage} y causa daño de sangrado durante 12 s. Otorga 1 punto de combo. (habilidad distintiva de Sutileza)"
+      },
+      "power_infusion": {
+        "name": "Infusión de poder",
+        "description": "Infunde poder a un objetivo amistoso, aumentando el poder con hechizos en 28 durante 15 s. (habilidad distintiva de Disciplina)"
+      },
+      "holy_nova": {
+        "name": "Nova Sagrada",
+        "description": "Provoca una explosión de luz Sagrada, sana a los aliados cercanos por {damage} y daña a los enemigos cercanos. (habilidad distintiva de Sagrado)"
+      },
+      "shadowform": {
+        "name": "Forma de las Sombras",
+        "description": "Adopta Forma de las Sombras, potenciando la magia de sombras hasta que vuelvas a cambiar. Lánzalo otra vez para volver a la forma normal. (habilidad distintiva de Sombras)"
+      },
+      "elemental_mastery": {
+        "name": "Maestría elemental",
+        "description": "Invoca la maestría elemental, haciendo que tu siguiente hechizo sea instantáneo. (habilidad distintiva de Elemental)"
+      },
+      "shamanistic_rage": {
+        "name": "Ira del chamán",
+        "description": "Libera ira chamánica y restaura 160 de maná. (habilidad distintiva de Mejora)"
+      },
+      "natures_swiftness": {
+        "name": "Presteza de la Naturaleza",
+        "description": "Invoca a la naturaleza para hacer que tu siguiente hechizo sea instantáneo. (habilidad distintiva de Restauración)"
+      },
+      "siphon_life": {
+        "name": "Succionar vida",
+        "description": "Absorbe vida del enemigo, inflige {damage} de daño de las Sombras durante 30 s y te sana por el daño causado. (habilidad distintiva de Aflicción)"
+      },
+      "fel_domination": {
+        "name": "Dominación vil",
+        "description": "Domina energías viles, haciendo que tu siguiente hechizo sea instantáneo. (habilidad distintiva de Demonología)"
+      },
+      "conflagrate": {
+        "name": "Conflagrar",
+        "description": "Consume tu Inmolar en el enemigo para prenderlo e infligir {damage} de daño de Fuego. (habilidad distintiva de Destrucción)"
+      },
+      "moonkin_form": {
+        "name": "Forma de lechúcico lunar",
+        "description": "Adopta Forma de lechúcico lunar, potenciando el lanzamiento de hechizos hasta que vuelvas a cambiar. Lánzalo otra vez para volver a la forma normal. (habilidad distintiva de Equilibrio)"
+      },
+      "feral_charge": {
+        "name": "Carga feral",
+        "description": "Carga contra un enemigo y lo enraíza durante 1 s. Alcance de 8-25 m. (habilidad distintiva de Feral)"
+      },
+      "swiftmend": {
+        "name": "Alivio presto",
+        "description": "Consume un efecto de sanación en el tiempo sobre un objetivo amistoso para sanarlo por {damage}. (habilidad distintiva de Restauración)"
       },
       "summon_imp": {
         "name": "Invocar diablillo",

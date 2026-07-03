@@ -85,6 +85,9 @@ export const pl_PL: EnTranslations = {
       "title": "Talenty",
       "classTab": "Klasa",
       "specTab": "Specjalizacja",
+      "choicesTab": "Wybory",
+      "rowUnlockToast": "Nowy wybór talentu dostępny!",
+      "rowUnlocks": "Odblokowuje się na poziomie {level}",
       "available": "Dostępne",
       "spent": "Wydano",
       "pointSource": "Zdobywasz 1 punkt talentu na każdym poziomie od poziomu {first} do {cap}. Awansuj, aby zdobyć więcej punktów.",
@@ -131,7 +134,7 @@ export const pl_PL: EnTranslations = {
       "nothingStaged": "Brak zmian do zastosowania.",
       "pickSpecFirst": "Wybierz specjalizację, aby uzyskać dostęp do tego drzewka.",
       "unlockBanner": "Talenty odblokowane!",
-      "unlockHint": "Zdobyłeś swój pierwszy punkt talentu — naciśnij N, aby otworzyć Talenty.",
+      "unlockHint": "Wybory talentów są dostępne: naciśnij N, aby otworzyć Talenty.",
       "copy": "Kopiuj",
       "close": "Zamknij",
       "cancel": "Anuluj",
@@ -143,6 +146,8 @@ export const pl_PL: EnTranslations = {
         "noTree": "Twoja klasa nie ma jeszcze drzewka talentów.",
         "locked": "Nie odblokowałeś jeszcze talentów — pojawiają się na poziomie {level}.",
         "noSpec": "brak specjalizacji",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Talenty: {head} — wydano {spent}/{total} punktów ({breakdown}).",
         "breakdownClass": "Klasa {classPts}",
         "breakdownSpec": "Klasa {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const pl_PL: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Talenty i specjalizacje",
-      "intro": "Talenty to sposób, w jaki czynisz klasę swoją własną. Są opcjonalne, wyrozumiałe i łatwe do zmiany, więc możesz eksperymentować bez obaw.",
+      "intro": "Talenty pozwalają dopasować klasę do siebie. Są opcjonalne, wyrozumiałe i łatwe do zmiany, więc można eksperymentować bez obaw.",
       "whatHeading": "Co robią talenty",
-      "whatBody": "Wraz z awansowaniem zdobywasz punkty talentów, które wydajesz na drobne, stałe ulepszenia swoich zdolności i statystyk. Kształtują one to, jak gra się daną klasą, kierując ją ku większym obrażeniom, wytrzymalszej obronie lub silniejszemu leczeniu.",
+      "whatBody": "Wraz z poziomami odblokowują się rzędy talentów z kilkoma wyborami. Każdy wybór dodaje trwałe ulepszenie zdolności, statystyk lub narzędzi i kształtuje odczucie klasy w walce.",
       "howHeading": "Jak działają",
-      "howBody": "Talenty odblokowują się na 10. poziomie, a kolejne punkty zdobywasz w miarę wspinaczki ku maksimum. Wydajesz je w panelu talentów swojej klasy i możesz zapisać więcej niż jeden układ, aby przełączać się między buildami.",
-      "shareNote": "Gotowy zestaw można skopiować do krótkiego kodu do udostępniania i przekazać przyjacielowi, który wkleja go prosto do własnego panelu talentów, aby go wczytać.",
+      "howBody": "Rzędy odblokowują się podczas zdobywania poziomów, a specjalizacje otwierają się na poziomie 10. Wybierz specjalizację dla jej sztandarowej zdolności i mistrzostwa, potem w karcie Wybory wybierz po jednej opcji z każdego odblokowanego rzędu.",
+      "shareNote": "Gotowy build można skopiować jako krótki kod do udostępnienia i przekazać znajomemu, który wklei go prosto do własnego panelu talentów.",
       "resetTitle": "Nic nie jest na stałe",
-      "resetNote": "Talenty możesz zresetować w dowolnej chwili poza walką, więc wczesny wybór nigdy nie jest pułapką. Próbuj różnych rzeczy, sprawdzaj, co lubisz, i zmieniaj zdanie do woli.",
+      "resetNote": "Poza walką możesz w każdej chwili zresetować wybory, więc wczesna decyzja nigdy nie jest pułapką. Testuj, sprawdzaj co lubisz i zmieniaj bez ograniczeń.",
       "specsHeading": "Specjalizacje według klas",
-      "specsBody": "Każda klasa ma kilka specjalizacji, a każda z nich ma własną rolę i charakterystyczny motyw przewodni. Oto zarys ich wszystkich. Otwórz klasę, by poznać jej pełny zestaw."
+      "specsBody": "Każda klasa ma kilka specjalizacji, każda z własną rolą i głównym motywem. Oto ich ogólny kształt. Otwórz klasę, aby zobaczyć pełny zestaw."
     },
     "arenaPage": {
       "heading": "Arena i PvP",
@@ -3163,6 +3168,7 @@ export const pl_PL: EnTranslations = {
       "notEnoughMana": "Za mało many!",
       "notEnoughResource": "Za mało: {resource}!",
       "notEnoughHealth": "Za mało zdrowia.",
+      "nothingToConsume": "Brak efektu do pochłonięcia.",
       "targetMustDodge": "Twój cel musi najpierw zrobić unik.",
       "requiresCombo": "Ta umiejętność wymaga punktów kombinacji.",
       "requiresForm": "Musisz być w postaci: {form}.",
@@ -4337,6 +4343,318 @@ export const pl_PL: EnTranslations = {
       "berserker_rage": {
         "name": "Furia berserkera",
         "description": "Wpadnij w furię berserkera, generując 20 wściekłości. (Talent wojownika)"
+      },
+      "heroic_leap": {
+        "name": "Heroiczny skok",
+        "description": "Skacze na obszar celu, zadając pobliskim wrogom {damage} obrażeń fizycznych. (talent wojownika)"
+      },
+      "pummel": {
+        "name": "Okładanie",
+        "description": "Przerywa rzucanie zaklęć i blokuje zaklęcia tej szkoły na 4 s. (talent wojownika)"
+      },
+      "shield_wall": {
+        "name": "Mur tarcz",
+        "description": "Wznosi mur tarcz, znacznie zwiększając pancerz na 10 s. (talent wojownika)"
+      },
+      "last_stand": {
+        "name": "Ostatni bastion",
+        "description": "Tymczasowo zwiększa Wytrzymałość na 15 s, zwiększając maksymalne zdrowie. (talent wojownika)"
+      },
+      "bladestorm": {
+        "name": "Burza ostrzy",
+        "description": "Zamienia cię w burzę stali, uderzając pobliskich wrogów co sekundę za {damage}. (talent wojownika)"
+      },
+      "avatar": {
+        "name": "Awatar",
+        "description": "Przemienia cię w kolosa, zwiększając siłę ataku na 20 s. (talent wojownika)"
+      },
+      "rallying_cry": {
+        "name": "Okrzyk mobilizujący",
+        "description": "Wydaje mobilizujący okrzyk, zwiększając siłę ataku pobliskich sojuszników na 10 s. (talent wojownika)"
+      },
+      "counterspell": {
+        "name": "Kontrzaklęcie",
+        "description": "Kontruje rzucanie zaklęć wroga i blokuje zaklęcia tej szkoły na 6 s. (talent maga)"
+      },
+      "ice_lance": {
+        "name": "Lodowa lanca",
+        "description": "Ciska odłamkiem lodu, zadając {damage} obrażeń od Mrozu. Zadaje potrójne obrażenia unieruchomionym celom."
+      },
+      "presence_of_mind": {
+        "name": "Przytomność umysłu",
+        "description": "Sprawia, że twoje następne zaklęcie z czasem rzucania jest natychmiastowe. Trwa 60 s. (talent maga)"
+      },
+      "blink": {
+        "name": "Mgnienie",
+        "description": "Teleportuje cię 15 m do przodu i uwalnia z unieruchomień. (talent maga)"
+      },
+      "ice_block": {
+        "name": "Bryła lodu",
+        "description": "Zamyka cię w lodzie, pochłaniając ogromne obrażenia przez 8 s. (talent maga)"
+      },
+      "deep_freeze": {
+        "name": "Głębokie zamrożenie",
+        "description": "Głęboko zamraża cel, zadając {damage} obrażeń od Mrozu i ogłuszając go na 4 s. (talent maga)"
+      },
+      "meteor": {
+        "name": "Meteor",
+        "description": "Sprowadza meteor na obszar celu, zadając {damage} obrażeń od Ognia i podpalając ziemię. (talent maga)"
+      },
+      "evocation": {
+        "name": "Ewokacja",
+        "description": "Szybko przywraca manę. (talent maga)"
+      },
+      "rebuke": {
+        "name": "Nagana",
+        "description": "Przerywa rzucanie zaklęć i blokuje zaklęcia tej szkoły na 4 s. (talent paladyna)"
+      },
+      "crusader_strike": {
+        "name": "Cios krzyżowca",
+        "description": "Uderza cel za obrażenia broni plus {damage} obrażeń od Świętości. (talent paladyna)"
+      },
+      "holy_wrath": {
+        "name": "Święty gniew",
+        "description": "Wyzwala świętą moc i zadaje pobliskim wrogom {damage} obrażeń. (talent paladyna)"
+      },
+      "divine_shield": {
+        "name": "Boska tarcza",
+        "description": "Osłania cię świętą mocą, pochłaniając ogromne obrażenia przez 8 s. (talent paladyna)"
+      },
+      "avenging_wrath": {
+        "name": "Mściwy gniew",
+        "description": "Zwiększa siłę ataku i moc zaklęć na 20 s. (talent paladyna)"
+      },
+      "hammer_of_wrath": {
+        "name": "Młot gniewu",
+        "description": "Rzuca święty młot w rannego wroga, zadając {damage} obrażeń od Świętości. Tylko poniżej 20% zdrowia. (talent paladyna)"
+      },
+      "counter_shot": {
+        "name": "Kontrstrzał",
+        "description": "Przerywa rzucanie zaklęć i blokuje zaklęcia tej szkoły na 4 s. (talent łowcy)"
+      },
+      "frost_trap": {
+        "name": "Pułapka mrozu",
+        "description": "Zamraża wrogów w obszarze celu na 3 s. (talent łowcy)"
+      },
+      "mend_pet": {
+        "name": "Uleczenie zwierzaka",
+        "description": "Leczy sojuszniczy cel o {damage} przez 15 s. (talent łowcy)"
+      },
+      "multi_shot": {
+        "name": "Wielostrzał",
+        "description": "Wystrzeliwuje kilka pocisków, trafiając pobliskich wrogów za {damage}. (talent łowcy)"
+      },
+      "deterrence": {
+        "name": "Odstraszanie",
+        "description": "Zwiększa szansę uniku o 50% na 10 s. (talent łowcy)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Aspekt dziczy",
+        "description": "Inspiruje pobliskich sojuszników, zwiększając siłę ataku na 5 min. (talent łowcy)"
+      },
+      "kick": {
+        "name": "Kopnięcie",
+        "description": "Przerywa rzucanie zaklęć i blokuje zaklęcia tej szkoły na 4 s. (talent łotrzyka)"
+      },
+      "preparation": {
+        "name": "Przygotowanie",
+        "description": "Kończy czas odnowienia Sprintu, Uniku i Zniknięcia. (talent łotrzyka)"
+      },
+      "ghostly_strike": {
+        "name": "Widmowy cios",
+        "description": "Uderza wroga za obrażenia broni plus {damage} i krótko zwiększa unik. Daje 1 punkt combo. (talent łotrzyka)"
+      },
+      "cloak_of_shadows": {
+        "name": "Płaszcz cieni",
+        "description": "Otula cię cieniami, pochłaniając obrażenia przez 5 s. (talent łotrzyka)"
+      },
+      "shadowstep": {
+        "name": "Cienisty krok",
+        "description": "Przechodzisz przez cienie ku celowi. (talent łotrzyka)"
+      },
+      "silence": {
+        "name": "Cisza",
+        "description": "Wycisza cel na 4 s. (talent kapłana)"
+      },
+      "psychic_scream": {
+        "name": "Psychiczny krzyk",
+        "description": "Przeraża pobliskich wrogów do 4 s. Obrażenia mogą przerwać efekt. (talent kapłana)"
+      },
+      "inner_focus": {
+        "name": "Wewnętrzne skupienie",
+        "description": "Sprawia, że następne zaklęcie jest darmowe. Trwa 60 s. (talent kapłana)"
+      },
+      "desperate_prayer": {
+        "name": "Desperacka modlitwa",
+        "description": "Natychmiast leczy cię o {damage}. (talent kapłana)"
+      },
+      "prayer_of_healing": {
+        "name": "Modlitwa uzdrowienia",
+        "description": "Leczy pobliskich sojuszników o {damage}. (talent kapłana)"
+      },
+      "mind_sear": {
+        "name": "Spopielenie umysłu",
+        "description": "Kanalizuje energię Cienia w obszarze celu, zadając pobliskim wrogom {damage} obrażeń co sekundę. (talent kapłana)"
+      },
+      "earthbind": {
+        "name": "Uwiązanie ziemi",
+        "description": "Wiąże pobliskich wrogów z ziemią i unieruchamia ich na 2 s. (talent szamana)"
+      },
+      "healing_stream": {
+        "name": "Strumień leczenia",
+        "description": "Odnawia sojuszniczy cel przez 12 s. (talent szamana)"
+      },
+      "chain_lightning": {
+        "name": "Łańcuch błyskawic",
+        "description": "Ciska błyskawice w obszar celu, zadając pobliskim wrogom {damage} obrażeń. (talent szamana)"
+      },
+      "bloodlust": {
+        "name": "Żądza krwi",
+        "description": "Wprawia pobliskich sojuszników w szał, zwiększając szybkość ataku na 15 s. (talent szamana)"
+      },
+      "spell_lock": {
+        "name": "Blokada czaru",
+        "description": "Przerywa rzucanie zaklęć i blokuje zaklęcia tej szkoły na 5 s. (talent czarnoksiężnika)"
+      },
+      "howl_of_terror": {
+        "name": "Wycie grozy",
+        "description": "Przeraża pobliskich wrogów do 3 s. Obrażenia mogą przerwać efekt. (talent czarnoksiężnika)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Klątwa wyczerpania",
+        "description": "Przeklina cel, zmniejszając szybkość ruchu o 30% na 12 s. (talent czarnoksiężnika)"
+      },
+      "death_coil": {
+        "name": "Spirala śmierci",
+        "description": "Uderza wroga za {damage} obrażeń od Cienia, po czym przeraża go na 3 s. Ta wersja nie leczy rzucającego. (talent czarnoksiężnika)"
+      },
+      "chaos_bolt": {
+        "name": "Pocisk chaosu",
+        "description": "Ciska chaotyczny pocisk ognia za {damage} obrażeń od Ognia. (talent czarnoksiężnika)"
+      },
+      "metamorphosis": {
+        "name": "Metamorfoza",
+        "description": "Przyjmujesz demoniczną moc, zwiększając pancerz i siłę ataku na 20 s. (talent czarnoksiężnika)"
+      },
+      "skull_bash": {
+        "name": "Uderzenie czaszką",
+        "description": "Przerywa rzucanie zaklęć i blokuje zaklęcia tej szkoły na 4 s. (talent druida)"
+      },
+      "innervate": {
+        "name": "Pobudzenie",
+        "description": "Natychmiast przywraca 200 aktualnego zasobu. (talent druida)"
+      },
+      "frenzied_regeneration": {
+        "name": "Szaleńcza regeneracja",
+        "description": "Regeneruje zdrowie przez 10 s. Tylko Forma niedźwiedzia. (talent druida)"
+      },
+      "berserk": {
+        "name": "Berserk",
+        "description": "Zwiększa siłę ataku na 15 s. (talent druida)"
+      },
+      "tranquility": {
+        "name": "Ukojenie",
+        "description": "Kanalizuje odnawiającą energię, lecząc pobliskich sojuszników co sekundę. (talent druida)"
+      },
+      "holy_shock": {
+        "name": "Święty wstrząs",
+        "description": "Razisz przyjazny cel Świętą energią, lecząc go za {damage}. (specjalizacja Świętość)"
+      },
+      "holy_shield": {
+        "name": "Święta tarcza",
+        "description": "Osłaniasz się Świętą mocą na 10 sek., zwiększając pancerz o 90 i rażąc napastników w zwarciu za 12 obrażeń Świętych. (specjalizacja Ochrona)"
+      },
+      "repentance": {
+        "name": "Skrucha",
+        "description": "Wprowadza wroga w stan medytacji na maksymalnie 6 sek. Jakiekolwiek obrażenia przerywają efekt. (specjalizacja Odwet)"
+      },
+      "bestial_wrath": {
+        "name": "Bestialski gniew",
+        "description": "Wpadasz w bestialski szał, zwiększając siłę ataku o 55 na 15 sek. (specjalizacja Władca Bestii)"
+      },
+      "trueshot_aura": {
+        "name": "Aura celnego strzału",
+        "description": "Inspiruje pobliskich sojuszników, zwiększając siłę ataku o 35 na 5 min. (specjalizacja Strzelectwo)"
+      },
+      "wyvern_sting": {
+        "name": "Żądło wiwerny",
+        "description": "Żądli wroga z dystansu, obezwładniając go na maksymalnie 4 sek. Jakiekolwiek obrażenia przerywają efekt. (specjalizacja Przetrwanie)"
+      },
+      "arcane_power": {
+        "name": "Moc Arkanów",
+        "description": "Zwiększa obrażenia zaklęć o 20% i przyspieszenie zaklęć o 10% na 10 sek. (specjalizacja Arkana)"
+      },
+      "combustion": {
+        "name": "Zapłon",
+        "description": "Zwiększa szansę na krytyczny efekt zaklęć o 50% na 15 sek. (specjalizacja Ogień)"
+      },
+      "icy_veins": {
+        "name": "Lodowe Żyły",
+        "description": "Zwiększa przyspieszenie zaklęć o 30% oraz zapobiega przerwaniu i opóźnieniu rzucania na 10 sek. (specjalizacja Mróz)"
+      },
+      "cone_of_cold": {
+        "name": "Stożek zimna",
+        "description": "Razisz pobliskich wrogów mrozem, zadając {damage} obrażeń od Mrozu. (talent maga)"
+      },
+      "cold_blood": {
+        "name": "Zimna krew",
+        "description": "Skupia twoją morderczą intencję, aby następny atak był trafieniem krytycznym. (specjalizacja Zabójstwo)"
+      },
+      "blade_flurry": {
+        "name": "Nawałnica ostrzy",
+        "description": "Uwalnia nawałnicę ostrzy, zwiększając szybkość ataku o 20% na 12 sek. (specjalizacja Walka)"
+      },
+      "hemorrhage": {
+        "name": "Krwotok",
+        "description": "Uderza wroga za obrażenia broni plus {damage} i powoduje krwawienie przez 12 sek. Daje 1 punkt combo. (specjalizacja Subtelność)"
+      },
+      "power_infusion": {
+        "name": "Infuzja mocy",
+        "description": "Napełnia przyjazny cel mocą, zwiększając moc zaklęć o 28 na 15 sek. (specjalizacja Dyscyplina)"
+      },
+      "holy_nova": {
+        "name": "Święta nova",
+        "description": "Wywołuje wybuch Świętego światła, leczy pobliskich sojuszników za {damage} i rani pobliskich wrogów. (specjalizacja Świętość)"
+      },
+      "shadowform": {
+        "name": "Postać cienia",
+        "description": "Przyjmujesz postać cienia, wzmacniając magię cienia do czasu powrotu. Rzuć ponownie, aby wrócić do zwykłej postaci. (specjalizacja Cień)"
+      },
+      "elemental_mastery": {
+        "name": "Mistrzostwo żywiołów",
+        "description": "Przywołuje mistrzostwo żywiołów, sprawiając, że następne zaklęcie jest natychmiastowe. (specjalizacja Żywioły)"
+      },
+      "shamanistic_rage": {
+        "name": "Szamański gniew",
+        "description": "Uwalnia szamański gniew, przywracając 160 many. (specjalizacja Wzmocnienie)"
+      },
+      "natures_swiftness": {
+        "name": "Szybkość natury",
+        "description": "Przywołuje naturę, aby następne zaklęcie było natychmiastowe. (specjalizacja Odnowa)"
+      },
+      "siphon_life": {
+        "name": "Wyssanie życia",
+        "description": "Wysysa życie z wroga, zadając {damage} obrażeń od Cienia przez 30 sek. i lecząc cię za zadane obrażenia. (specjalizacja Udręka)"
+      },
+      "fel_domination": {
+        "name": "Dominacja spaczenia",
+        "description": "Opanowuje spaczonymi energiami, sprawiając, że następne zaklęcie jest natychmiastowe. (specjalizacja Demonologia)"
+      },
+      "conflagrate": {
+        "name": "Pożoga",
+        "description": "Zużywa twoje podpalenie na wrogu, aby zajął się ogniem i otrzymał {damage} obrażeń od Ognia. (specjalizacja Zniszczenie)"
+      },
+      "moonkin_form": {
+        "name": "Postać księżycowej sowy",
+        "description": "Przyjmujesz postać księżycowej sowy, wzmacniając rzucanie zaklęć do czasu powrotu. Rzuć ponownie, aby wrócić do zwykłej postaci. (specjalizacja Równowaga)"
+      },
+      "feral_charge": {
+        "name": "Dzika szarża",
+        "description": "Szarżujesz na wroga i unieruchamiasz go na 1 sek. Zasięg 8-25 m. (specjalizacja Dzikość)"
+      },
+      "swiftmend": {
+        "name": "Szybkie uzdrowienie",
+        "description": "Zużywa efekt leczenia w czasie na przyjaznym celu, aby uleczyć go za {damage}. (specjalizacja Odnowa)"
       },
       "summon_imp": {
         "name": "Przywołanie chochlika",

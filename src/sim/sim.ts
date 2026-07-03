@@ -46,12 +46,18 @@ import {
   healingThreat as healingThreatImpl,
   hexOutputMult as hexOutputMultImpl,
 } from './combat/heal';
+import {
+  noteSpellHit,
+  spellCritBonusFromAuras,
+  spellDamageMultFromAuras,
+} from './combat/spell_combat';
 import { isSpellResisted } from './combat/spell_resist';
 // A3: the augment/power-up content helpers used by the Fiesta match logic
 // (AUGMENTS_BY_ID/AugmentDef/eligibleAugments/POWERUPS/PowerupDef/tierForWave)
 // moved to social/fiesta.ts with that logic; sim.ts keeps only the type used by
 // the PlayerMeta interface + the power-up catalog the fiestaMatchInfo accessor reads.
 import { type AugmentSpecial, type AugmentTier, POWERUPS_BY_ID } from './content/augments';
+import type { ChoiceRowLevel } from './content/choice_rows';
 import {
   classHasSkin,
   EVENT_SKIN_TOKEN_ID,
@@ -72,7 +78,6 @@ import {
   type SavedLoadout,
   type TalentAllocation,
   type TalentModifiers,
-  talentPointsAtLevel,
 } from './content/talents';
 import { applyCooldowns, type SavedCooldowns, serializeCooldowns } from './cooldown_persist';
 import type { DelveShopGate, DelveShopOffer } from './data';
@@ -179,13 +184,13 @@ import * as petAi from './pet/pet_ai';
 import * as petCommands from './pet/pet_commands';
 import {
   applyTalentAllocation,
+  chooseTalentRow,
   deleteTalentLoadout,
+  resetTalentRows,
   respecTalents,
   saveTalentLoadout,
   setTalentSpec,
-  spendTalentPoint,
   switchTalentLoadout,
-  talentPointBudget,
 } from './progression/talents';
 import { prestige as prestigeImpl, updateRested } from './progression/xp';
 import { advancePendingProjectiles, type PendingProjectile } from './projectile_travel';
@@ -1248,15 +1253,14 @@ export class Sim {
           cls,
           {
             spec: s.talents.spec ?? null,
-            ranks: { ...s.talents.ranks },
-            choices: { ...s.talents.choices },
+            rows: { ...(s.talents.rows ?? {}) },
           },
-          talentPointsAtLevel(player.level),
+          player.level,
         );
       if (s.loadouts)
         meta.loadouts = s.loadouts.map((l) => ({
           name: l.name,
-          alloc: cloneAllocation(l.alloc),
+          alloc: repairAllocation(cls, l.alloc, player.level),
           bar: [...(l.bar ?? [])],
         }));
       if (typeof s.activeLoadout === 'number') meta.activeLoadout = s.activeLoadout;
@@ -2027,6 +2031,7 @@ export class Sim {
       applyKnockback: sim.applyKnockback.bind(sim),
       diminishedCrowdControlDuration: sim.diminishedCrowdControlDuration.bind(sim),
       hostilesInRadius: sim.hostilesInRadius.bind(sim),
+      friendliesInRadius: sim.friendliesInRadius.bind(sim),
       breakStealth: sim.breakStealth.bind(sim),
       applyTaunt: sim.applyTaunt.bind(sim),
       summonPet: sim.summonPet.bind(sim),
@@ -2114,6 +2119,7 @@ export class Sim {
       swingIntervalMult: sim.swingIntervalMult.bind(sim),
       mobEffectiveMeleeRange: sim.mobEffectiveMeleeRange.bind(sim),
       mobCanSwim: sim.mobCanSwim.bind(sim),
+      resolveMove: sim.resolveMove.bind(sim),
       resolveMovePoint: sim.resolveMovePoint.bind(sim),
       // P1a pet AI lives in src/sim/pet/pet_ai.ts; locomotion.updateMob reaches it
       // through this seam binding (late-bound arrow so sim.ctx resolves at call time).
@@ -2330,20 +2336,10 @@ export class Sim {
   // playerMods (the Fiesta overlay) stay on Sim.
   // -------------------------------------------------------------------------
 
-  talentPoints(pid?: number): { total: number; spent: number } {
-    return talentPointBudget(this.ctx, pid);
-  }
-
   // Commit a whole staged allocation in one shot (the UI's "Apply"). Rejects any
   // allocation that fails server-side validation with a reason event (FR-4.5).
   applyTalents(alloc: TalentAllocation, pid?: number): boolean {
     return applyTalentAllocation(this.ctx, alloc, pid);
-  }
-
-  // Spend a single point into a node (incremental API; the UI mostly stages then
-  // applies). Validated identically by building + checking a candidate alloc.
-  spendTalent(nodeId: string, pid?: number): boolean {
-    return spendTalentPoint(this.ctx, nodeId, pid);
   }
 
   // Choose / change specialization. Switching specs drops the previous spec
@@ -2355,6 +2351,14 @@ export class Sim {
   // Free respec (out of combat): wipe all talent points. Spec is retained.
   respec(pid?: number): boolean {
     return respecTalents(this.ctx, pid);
+  }
+
+  chooseRow(level: ChoiceRowLevel, optionId: string, pid?: number): boolean {
+    return chooseTalentRow(this.ctx, level, optionId, pid);
+  }
+
+  resetRows(pid?: number): boolean {
+    return resetTalentRows(this.ctx, pid);
   }
 
   // Save the current build (talents + spec + the given action-bar slot map) as a
@@ -3006,7 +3010,9 @@ export class Sim {
     });
     for (const target of this.hostilesInRadius(source, effect.pos, effect.radius)) {
       if (!this.hasLineOfSight(source, target)) continue;
-      const dmg = Math.round(this.rng.range(effect.min, effect.max) + (effect.spBonus ?? 0));
+      const isSpell = effect.school !== 'physical';
+      const rawDmg = this.rng.range(effect.min, effect.max) + (effect.spBonus ?? 0);
+      const dmg = Math.round(isSpell ? rawDmg * spellDamageMultFromAuras(source) : rawDmg);
       this.dealDamage(
         source,
         target,
@@ -3095,7 +3101,7 @@ export class Sim {
   }
 
   private spellCrit(p: Entity): number {
-    return 0.05 + p.stats.int * 0.0008;
+    return 0.05 + p.stats.int * 0.0008 + spellCritBonusFromAuras(p);
   }
 
   // Heal core, heal multipliers, heal-absorb soak, crit-vuln bonus, and the
@@ -3269,7 +3275,10 @@ export class Sim {
     }
     if (category === 'fear') {
       target.ccDr.set(category, { stage: stage + 1, resetAt: this.time + reset });
-      return PVP_FEAR_DR_DURATIONS[Math.min(stage, PVP_FEAR_DR_DURATIONS.length - 1)];
+      return Math.min(
+        duration,
+        PVP_FEAR_DR_DURATIONS[Math.min(stage, PVP_FEAR_DR_DURATIONS.length - 1)],
+      );
     }
     if (stage >= PVP_CC_DR_MULTIPLIERS.length) return null;
     target.ccDr.set(category, { stage: stage + 1, resetAt: this.time + reset });
@@ -3280,6 +3289,14 @@ export class Sim {
     const out: Entity[] = [];
     this.grid.forEachInRadius(pos.x, pos.z, radius, (e) => {
       if (e.id !== source.id && !e.dead && this.isHostileTo(source, e)) out.push(e);
+    });
+    return out;
+  }
+
+  private friendliesInRadius(source: Entity, pos: Vec3, radius: number): Entity[] {
+    const out: Entity[] = [];
+    this.grid.forEachInRadius(pos.x, pos.z, radius, (e) => {
+      if (!e.dead && (e.id === source.id || this.isFriendlyTo(source, e))) out.push(e);
     });
     return out;
   }

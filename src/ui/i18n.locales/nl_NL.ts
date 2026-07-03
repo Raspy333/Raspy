@@ -2188,9 +2188,11 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'game.talents.specTab': 'Specialisatie',
   'game.talents.spent': 'Besteed',
   'game.talents.title': 'Talenten',
+  'game.talents.choicesTab': 'Keuzes',
+  'game.talents.rowUnlockToast': 'Nieuwe talentkeuze beschikbaar!',
+  'game.talents.rowUnlocks': 'Ontgrendelt op niveau {level}',
   'game.talents.unlockBanner': 'Talenten Ontgrendeld!',
-  'game.talents.unlockHint':
-    'Je hebt je eerste talentpunt verdiend — druk op N om Talenten te openen.',
+  'game.talents.unlockHint': 'Talentkeuzes zijn beschikbaar: druk op N om Talenten te openen.',
   'game.xp.lv': 'Nv',
   'game.xp.maxLevel': 'MAX NIVEAU',
   'game.xp.rested': 'Uitgerust',
@@ -3135,20 +3137,20 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'guide.tagline': 'Een MMO in klassieke stijl die je gratis in je browser speelt.',
   'guide.talentsPage.heading': 'Talenten en specialisaties',
   'guide.talentsPage.howBody':
-    'Talenten gaan open op niveau 10, en je blijft punten verdienen terwijl je richting het maximum klimt. Je besteedt ze in het talentpaneel van je klasse, en je kunt meer dan één indeling opslaan om tussen builds te wisselen.',
+    'Rijen openen terwijl je levelt, en specialisaties openen op level 10. Kies een specialisatie voor de kenmerkende vaardigheid en beheersing, gebruik daarna het tabblad Keuzes om één optie uit elke vrijgespeelde rij te kiezen.',
   'guide.talentsPage.howHeading': 'Hoe ze werken',
   'guide.talentsPage.intro':
-    'Met talenten maak je een klasse helemaal van jezelf. Ze zijn optioneel, vergevingsgezind en makkelijk te wijzigen, zodat je zonder angst kunt experimenteren.',
+    'Talenten maken een klasse van jou. Ze zijn optioneel, vergevingsgezind en makkelijk te wijzigen, zodat je zonder zorgen kunt experimenteren.',
   'guide.talentsPage.resetNote':
-    'Je kunt je talenten op elk moment dat je buiten gevecht bent resetten, dus een vroege keuze is nooit een valkuil. Probeer dingen uit, kijk wat je bevalt en verander vrijuit van gedachten.',
+    'Je kunt je keuzes resetten wanneer je buiten gevecht bent, dus een vroege keuze is nooit een val. Probeer dingen, kijk wat je bevalt en wijzig vrij.',
   'guide.talentsPage.resetTitle': 'Niets is permanent',
   'guide.talentsPage.shareNote':
-    'Een afgeronde build kun je kopiëren naar een korte deelbare code en aan een vriend geven, die hem rechtstreeks in zijn eigen talentenpaneel plakt om hem te laden.',
+    'Een afgeronde build kun je kopiëren als korte deelcode en aan een vriend geven, die hem direct in het eigen talentpaneel plakt.',
   'guide.talentsPage.specsBody':
-    'Elke klasse heeft een handvol specialisaties, elk met een eigen rol en een kenmerkende focus. Hier zie je de vorm van allemaal. Open een klasse voor de volledige uitrusting.',
+    'Elke klasse heeft meerdere specialisaties, elk met een eigen rol en kenmerkende focus. Hier zie je de vorm van allemaal. Open een klasse voor de volledige kit.',
   'guide.talentsPage.specsHeading': 'Specialisaties per klasse',
   'guide.talentsPage.whatBody':
-    'Naarmate je in niveau stijgt, verdien je talentpunten om te besteden aan kleine, permanente verbeteringen van je vaardigheden en attributen. Ze bepalen hoe een klasse aanvoelt en buigen die naar meer schade, stevigere verdediging of sterkere genezing.',
+    'Tijdens het levelen speel je talentrijen vrij met een klein aantal keuzes. Elke keuze voegt een permanente verbetering toe aan je vaardigheden, statistieken of gereedschap en bepaalt hoe je klasse in gevecht voelt.',
   'guide.talentsPage.whatHeading': 'Wat talenten doen',
   'guide.toc.heading': 'Op deze pagina',
   'guide.viewer.canvasLabel': 'Draaibaar 3D-model van {name}',
@@ -3382,6 +3384,7 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hud.errors.noTarget': 'Je hebt geen doelwit.',
   'hud.errors.notEnoughEnergy': 'Niet genoeg energie!',
   'hud.errors.notEnoughHealth': 'Niet genoeg gezondheid.',
+  'hud.errors.nothingToConsume': 'Niets om te verbruiken.',
   'hud.errors.notEnoughMana': 'Niet genoeg mana!',
   'hud.errors.notEnoughRage': 'Niet genoeg woede!',
   'hud.errors.notEnoughResource': 'Niet genoeg {resource}!',
@@ -5150,4 +5153,236 @@ export const nl_NL: Partial<Record<TranslationKey, string>> = {
   'hudChrome.nativeUpdate.notNow': 'Niet nu',
   'hudChrome.nativeUpdate.title': 'Update beschikbaar',
   'hudChrome.nativeUpdate.update': 'Bijwerken',
+  'entities.abilities.holy_shock.name': 'Heilige schok',
+  'entities.abilities.holy_shock.description':
+    'Schokt een bevriend doelwit met Heilige energie en geneest het voor {damage}. (Heilig signatuur)',
+  'entities.abilities.holy_shield.name': 'Heilig schild',
+  'entities.abilities.holy_shield.description':
+    'Beschermt je 10 sec met Heilige kracht, verhoogt pantser met 90 en raakt melee-aanvallers voor 12 Heilige schade. (Bescherming signatuur)',
+  'entities.abilities.repentance.name': 'Berouw',
+  'entities.abilities.repentance.description':
+    'Brengt de vijand tot 6 sec in een meditatieve staat. Elke schade verbreekt het effect. (Vergelding signatuur)',
+  'entities.abilities.bestial_wrath.name': 'Beestachtige woede',
+  'entities.abilities.bestial_wrath.description':
+    'Stuurt je in beestachtige razernij, waardoor aanvalskracht 15 sec met 55 toeneemt. (Beestbeheersing signatuur)',
+  'entities.abilities.trueshot_aura.name': 'Zuiver schot-aura',
+  'entities.abilities.trueshot_aura.description':
+    'Inspireert nabije bondgenoten, waardoor aanvalskracht 5 min met 35 toeneemt. (Scherpschutter signatuur)',
+  'entities.abilities.wyvern_sting.name': 'Wyvernsteek',
+  'entities.abilities.wyvern_sting.description':
+    'Steekt de vijand van afstand en maakt hem tot 4 sec uitgeschakeld. Elke schade verbreekt het effect. (Overleving signatuur)',
+  'entities.abilities.arcane_power.name': 'Arcanekracht',
+  'entities.abilities.arcane_power.description':
+    'Verhoogt spreukschade met 20% en spreukhaast met 10% gedurende 10 sec. (Arcane-signatuur)',
+  'entities.abilities.combustion.name': 'Verbranding',
+  'entities.abilities.combustion.description':
+    'Verhoogt de kritieke kans van spreuken met 50% gedurende 15 sec. (Fire-signatuur)',
+  'entities.abilities.icy_veins.name': 'IJzige Aders',
+  'entities.abilities.icy_veins.description':
+    'Verhoogt spreukhaast met 30% en voorkomt onderbreking en terugslag van spreuken gedurende 10 sec. (Frost-signatuur)',
+  'entities.abilities.cone_of_cold.name': 'Kegel van kou',
+  'entities.abilities.cone_of_cold.description':
+    'Bestookt nabije vijanden met vorst voor {damage} vorstschade. (magiërstalent)',
+  'entities.abilities.cold_blood.name': 'Koud bloed',
+  'entities.abilities.cold_blood.description':
+    'Bundelt je dodelijke intentie zodat je volgende aanval een kritieke treffer is. (Moord signatuur)',
+  'entities.abilities.blade_flurry.name': 'Klingenvlaag',
+  'entities.abilities.blade_flurry.description':
+    'Ontketent een vlaag van klingen, waardoor aanvalssnelheid 12 sec met 20% toeneemt. (Gevecht signatuur)',
+  'entities.abilities.hemorrhage.name': 'Bloeding',
+  'entities.abilities.hemorrhage.description':
+    'Raakt de vijand voor wapenschade plus {damage} en veroorzaakt bloedschade gedurende 12 sec. Geeft 1 combopunt. (Subtiliteit signatuur)',
+  'entities.abilities.power_infusion.name': 'Krachtinfusie',
+  'entities.abilities.power_infusion.description':
+    'Doordrenkt een bevriend doelwit met kracht, waardoor spreukkracht 15 sec met 28 toeneemt. (Discipline signatuur)',
+  'entities.abilities.holy_nova.name': 'Heilige nova',
+  'entities.abilities.holy_nova.description':
+    'Veroorzaakt een explosie van Heilig licht, geneest nabije bondgenoten voor {damage} en beschadigt nabije vijanden. (Heilig signatuur)',
+  'entities.abilities.shadowform.name': 'Schaduwvorm',
+  'entities.abilities.shadowform.description':
+    'Neem schaduwvorm aan en versterk schaduwmagie totdat je terugschakelt. Spreek opnieuw uit om terug te keren naar normale vorm. (Schaduw signatuur)',
+  'entities.abilities.elemental_mastery.name': 'Elementaire meesterschap',
+  'entities.abilities.elemental_mastery.description':
+    'Roept elementaire meesterschap aan, waardoor je volgende spreuk onmiddellijk is. (Elementair signatuur)',
+  'entities.abilities.shamanistic_rage.name': 'Sjamanistische woede',
+  'entities.abilities.shamanistic_rage.description':
+    'Laat sjamanistische woede los en herstelt 160 mana. (Versterking signatuur)',
+  'entities.abilities.natures_swiftness.name': 'Snelheid van de natuur',
+  'entities.abilities.natures_swiftness.description':
+    'Roept de natuur aan om je volgende spreuk onmiddellijk te maken. (Herstel signatuur)',
+  'entities.abilities.siphon_life.name': 'Levenshevel',
+  'entities.abilities.siphon_life.description':
+    'Hevelt leven uit de vijand, veroorzaakt {damage} Schaduwschade gedurende 30 sec en geneest je voor de toegebrachte schade. (Kwelling signatuur)',
+  'entities.abilities.fel_domination.name': 'Duivelse overheersing',
+  'entities.abilities.fel_domination.description':
+    'Overheerst duivelse energieën, waardoor je volgende spreuk onmiddellijk is. (Demonologie signatuur)',
+  'entities.abilities.conflagrate.name': 'Ontvlamming',
+  'entities.abilities.conflagrate.description':
+    'Verbruikt je Verbranden op de vijand om hem te ontsteken voor {damage} Vuurschade. (Vernietiging signatuur)',
+  'entities.abilities.moonkin_form.name': 'Maanuilvorm',
+  'entities.abilities.moonkin_form.description':
+    'Neem maanuilvorm aan en versterk spreuken totdat je terugschakelt. Spreek opnieuw uit om terug te keren naar normale vorm. (Balans signatuur)',
+  'entities.abilities.feral_charge.name': 'Wilde stormloop',
+  'entities.abilities.feral_charge.description':
+    'Storm op een vijand af en wortel hem 1 sec. Bereik 8-25 m. (Wildernis signatuur)',
+  'entities.abilities.swiftmend.name': 'Snelle genezing',
+  'entities.abilities.swiftmend.description':
+    'Verbruikt een genezing-over-tijd-effect op een bevriend doelwit om het voor {damage} te genezen. (Herstel signatuur)',
+  'entities.abilities.heroic_leap.name': 'Salto heroico',
+  'entities.abilities.heroic_leap.description':
+    'Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)',
+  'entities.abilities.pummel.name': 'Zurrar',
+  'entities.abilities.pummel.description':
+    'Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)',
+  'entities.abilities.shield_wall.name': 'Muro de escudo',
+  'entities.abilities.shield_wall.description':
+    'Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)',
+  'entities.abilities.last_stand.name': 'Última carga',
+  'entities.abilities.last_stand.description':
+    'Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)',
+  'entities.abilities.bladestorm.name': 'Filotormenta',
+  'entities.abilities.bladestorm.description':
+    'Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)',
+  'entities.abilities.avatar.name': 'Avatar',
+  'entities.abilities.avatar.description':
+    'Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)',
+  'entities.abilities.rallying_cry.name': 'Grito de convocación',
+  'entities.abilities.rallying_cry.description':
+    'Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)',
+  'entities.abilities.counterspell.name': 'Contrahechizo',
+  'entities.abilities.counterspell.description':
+    'Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)',
+  'entities.abilities.ice_lance.name': 'Lanza de hielo',
+  'entities.abilities.ice_lance.description':
+    'Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados.',
+  'entities.abilities.presence_of_mind.name': 'Presencia mental',
+  'entities.abilities.presence_of_mind.description':
+    'Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)',
+  'entities.abilities.blink.name': 'Traslación',
+  'entities.abilities.blink.description':
+    'Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)',
+  'entities.abilities.ice_block.name': 'Bloque de hielo',
+  'entities.abilities.ice_block.description':
+    'Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)',
+  'entities.abilities.deep_freeze.name': 'Congelación profunda',
+  'entities.abilities.deep_freeze.description':
+    'Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)',
+  'entities.abilities.meteor.name': 'Meteoro',
+  'entities.abilities.meteor.description':
+    'Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)',
+  'entities.abilities.evocation.name': 'Evocación',
+  'entities.abilities.evocation.description': 'Restaura maná rápidamente. (Talento de mago)',
+  'entities.abilities.rebuke.name': 'Berisping',
+  'entities.abilities.rebuke.description':
+    'Onderbreekt spreuken en verhindert 4 sec. lang spreuken van die school. (paladijntalent)',
+  'entities.abilities.crusader_strike.name': 'Kruisvaardersslag',
+  'entities.abilities.crusader_strike.description':
+    'Treft het doel voor wapenschade plus {damage} Heilige schade. (paladijntalent)',
+  'entities.abilities.holy_wrath.name': 'Heilige toorn',
+  'entities.abilities.holy_wrath.description':
+    'Ontketent heilige kracht en beschadigt nabije vijanden voor {damage}. (paladijntalent)',
+  'entities.abilities.divine_shield.name': 'Goddelijk schild',
+  'entities.abilities.divine_shield.description':
+    'Beschermt je met heilige kracht en absorbeert 8 sec. lang enorm veel schade. (paladijntalent)',
+  'entities.abilities.avenging_wrath.name': 'Wrekende toorn',
+  'entities.abilities.avenging_wrath.description':
+    'Verhoogt aanvalskracht en spreukkracht 20 sec. lang. (paladijntalent)',
+  'entities.abilities.hammer_of_wrath.name': 'Hamer der gramschap',
+  'entities.abilities.hammer_of_wrath.description':
+    'Werpt een heilige hamer naar een gewonde vijand voor {damage} Heilige schade. Alleen bruikbaar onder 20% gezondheid. (paladijntalent)',
+  'entities.abilities.counter_shot.name': 'Tegenschot',
+  'entities.abilities.counter_shot.description':
+    'Onderbreekt spreuken en verhindert 4 sec. lang spreuken van die school. (jagertalent)',
+  'entities.abilities.frost_trap.name': 'Vorstval',
+  'entities.abilities.frost_trap.description':
+    'Bevriest vijanden in het doelgebied 3 sec. lang. (jagertalent)',
+  'entities.abilities.mend_pet.name': 'Huisdier genezen',
+  'entities.abilities.mend_pet.description':
+    'Geneest een vriendelijk doelwit voor {damage} gedurende 15 sec. (jagertalent)',
+  'entities.abilities.multi_shot.name': 'Meervoudig schot',
+  'entities.abilities.multi_shot.description':
+    'Vuurt meerdere projectielen af en raakt nabije vijanden voor {damage}. (jagertalent)',
+  'entities.abilities.deterrence.name': 'Afschrikking',
+  'entities.abilities.deterrence.description':
+    'Verhoogt je ontwijkkans 10 sec. lang met 50%. (jagertalent)',
+  'entities.abilities.aspect_of_the_wild.name': 'Aspect van de wildernis',
+  'entities.abilities.aspect_of_the_wild.description':
+    'Inspireert nabije bondgenoten en verhoogt aanvalskracht 5 min. lang. (jagertalent)',
+  'entities.abilities.kick.name': 'Trap',
+  'entities.abilities.kick.description':
+    'Onderbreekt spreuken en verhindert 4 sec. lang spreuken van die school. (schurktalent)',
+  'entities.abilities.preparation.name': 'Voorbereiding',
+  'entities.abilities.preparation.description':
+    'Beëindigt de afkoeling van Sprint, Ontwijken en Verdwijnen. (schurktalent)',
+  'entities.abilities.ghostly_strike.name': 'Geestelijke slag',
+  'entities.abilities.ghostly_strike.description':
+    'Treft de vijand voor wapenschade plus {damage} en verhoogt kort ontwijken. Geeft 1 combopunt. (schurktalent)',
+  'entities.abilities.cloak_of_shadows.name': 'Mantel der schaduwen',
+  'entities.abilities.cloak_of_shadows.description':
+    'Hult je in schaduwen en absorbeert 5 sec. lang schade. (schurktalent)',
+  'entities.abilities.shadowstep.name': 'Schaduwstap',
+  'entities.abilities.shadowstep.description':
+    'Stapt door de schaduwen naar je doelwit. (schurktalent)',
+  'entities.abilities.silence.name': 'Stilte',
+  'entities.abilities.silence.description':
+    'Legt het doelwit 4 sec. lang het zwijgen op. (schurktalent)',
+  'entities.abilities.psychic_scream.name': 'Psychische schreeuw',
+  'entities.abilities.psychic_scream.description':
+    'Jaagt nabije vijanden tot 4 sec. angst aan. Schade kan het effect breken. (priestertalent)',
+  'entities.abilities.inner_focus.name': 'Innerlijke focus',
+  'entities.abilities.inner_focus.description':
+    'Maakt je volgende spreuk gratis. Duurt 60 sec. (priestertalent)',
+  'entities.abilities.desperate_prayer.name': 'Wanhopig gebed',
+  'entities.abilities.desperate_prayer.description':
+    'Geneest je onmiddellijk voor {damage}. (priestertalent)',
+  'entities.abilities.prayer_of_healing.name': 'Gebed van genezing',
+  'entities.abilities.prayer_of_healing.description':
+    'Geneest nabije bondgenoten voor {damage}. (priestertalent)',
+  'entities.abilities.mind_sear.name': 'Gedachtenzengen',
+  'entities.abilities.mind_sear.description':
+    'Kanalisert schaduwenergie in het doelgebied en beschadigt nabije vijanden elke seconde voor {damage}. (priestertalent)',
+  'entities.abilities.earthbind.name': 'Aardbinding',
+  'entities.abilities.earthbind.description':
+    'Bindt nabije vijanden aan de aarde en wortelt ze 2 sec. lang. (sjamaantalent)',
+  'entities.abilities.healing_stream.name': 'Genezende stroom',
+  'entities.abilities.healing_stream.description':
+    'Herstelt een vriendelijk doelwit gedurende 12 sec. (sjamaantalent)',
+  'entities.abilities.chain_lightning.name': 'Kettingbliksem',
+  'entities.abilities.chain_lightning.description':
+    'Slingert bliksem naar het doelgebied en beschadigt nabije vijanden voor {damage}. (sjamaantalent)',
+  'entities.abilities.bloodlust.name': 'Bloeddorst',
+  'entities.abilities.bloodlust.description':
+    'Zweept nabije bondgenoten op en verhoogt aanvalssnelheid 15 sec. lang. (sjamaantalent)',
+  'entities.abilities.spell_lock.name': 'Spreukslot',
+  'entities.abilities.spell_lock.description':
+    'Onderbreekt spreuken en verhindert 5 sec. lang spreuken van die school. (heksenmeestertalent)',
+  'entities.abilities.howl_of_terror.name': 'Huil van terreur',
+  'entities.abilities.howl_of_terror.description':
+    'Jaagt nabije vijanden tot 3 sec. angst aan. Schade kan het effect breken. (heksenmeestertalent)',
+  'entities.abilities.curse_of_exhaustion.name': 'Vloek van uitputting',
+  'entities.abilities.curse_of_exhaustion.description':
+    'Vervloekt het doelwit en verlaagt bewegingssnelheid 12 sec. lang met 30%. (heksenmeestertalent)',
+  'entities.abilities.death_coil.name': 'Doodsspiraal',
+  'entities.abilities.death_coil.description':
+    'Treft de vijand met {damage} Schaduwschade en vervult hem daarna 3 sec. met afgrijzen. Deze versie geneest de caster niet. (heksenmeestertalent)',
+  'entities.abilities.chaos_bolt.name': 'Chaosflits',
+  'entities.abilities.chaos_bolt.description':
+    'Slingert een chaotische vuurbout voor {damage} Vuurschade. (heksenmeestertalent)',
+  'entities.abilities.metamorphosis.name': 'Metamorfose',
+  'entities.abilities.metamorphosis.description':
+    'Neemt demonische kracht aan en verhoogt pantser en aanvalskracht 20 sec. lang. (heksenmeestertalent)',
+  'entities.abilities.skull_bash.name': 'Schedelbeuk',
+  'entities.abilities.skull_bash.description':
+    'Onderbreekt spreuken en verhindert 4 sec. lang spreuken van die school. (druïdetalent)',
+  'entities.abilities.innervate.name': 'Bezielen',
+  'entities.abilities.innervate.description':
+    'Herstelt onmiddellijk 200 van je huidige resource. (druïdetalent)',
+  'entities.abilities.frenzied_regeneration.name': 'Razende regeneratie',
+  'entities.abilities.frenzied_regeneration.description':
+    'Regenereert gezondheid gedurende 10 sec. Alleen Berenvorm. (druïdetalent)',
+  'entities.abilities.berserk.name': 'Berserk',
+  'entities.abilities.berserk.description': 'Verhoogt aanvalskracht 15 sec. lang. (druïdetalent)',
+  'entities.abilities.tranquility.name': 'Rust',
+  'entities.abilities.tranquility.description':
+    'Kanalisert herstellende energie en geneest nabije bondgenoten elke seconde. (druïdetalent)',
 };

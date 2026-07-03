@@ -86,8 +86,10 @@ export function directHitBonus(
 // spells"): instants use the 1.5 floor, like a direct nuke. `castTimeSec` is the
 // rank-resolved cast time (res.castTime), so higher ranks and talent-hastened
 // heals scale correctly.
-export function directHealBonus(spellPower: number, castTimeSec: number): number {
-  return Math.round(spellPower * directSpellCoeff(castTimeSec));
+// `aoe` applies the same per-target coefficient penalty aoeDamage takes, so an
+// AoE heal (Holy Nova) does not get full single-target scaling on every target.
+export function directHealBonus(spellPower: number, castTimeSec: number, aoe = false): number {
+  return Math.round(spellPower * directSpellCoeff(castTimeSec) * (aoe ? SPELL_AOE_COEFF_MULT : 1));
 }
 
 // Flat bonus added to ONE HoT tick: the total DoT coefficient (duration / 15)
@@ -100,10 +102,10 @@ export function hotTickBonus(spellPower: number, durationSec: number, intervalSe
 }
 
 // Flat bonus added to ONE channel tick (e.g. each Arcane Missile / Mind Flay tick).
-export function channelTickBonus(power: number, def: AbilityDef): number {
+export function channelTickBonus(power: number, def: AbilityDef, aoe = false): number {
   const ch = def.channel;
   if (!ch || ch.ticks <= 0) return 0;
-  const coeff = channelSpellCoeff(ch.duration) / ch.ticks;
+  const coeff = (channelSpellCoeff(ch.duration) / ch.ticks) * (aoe ? SPELL_AOE_COEFF_MULT : 1);
   return Math.round(power * coeff * powerScale(def));
 }
 

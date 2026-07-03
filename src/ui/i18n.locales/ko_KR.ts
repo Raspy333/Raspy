@@ -380,14 +380,17 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'game.hud.lowMana': '마나 부족',
   'game.hud.lowEnergy': '기력 부족',
   'game.talents.title': '특성',
+  'game.talents.choicesTab': '선택',
+  'game.talents.rowUnlockToast': '새로운 특성 선택이 열렸습니다!',
+  'game.talents.rowUnlocks': '{level} 레벨에 해제',
   'game.talents.classTab': '직업',
   'game.talents.specTab': '전문화',
   'game.talents.available': '사용 가능',
   'game.talents.spent': '사용함',
   'game.talents.pointSource':
-    '{first}레벨부터 {cap}레벨까지 레벨마다 특성 점수 1점을 얻습니다. 더 많은 점수를 얻으려면 레벨을 올리세요.',
+    '선택 줄은 {first}레벨부터 {cap}레벨까지 해제됩니다. 해제된 각 줄에서 하나를 고르세요.',
   'game.talents.apply': '변경 적용',
-  'game.talents.clear': '점수 초기화',
+  'game.talents.clear': '선택 초기화',
   'game.talents.reset': '초기화',
   'game.talents.chooseSpec': '전문화 선택',
   'game.talents.noSpec': '선택한 전문화 없음',
@@ -407,7 +410,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'game.talents.currentBuildHint':
     '저장한 빌드를 고른 뒤 현재 저장으로 갱신하세요. 내보내기는 선택한 빌드를 공유합니다.',
   'game.talents.createBuildHint':
-    '새 빌드는 현재 점수를 별도 빌드로 저장합니다. 가져오기는 공유 문자열을 붙여넣습니다.',
+    '새 빌드는 현재 선택을 별도 빌드로 저장합니다. 가져오기는 공유 문자열을 붙여넣습니다.',
   'game.talents.buildHint': '저장한 빌드를 고르고 현재 저장으로 갱신하거나 새 빌드를 만드세요.',
   'game.talents.buildInvalid': '이 빌드는 아직 유효하지 않습니다.',
   'game.talents.selectBuildFirst': '삭제할 저장 빌드를 먼저 선택하세요.',
@@ -432,7 +435,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'game.talents.nothingStaged': '적용할 변경이 없습니다.',
   'game.talents.pickSpecFirst': '이 트리를 사용하려면 전문화를 선택하세요.',
   'game.talents.unlockBanner': '특성 해제!',
-  'game.talents.unlockHint': '첫 특성 점수를 얻었습니다. N을 눌러 특성을 여세요.',
+  'game.talents.unlockHint': '특성 선택을 사용할 수 있습니다. N을 눌러 특성을 여세요.',
   'game.talents.copy': '복사',
   'game.talents.close': '닫기',
   'game.talents.cancel': '취소',
@@ -1153,6 +1156,7 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hud.errors.notEnoughMana': '마나가 부족합니다!',
   'hud.errors.notEnoughResource': '{resource}이 부족합니다!',
   'hud.errors.notEnoughHealth': '생명력이 부족합니다.',
+  'hud.errors.nothingToConsume': '소모할 효과가 없습니다.',
   'hud.errors.targetMustDodge': '대상이 먼저 회피해야 합니다.',
   'hud.errors.requiresCombo': '그 능력은 연계 점수가 필요합니다.',
   'hud.errors.requiresForm': '{form} 변신 상태여야 합니다.',
@@ -4148,20 +4152,20 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'guide.tag.solo': '솔로에 적합',
   'guide.talentsPage.heading': '특성과 전문화',
   'guide.talentsPage.howBody':
-    '특성은 10레벨에 열리며, 최고 레벨까지 오르는 동안 계속 점수를 얻습니다. 직업의 특성 창에서 점수를 투자하며, 빌드를 바꿔 가며 쓸 수 있도록 두 가지 이상의 구성을 저장할 수 있습니다.',
+    '줄은 레벨에 따라 열리고 전문화는 10레벨에 열립니다. 대표 능력과 숙련을 보고 전문화를 고른 뒤, 선택 탭에서 열린 각 줄마다 하나의 선택지를 고르세요.',
   'guide.talentsPage.howHeading': '작동 방식',
   'guide.talentsPage.intro':
-    '특성은 직업을 자신만의 것으로 만드는 방법입니다. 선택은 자유롭고, 부담 없이 바꿀 수 있으므로 마음껏 시도해 볼 수 있습니다.',
+    '특성은 직업을 내 방식으로 다듬는 수단입니다. 선택 사항이고 부담 없이 바꿀 수 있어 마음껏 실험할 수 있습니다.',
   'guide.talentsPage.resetNote':
-    '특성은 전투 중이 아닐 때면 언제든 초기화할 수 있으므로, 초반의 선택이 발목을 잡는 일은 없습니다. 이것저것 시도해 보고, 마음에 드는 것을 찾고, 자유롭게 마음을 바꾸세요.',
+    '전투 중이 아닐 때는 언제든 선택을 초기화할 수 있으므로 초반 선택이 함정이 되지 않습니다. 여러 가지를 시험하고 마음에 드는 것을 찾은 뒤 자유롭게 바꾸세요.',
   'guide.talentsPage.resetTitle': '영구적인 것은 없습니다',
   'guide.talentsPage.shareNote':
-    '완성한 특성 구성은 짧은 공유 코드로 복사해 친구에게 건넬 수 있고, 친구는 그 코드를 자신의 특성 창에 그대로 붙여 넣어 불러올 수 있습니다.',
+    '완성한 빌드는 짧은 공유 코드로 복사해 친구에게 줄 수 있으며, 친구는 자신의 특성 패널에 붙여넣어 바로 불러올 수 있습니다.',
   'guide.talentsPage.specsBody':
-    '모든 직업에는 몇 가지 전문화가 있으며, 각각 고유한 역할과 대표적인 특징을 지닙니다. 여기 그 전체 윤곽을 정리했습니다. 전체 기술 구성은 직업을 열어 확인하세요.',
+    '각 직업에는 여러 전문화가 있으며, 각각 고유한 역할과 대표 초점이 있습니다. 여기에서 전체 형태를 확인하세요. 전체 기술 구성을 보려면 직업을 여세요.',
   'guide.talentsPage.specsHeading': '직업별 전문화',
   'guide.talentsPage.whatBody':
-    '레벨을 올리면 특성 점수를 얻어, 기술과 능력치를 작게 영구적으로 강화하는 데 투자합니다. 이 점수는 직업의 감각을 빚어내며, 더 강한 피해나 더 단단한 방어, 더 강력한 치유 쪽으로 기울입니다.',
+    '레벨을 올리면 몇 가지 선택지가 있는 특성 줄이 열립니다. 각 선택은 능력, 능력치, 도구에 영구적인 강화를 더해 전투에서 직업의 느낌을 바꿉니다.',
   'guide.talentsPage.whatHeading': '특성이 하는 일',
   'guide.toc.heading': '이 페이지에서',
   'guide.wishPage.heading': '미리 알았으면 좋았을 것들',
@@ -5045,4 +5049,235 @@ export const ko_KR: Partial<Record<TranslationKey, string>> = {
   'hudChrome.dailyRewards.remainingMinutes': '{minutes}분',
   'hudChrome.dailyRewards.sol': '{amount} SOL',
   'hudChrome.dailyRewards.usd': '{amount} USD',
+  'entities.abilities.holy_shock.name': '신성 충격',
+  'entities.abilities.holy_shock.description':
+    '신성한 기운으로 아군 대상을 충격시켜 생명력을 {damage}만큼 회복시킵니다. (신성 전문화 상징)',
+  'entities.abilities.holy_shield.name': '신성한 방패',
+  'entities.abilities.holy_shield.description':
+    '10초 동안 신성한 힘으로 자신을 보호하여 방어도를 90만큼 올리고 근접 공격자에게 12의 신성 피해를 줍니다. (보호 전문화 상징)',
+  'entities.abilities.repentance.name': '참회',
+  'entities.abilities.repentance.description':
+    '적을 최대 6초 동안 명상 상태로 만듭니다. 피해를 받으면 효과가 해제됩니다. (징벌 전문화 상징)',
+  'entities.abilities.bestial_wrath.name': '야수의 격노',
+  'entities.abilities.bestial_wrath.description':
+    '야수의 분노에 휩싸여 15초 동안 전투력이 55만큼 증가합니다. (야수 전문화 상징)',
+  'entities.abilities.trueshot_aura.name': '정조준 오라',
+  'entities.abilities.trueshot_aura.description':
+    '주위 아군을 고무하여 5분 동안 전투력을 35만큼 증가시킵니다. (사격 전문화 상징)',
+  'entities.abilities.wyvern_sting.name': '비룡 쐐기',
+  'entities.abilities.wyvern_sting.description':
+    '원거리에서 적을 쏘아 최대 4초 동안 행동 불가로 만듭니다. 피해를 받으면 효과가 해제됩니다. (생존 전문화 상징)',
+  'entities.abilities.arcane_power.name': '신비의 마법 강화',
+  'entities.abilities.arcane_power.description':
+    '10초 동안 주문 공격력이 20%, 주문 가속이 10% 증가합니다. (비전 전문화 상징)',
+  'entities.abilities.combustion.name': '발화',
+  'entities.abilities.combustion.description':
+    '15초 동안 주문 치명타율이 50% 증가합니다. (화염 전문화 상징)',
+  'entities.abilities.icy_veins.name': '얼음 핏줄',
+  'entities.abilities.icy_veins.description':
+    '10초 동안 주문 가속이 30% 증가하고 시전 방해와 밀림을 막습니다. (냉기 전문화 상징)',
+  'entities.abilities.cone_of_cold.name': '냉기 돌풍',
+  'entities.abilities.cone_of_cold.description':
+    '주위 적에게 냉기를 내뿜어 {damage}의 냉기 피해를 줍니다. (마법사 특성)',
+  'entities.abilities.cold_blood.name': '냉혈',
+  'entities.abilities.cold_blood.description':
+    '살의를 집중하여 다음 공격이 치명타로 적중하게 합니다. (암살 전문화 상징)',
+  'entities.abilities.blade_flurry.name': '폭풍의 칼날',
+  'entities.abilities.blade_flurry.description':
+    '칼날의 폭풍을 일으켜 12초 동안 공격 속도를 20% 증가시킵니다. (전투 전문화 상징)',
+  'entities.abilities.hemorrhage.name': '과다출혈',
+  'entities.abilities.hemorrhage.description':
+    '적을 공격하여 무기 피해에 더해 {damage}의 피해를 주고 12초 동안 출혈 피해를 줍니다. 연계 점수 1점을 얻습니다. (잠행 전문화 상징)',
+  'entities.abilities.power_infusion.name': '마력 주입',
+  'entities.abilities.power_infusion.description':
+    '아군 대상에게 힘을 주입하여 15초 동안 주문력을 28만큼 증가시킵니다. (수양 전문화 상징)',
+  'entities.abilities.holy_nova.name': '신성한 폭발',
+  'entities.abilities.holy_nova.description':
+    '신성한 빛을 폭발시켜 주위 아군을 {damage}만큼 치유하고 주위 적에게 피해를 줍니다. (신성 전문화 상징)',
+  'entities.abilities.shadowform.name': '어둠의 형상',
+  'entities.abilities.shadowform.description':
+    '어둠의 형상을 취해 돌아올 때까지 암흑 마법을 강화합니다. 다시 시전하면 일반 형상으로 돌아옵니다. (암흑 전문화 상징)',
+  'entities.abilities.elemental_mastery.name': '정기의 깨달음',
+  'entities.abilities.elemental_mastery.description':
+    '정기의 깨달음을 불러 다음 주문을 즉시 시전하게 합니다. (정기 전문화 상징)',
+  'entities.abilities.shamanistic_rage.name': '주술의 분노',
+  'entities.abilities.shamanistic_rage.description':
+    '주술의 분노를 방출하여 마나 160를 회복합니다. (고양 전문화 상징)',
+  'entities.abilities.natures_swiftness.name': '자연의 신속함',
+  'entities.abilities.natures_swiftness.description':
+    '자연을 불러 다음 주문을 즉시 시전하게 합니다. (복원 전문화 상징)',
+  'entities.abilities.siphon_life.name': '생명력 착취',
+  'entities.abilities.siphon_life.description':
+    '적의 생명력을 착취하여 30초에 걸쳐 {damage}의 암흑 피해를 주고 준 피해만큼 자신을 치유합니다. (고통 전문화 상징)',
+  'entities.abilities.fel_domination.name': '악마 지배',
+  'entities.abilities.fel_domination.description':
+    '지옥의 기운을 지배하여 다음 주문을 즉시 시전하게 합니다. (악마 전문화 상징)',
+  'entities.abilities.conflagrate.name': '점화',
+  'entities.abilities.conflagrate.description':
+    '적에게 걸린 제물 효과를 소모해 불태우고 {damage}의 화염 피해를 줍니다. (파괴 전문화 상징)',
+  'entities.abilities.moonkin_form.name': '달빛야수 변신',
+  'entities.abilities.moonkin_form.description':
+    '달빛야수 형상을 취해 돌아올 때까지 주문 시전을 강화합니다. 다시 시전하면 일반 형상으로 돌아옵니다. (조화 전문화 상징)',
+  'entities.abilities.feral_charge.name': '야성의 돌진',
+  'entities.abilities.feral_charge.description':
+    '적에게 돌진하고 1초 동안 묶습니다. 8-25미터 거리. (야성 전문화 상징)',
+  'entities.abilities.swiftmend.name': '신속한 치유',
+  'entities.abilities.swiftmend.description':
+    '아군 대상의 지속 치유 효과를 소모하여 생명력을 {damage}만큼 회복시킵니다. (복원 전문화 상징)',
+  'entities.abilities.heroic_leap.name': '영웅의 도약',
+  'entities.abilities.heroic_leap.description':
+    '대상 지역으로 뛰어올라 주변 적에게 {damage}의 물리 피해를 줍니다. (전사 특성)',
+  'entities.abilities.pummel.name': '자루 공격',
+  'entities.abilities.pummel.description':
+    '주문 시전을 방해하고 4초 동안 같은 계열의 주문을 시전하지 못하게 합니다. (전사 특성)',
+  'entities.abilities.shield_wall.name': '방패의 벽',
+  'entities.abilities.shield_wall.description':
+    '방패의 벽을 세워 10초 동안 방어도를 크게 증가시킵니다. (전사 특성)',
+  'entities.abilities.last_stand.name': '최후의 저항',
+  'entities.abilities.last_stand.description':
+    '15초 동안 체력을 일시적으로 증가시켜 최대 생명력을 높입니다. (전사 특성)',
+  'entities.abilities.bladestorm.name': '칼날폭풍',
+  'entities.abilities.bladestorm.description':
+    '강철의 폭풍이 되어 매초 주변 적에게 {damage}의 피해를 줍니다. (전사 특성)',
+  'entities.abilities.avatar.name': '투신',
+  'entities.abilities.avatar.description':
+    '거인으로 변신해 20초 동안 전투력을 증가시킵니다. (전사 특성)',
+  'entities.abilities.rallying_cry.name': '재집결의 함성',
+  'entities.abilities.rallying_cry.description':
+    '재집결의 함성을 질러 10초 동안 주변 아군의 전투력을 증가시킵니다. (전사 특성)',
+  'entities.abilities.counterspell.name': '마법 차단',
+  'entities.abilities.counterspell.description':
+    '적의 주문 시전을 차단하고 6초 동안 같은 계열의 주문을 시전하지 못하게 합니다. (마법사 특성)',
+  'entities.abilities.ice_lance.name': '얼음창',
+  'entities.abilities.ice_lance.description':
+    '얼음 파편을 던져 {damage}의 냉기 피해를 줍니다. 이동 불가 대상에게 세 배의 피해를 줍니다.',
+  'entities.abilities.presence_of_mind.name': '냉정',
+  'entities.abilities.presence_of_mind.description':
+    '다음 시전 시간이 있는 주문을 즉시 시전하게 합니다. 60초 동안 지속됩니다. (마법사 특성)',
+  'entities.abilities.blink.name': '점멸',
+  'entities.abilities.blink.description':
+    '15미터 앞으로 순간이동하고 이동 불가 효과를 해제합니다. (마법사 특성)',
+  'entities.abilities.ice_block.name': '얼음 방패',
+  'entities.abilities.ice_block.description':
+    '얼음 속에 자신을 가두어 8초 동안 막대한 피해를 흡수합니다. (마법사 특성)',
+  'entities.abilities.deep_freeze.name': '동결',
+  'entities.abilities.deep_freeze.description':
+    '대상을 깊이 얼려 {damage}의 냉기 피해를 주고 4초 동안 기절시킵니다. (마법사 특성)',
+  'entities.abilities.meteor.name': '유성',
+  'entities.abilities.meteor.description':
+    '대상 지역에 유성을 불러내 {damage}의 화염 피해를 주고 지면을 불태웁니다. (마법사 특성)',
+  'entities.abilities.evocation.name': '환기',
+  'entities.abilities.evocation.description': '마나를 빠르게 회복합니다. (마법사 특성)',
+  'entities.abilities.rebuke.name': '비난',
+  'entities.abilities.rebuke.description':
+    '주문 시전을 방해하고 같은 계열 주문을 4초 동안 시전하지 못하게 합니다. (성기사 특성)',
+  'entities.abilities.crusader_strike.name': '성전사의 일격',
+  'entities.abilities.crusader_strike.description':
+    '대상을 공격해 무기 피해에 추가로 {damage}의 신성 피해를 줍니다. (성기사 특성)',
+  'entities.abilities.holy_wrath.name': '신성한 격노',
+  'entities.abilities.holy_wrath.description':
+    '신성한 힘을 방출해 주위 적에게 {damage}의 피해를 줍니다. (성기사 특성)',
+  'entities.abilities.divine_shield.name': '천상의 보호막',
+  'entities.abilities.divine_shield.description':
+    '신성한 힘으로 자신을 보호해 8초 동안 막대한 피해를 흡수합니다. (성기사 특성)',
+  'entities.abilities.avenging_wrath.name': '응징의 격노',
+  'entities.abilities.avenging_wrath.description':
+    '응징의 힘을 불러 20초 동안 전투력과 주문력을 높입니다. (성기사 특성)',
+  'entities.abilities.hammer_of_wrath.name': '응징의 망치',
+  'entities.abilities.hammer_of_wrath.description':
+    '부상당한 적에게 신성한 망치를 던져 {damage}의 신성 피해를 줍니다. 생명력이 20% 미만인 대상에게만 사용할 수 있습니다. (성기사 특성)',
+  'entities.abilities.counter_shot.name': '반격 사격',
+  'entities.abilities.counter_shot.description':
+    '주문 시전을 방해하고 같은 계열 주문을 4초 동안 시전하지 못하게 합니다. (사냥꾼 특성)',
+  'entities.abilities.frost_trap.name': '냉기 덫',
+  'entities.abilities.frost_trap.description':
+    '대상 지점의 적을 얼려 3초 동안 이동하지 못하게 합니다. (사냥꾼 특성)',
+  'entities.abilities.mend_pet.name': '동물 치료',
+  'entities.abilities.mend_pet.description':
+    '아군 대상의 생명력을 15초에 걸쳐 {damage}만큼 회복시킵니다. (사냥꾼 특성)',
+  'entities.abilities.multi_shot.name': '일제 사격',
+  'entities.abilities.multi_shot.description':
+    '여러 발을 발사해 주위 적에게 {damage}의 피해를 줍니다. (사냥꾼 특성)',
+  'entities.abilities.deterrence.name': '공격 저지',
+  'entities.abilities.deterrence.description':
+    '10초 동안 회피 확률이 50% 증가합니다. (사냥꾼 특성)',
+  'entities.abilities.aspect_of_the_wild.name': '야생의 상',
+  'entities.abilities.aspect_of_the_wild.description':
+    '야생의 힘으로 주위 아군을 고무해 5분 동안 전투력을 높입니다. (사냥꾼 특성)',
+  'entities.abilities.kick.name': '발차기',
+  'entities.abilities.kick.description':
+    '주문 시전을 방해하고 같은 계열 주문을 4초 동안 시전하지 못하게 합니다. (도적 특성)',
+  'entities.abilities.preparation.name': '마음가짐',
+  'entities.abilities.preparation.description':
+    '전력 질주, 회피, 소멸의 재사용 대기시간을 끝냅니다. (도적 특성)',
+  'entities.abilities.ghostly_strike.name': '유령의 일격',
+  'entities.abilities.ghostly_strike.description':
+    '적을 공격해 무기 피해에 추가로 {damage}의 피해를 주고 잠시 회피를 높입니다. 연계 점수 1점을 얻습니다. (도적 특성)',
+  'entities.abilities.cloak_of_shadows.name': '그림자 망토',
+  'entities.abilities.cloak_of_shadows.description':
+    '그림자로 몸을 감싸 5초 동안 피해를 흡수합니다. (도적 특성)',
+  'entities.abilities.shadowstep.name': '그림자 밟기',
+  'entities.abilities.shadowstep.description': '그림자를 지나 대상에게 이동합니다. (도적 특성)',
+  'entities.abilities.silence.name': '침묵',
+  'entities.abilities.silence.description': '대상을 4초 동안 침묵시킵니다. (사제 특성)',
+  'entities.abilities.psychic_scream.name': '영혼의 절규',
+  'entities.abilities.psychic_scream.description':
+    '주위 적을 최대 4초 동안 공포에 빠뜨립니다. 피해를 받으면 효과가 깨질 수 있습니다. (사제 특성)',
+  'entities.abilities.inner_focus.name': '내면의 집중력',
+  'entities.abilities.inner_focus.description':
+    '다음 주문의 비용을 없앱니다. 60초 동안 지속됩니다. (사제 특성)',
+  'entities.abilities.desperate_prayer.name': '구원의 기도',
+  'entities.abilities.desperate_prayer.description':
+    '즉시 자신을 {damage}만큼 치유합니다. (사제 특성)',
+  'entities.abilities.prayer_of_healing.name': '치유의 기원',
+  'entities.abilities.prayer_of_healing.description':
+    '주위 아군을 {damage}만큼 치유합니다. (사제 특성)',
+  'entities.abilities.mind_sear.name': '정신 불태우기',
+  'entities.abilities.mind_sear.description':
+    '대상 지역에 암흑 에너지를 집중해 주변 적에게 매초 {damage}의 피해를 줍니다. (사제 특성)',
+  'entities.abilities.earthbind.name': '대지 결속',
+  'entities.abilities.earthbind.description':
+    '주변 적을 대지에 묶어 2초 동안 이동 불가로 만듭니다. (주술사 특성)',
+  'entities.abilities.healing_stream.name': '치유의 물줄기',
+  'entities.abilities.healing_stream.description':
+    '12초에 걸쳐 아군 대상의 생명력을 회복시킵니다. (주술사 특성)',
+  'entities.abilities.chain_lightning.name': '연쇄 번개',
+  'entities.abilities.chain_lightning.description':
+    '대상 지역에 번개를 던져 주변 적에게 {damage}의 자연 피해를 줍니다. (주술사 특성)',
+  'entities.abilities.bloodlust.name': '피의 욕망',
+  'entities.abilities.bloodlust.description':
+    '주변 아군을 광분시켜 15초 동안 공격 속도를 높입니다. (주술사 특성)',
+  'entities.abilities.spell_lock.name': '주문 잠금',
+  'entities.abilities.spell_lock.description':
+    '시전을 방해하고 해당 계열 주문을 5초 동안 막습니다. (흑마법사 특성)',
+  'entities.abilities.howl_of_terror.name': '공포의 울부짖음',
+  'entities.abilities.howl_of_terror.description':
+    '주변 적을 최대 3초 동안 공포에 빠뜨립니다. 피해를 받으면 효과가 풀릴 수 있습니다. (흑마법사 특성)',
+  'entities.abilities.curse_of_exhaustion.name': '피로의 저주',
+  'entities.abilities.curse_of_exhaustion.description':
+    '대상을 저주해 12초 동안 이동 속도를 30% 낮춥니다. (흑마법사 특성)',
+  'entities.abilities.death_coil.name': '죽음의 고리',
+  'entities.abilities.death_coil.description':
+    '적에게 {damage}의 암흑 피해를 준 뒤 3초 동안 공포에 빠뜨립니다. 이 버전은 시전자를 치유하지 않습니다. (흑마법사 특성)',
+  'entities.abilities.chaos_bolt.name': '혼돈의 화살',
+  'entities.abilities.chaos_bolt.description':
+    '혼돈의 불꽃 화살을 던져 {damage}의 화염 피해를 줍니다. (흑마법사 특성)',
+  'entities.abilities.metamorphosis.name': '악마 변신',
+  'entities.abilities.metamorphosis.description':
+    '악마의 힘을 받아 20초 동안 방어도와 전투력을 높입니다. (흑마법사 특성)',
+  'entities.abilities.skull_bash.name': '두개골 강타',
+  'entities.abilities.skull_bash.description':
+    '시전을 방해하고 해당 계열 주문을 4초 동안 막습니다. (드루이드 특성)',
+  'entities.abilities.innervate.name': '정신 자극',
+  'entities.abilities.innervate.description': '현재 자원을 즉시 200 회복합니다. (드루이드 특성)',
+  'entities.abilities.frenzied_regeneration.name': '광포한 재생력',
+  'entities.abilities.frenzied_regeneration.description':
+    '10초에 걸쳐 생명력을 회복합니다. 곰 변신 전용. (드루이드 특성)',
+  'entities.abilities.berserk.name': '광폭화',
+  'entities.abilities.berserk.description': '15초 동안 전투력을 높입니다. (드루이드 특성)',
+  'entities.abilities.tranquility.name': '평온',
+  'entities.abilities.tranquility.description':
+    '회복 에너지를 집중하여 주변 아군을 매초 치유합니다. (드루이드 특성)',
+  'game.talents.readout.rowsSummary': '특성: {head}, 선택한 줄 {picked}/{unlocked}.',
+  'game.talents.readout.specLocked': ' 전문화는 {level}레벨에 해제됩니다.',
 };

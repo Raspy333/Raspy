@@ -85,11 +85,14 @@ export const zh_TW: EnTranslations = {
       "title": "天賦",
       "classTab": "職業",
       "specTab": "專精",
+      "choicesTab": "抉擇",
+      "rowUnlockToast": "新的天賦抉擇已解鎖！",
+      "rowUnlocks": "在 {level} 級解鎖",
       "available": "可用",
       "spent": "已用",
-      "pointSource": "從 {first} 級到 {cap} 級，每升一級獲得 1 點天賦點。繼續升級可獲得更多點數。",
+      "pointSource": "選項列會從 {first} 級到 {cap} 級解鎖。每個已解鎖的列中選擇一個選項。",
       "apply": "套用變更",
-      "clear": "重置點數",
+      "clear": "重置選項",
       "reset": "重置",
       "chooseSpec": "選擇一個專精",
       "noSpec": "未選擇專精",
@@ -107,7 +110,7 @@ export const zh_TW: EnTranslations = {
       "newBuild": "新配置",
       "deleteBuild": "刪除",
       "currentBuildHint": "選擇已儲存配置，然後用儲存目前更新它。匯出會分享所選配置。",
-      "createBuildHint": "新配置會把目前點數另存為一個配置。匯入可貼上分享字串。",
+      "createBuildHint": "新配置會把目前選項另存為一個配置。匯入可貼上分享字串。",
       "buildHint": "選擇已儲存配置，用儲存目前更新，或建立新配置。",
       "buildInvalid": "此配置尚未有效。",
       "selectBuildFirst": "先選擇要刪除的已儲存配置。",
@@ -131,7 +134,7 @@ export const zh_TW: EnTranslations = {
       "nothingStaged": "沒有要套用的變更。",
       "pickSpecFirst": "選擇專精後才能使用此樹。",
       "unlockBanner": "天賦已解鎖！",
-      "unlockHint": "你獲得了第一個天賦點：按 N 開啟天賦。",
+      "unlockHint": "天賦選項已可用：按 N 開啟天賦。",
       "copy": "複製",
       "close": "關閉",
       "cancel": "取消",
@@ -143,6 +146,8 @@ export const zh_TW: EnTranslations = {
         "noTree": "你的職業尚無天賦樹。",
         "locked": "你尚未解鎖天賦，天賦將在 {level} 級開啟。",
         "noSpec": "未選擇專精",
+        "rowsSummary": "天賦：{head}，已選擇 {picked}/{unlocked} 列選項。",
+        "specLocked": " 專精將在 {level} 級解鎖。",
         "summary": "天賦：{head} — 已用 {spent}/{total} 點（{breakdown}）。",
         "breakdownClass": "職業 {classPts}",
         "breakdownSpec": "職業 {classPts}，{spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const zh_TW: EnTranslations = {
     },
     "talentsPage": {
       "heading": "天賦與專精",
-      "intro": "天賦是你讓職業展現個人風格的方式。它們是選擇性的、寬容的，而且容易更動，所以你可以放心嘗試。",
+      "intro": "天賦讓職業更符合你的玩法。它們是可選、寬容且容易更改的，所以你可以放心嘗試。",
       "whatHeading": "天賦的作用",
-      "whatBody": "隨著升級，你會獲得天賦點數，可用於小幅且永久地強化你的技能與屬性。它們塑造職業的手感，使其偏向更高的傷害、更堅固的防禦或更強的治療。",
+      "whatBody": "隨著升級，天賦列會逐步解鎖，每列提供少量選擇。每個選擇都會為你的技能、屬性或工具箱加入永久強化，塑造職業在戰鬥中的手感。",
       "howHeading": "運作方式",
-      "howBody": "天賦在10級開放，隨著你向等級上限攀升，會持續獲得點數。你在職業的天賦面板中分配點數，而且可以儲存多套配置以在不同構築間切換。",
-      "shareNote": "一套完成的天賦配置可以複製成一段可分享的短代碼，交給朋友，對方只要把它直接貼進自己的天賦面板即可載入。",
+      "howBody": "天賦列會隨等級解鎖，專精在 10 級開放。先選擇一個專精，取得它的代表技能與精通，然後在抉擇分頁中，從每個已解鎖的列裡選擇一個選項。",
+      "shareNote": "完成後的配置可以複製成簡短分享碼交給朋友，對方可直接貼到自己的天賦面板中載入。",
       "resetTitle": "沒有什麼是永久的",
-      "resetNote": "只要脫離戰鬥，你隨時都能重置天賦，所以早期的選擇絕不會是陷阱。儘管嘗試，看看自己喜歡什麼，並自由地改變主意。",
+      "resetNote": "只要不在戰鬥中，你隨時可以重置選擇，所以早期選擇不會成為陷阱。多試幾種，看看喜歡什麼，再自由調整。",
       "specsHeading": "各職業的專精",
-      "specsBody": "每個職業都有數種專精，各有自己的角色定位和標誌性的著重方向。以下是它們全部的輪廓。打開某個職業即可查看其完整技能。"
+      "specsBody": "每個職業都有數個專精，各自擁有職責和代表重點。這裡列出它們的整體形態。打開職業頁面可查看完整技能套組。"
     },
     "arenaPage": {
       "heading": "競技場與PvP",
@@ -3163,6 +3168,7 @@ export const zh_TW: EnTranslations = {
       "notEnoughMana": "法力不足！",
       "notEnoughResource": "{resource}不足！",
       "notEnoughHealth": "生命值不足。",
+      "nothingToConsume": "沒有可消耗的效果。",
       "targetMustDodge": "你的目標必須先閃避。",
       "requiresCombo": "該技能需要連擊點。",
       "requiresForm": "你必須處於{form}形態。",
@@ -4337,6 +4343,318 @@ export const zh_TW: EnTranslations = {
       "berserker_rage": {
         "name": "狂暴之怒",
         "description": "進入狂暴之怒，產生 20 點怒氣。（戰士天賦）"
+      },
+      "heroic_leap": {
+        "name": "英勇躍擊",
+        "description": "躍向目標區域，對附近敵人造成 {damage} 點物理傷害。（戰士天賦）"
+      },
+      "pummel": {
+        "name": "拳擊",
+        "description": "打斷施法，並使該系法術在 4 秒內無法施放。（戰士天賦）"
+      },
+      "shield_wall": {
+        "name": "盾牆",
+        "description": "舉起盾牆，大幅提高護甲，持續 10 秒。（戰士天賦）"
+      },
+      "last_stand": {
+        "name": "破釜沉舟",
+        "description": "暫時提高耐力，持續 15 秒，進而提高最大生命值。（戰士天賦）"
+      },
+      "bladestorm": {
+        "name": "劍刃風暴",
+        "description": "化為鋼鐵風暴，每秒對附近敵人造成 {damage} 點傷害。（戰士天賦）"
+      },
+      "avatar": {
+        "name": "天神下凡",
+        "description": "化身為巨像，提高攻擊強度，持續 20 秒。（戰士天賦）"
+      },
+      "rallying_cry": {
+        "name": "集結吶喊",
+        "description": "發出集結吶喊，提高附近盟友的攻擊強度，持續 10 秒。（戰士天賦）"
+      },
+      "counterspell": {
+        "name": "法術反制",
+        "description": "反制敵人的施法，並使該系法術在 6 秒內無法施放。（法師天賦）"
+      },
+      "ice_lance": {
+        "name": "冰霜長矛",
+        "description": "投擲寒冰碎片，造成 {damage} 點冰霜傷害。對被定身目標造成三倍傷害。"
+      },
+      "presence_of_mind": {
+        "name": "氣定神閒",
+        "description": "使你的下一個有施法時間的法術變為瞬發。持續 60 秒。（法師天賦）"
+      },
+      "blink": {
+        "name": "閃現術",
+        "description": "向前傳送 15 碼並解除定身效果。（法師天賦）"
+      },
+      "ice_block": {
+        "name": "寒冰屏障",
+        "description": "將你封入寒冰，吸收大量傷害，持續 8 秒。（法師天賦）"
+      },
+      "deep_freeze": {
+        "name": "深度凍結",
+        "description": "深度凍結目標，造成 {damage} 點冰霜傷害並使其昏迷 4 秒。（法師天賦）"
+      },
+      "meteor": {
+        "name": "隕石",
+        "description": "在目標區域召喚隕石，造成 {damage} 點火焰傷害並燃燒地面。（法師天賦）"
+      },
+      "evocation": {
+        "name": "喚醒",
+        "description": "快速恢復法力值。（法師天賦）"
+      },
+      "rebuke": {
+        "name": "責難",
+        "description": "打斷施法，並使該系法術在 4 秒內無法施放。（聖騎士天賦）"
+      },
+      "crusader_strike": {
+        "name": "十字軍聖擊",
+        "description": "打擊目標，造成武器傷害外加 {damage} 點神聖傷害。（聖騎士天賦）"
+      },
+      "holy_wrath": {
+        "name": "神聖憤怒",
+        "description": "釋放神聖之力，對附近敵人造成 {damage} 點傷害。（聖騎士天賦）"
+      },
+      "divine_shield": {
+        "name": "聖盾術",
+        "description": "以神聖之力保護你，吸收大量傷害，持續 8 秒。（聖騎士天賦）"
+      },
+      "avenging_wrath": {
+        "name": "復仇之怒",
+        "description": "召喚復仇之力，使攻擊強度和法術強度提高，持續 20 秒。（聖騎士天賦）"
+      },
+      "hammer_of_wrath": {
+        "name": "憤怒之錘",
+        "description": "向受傷的敵人投擲一柄神聖之錘，造成 {damage} 點神聖傷害。只能對生命值低於 20% 的目標使用。（聖騎士天賦）"
+      },
+      "counter_shot": {
+        "name": "反制射擊",
+        "description": "打斷施法，並使該系法術在 4 秒內無法施放。（獵人天賦）"
+      },
+      "frost_trap": {
+        "name": "冰霜陷阱",
+        "description": "凍結目標區域的敵人，使其定身 3 秒。（獵人天賦）"
+      },
+      "mend_pet": {
+        "name": "治療寵物",
+        "description": "使一個友方目標在 15 秒內恢復 {damage} 點生命值。（獵人天賦）"
+      },
+      "multi_shot": {
+        "name": "多重射擊",
+        "description": "發射多枚箭矢，對附近敵人造成 {damage} 點傷害。（獵人天賦）"
+      },
+      "deterrence": {
+        "name": "威懾",
+        "description": "使你的閃躲機率提高 50%，持續 10 秒。（獵人天賦）"
+      },
+      "aspect_of_the_wild": {
+        "name": "野性守護",
+        "description": "以野性之力鼓舞附近盟友，使攻擊強度提高，持續 5 分鐘。（獵人天賦）"
+      },
+      "kick": {
+        "name": "腳踢",
+        "description": "打斷施法，並使該系法術在 4 秒內無法施放。（盜賊天賦）"
+      },
+      "preparation": {
+        "name": "伺機待發",
+        "description": "結束疾跑、閃避和消失的冷卻時間。（盜賊天賦）"
+      },
+      "ghostly_strike": {
+        "name": "鬼魅攻擊",
+        "description": "打擊敵人，造成武器傷害外加 {damage} 點傷害，並短暫提高閃躲。獎勵 1 個連擊點。（盜賊天賦）"
+      },
+      "cloak_of_shadows": {
+        "name": "暗影披風",
+        "description": "以暗影包裹自身，吸收傷害，持續 5 秒。（盜賊天賦）"
+      },
+      "shadowstep": {
+        "name": "暗影閃現",
+        "description": "穿過暗影向目標移動。（盜賊天賦）"
+      },
+      "silence": {
+        "name": "沉默",
+        "description": "使目標沉默 4 秒。（牧師天賦）"
+      },
+      "psychic_scream": {
+        "name": "心靈尖嘯",
+        "description": "恐嚇附近敵人，最多持續 4 秒。受到傷害可能打破效果。（牧師天賦）"
+      },
+      "inner_focus": {
+        "name": "心靈專注",
+        "description": "使你的下一個法術不消耗法力值。持續 60 秒。（牧師天賦）"
+      },
+      "desperate_prayer": {
+        "name": "絕望禱言",
+        "description": "立即為你恢復 {damage} 點生命值。（牧師天賦）"
+      },
+      "prayer_of_healing": {
+        "name": "治療禱言",
+        "description": "為附近盟友恢復 {damage} 點生命值。（牧師天賦）"
+      },
+      "mind_sear": {
+        "name": "精神灼燒",
+        "description": "在目標區域引導暗影能量，每秒對附近敵人造成 {damage} 點傷害。（牧師天賦）"
+      },
+      "earthbind": {
+        "name": "大地束縛",
+        "description": "將附近敵人縛於大地，使其定身 2 秒。（薩滿天賦）"
+      },
+      "healing_stream": {
+        "name": "治療之泉",
+        "description": "在 12 秒內恢復友方目標的生命值。（薩滿天賦）"
+      },
+      "chain_lightning": {
+        "name": "閃電鏈",
+        "description": "向目標區域投出閃電，對附近敵人造成 {damage} 點自然傷害。（薩滿天賦）"
+      },
+      "bloodlust": {
+        "name": "嗜血",
+        "description": "激發附近盟友的狂怒，使攻擊速度提高，持續 15 秒。（薩滿天賦）"
+      },
+      "spell_lock": {
+        "name": "法術封鎖",
+        "description": "打斷施法，並阻止該系法術施放 5 秒。（術士天賦）"
+      },
+      "howl_of_terror": {
+        "name": "恐懼嚎叫",
+        "description": "使附近敵人恐懼，最多持續 3 秒。受到傷害可能打破效果。（術士天賦）"
+      },
+      "curse_of_exhaustion": {
+        "name": "疲勞詛咒",
+        "description": "詛咒目標，使移動速度降低 30%，持續 12 秒。（術士天賦）"
+      },
+      "death_coil": {
+        "name": "死亡纏繞",
+        "description": "以 {damage} 點暗影傷害衝擊敵人，然後使其驚駭 3 秒。此版本不會治療施法者。（術士天賦）"
+      },
+      "chaos_bolt": {
+        "name": "混沌箭",
+        "description": "投出混沌火焰之箭，造成 {damage} 點火焰傷害。（術士天賦）"
+      },
+      "metamorphosis": {
+        "name": "惡魔變形",
+        "description": "化為惡魔之力，使護甲和攻擊強度提高 20 秒。（術士天賦）"
+      },
+      "skull_bash": {
+        "name": "碎顱猛擊",
+        "description": "打斷施法，並阻止該系法術施放 4 秒。（德魯伊天賦）"
+      },
+      "innervate": {
+        "name": "啟動",
+        "description": "立即恢復 200 點目前資源。（德魯伊天賦）"
+      },
+      "frenzied_regeneration": {
+        "name": "狂暴回復",
+        "description": "在 10 秒內恢復生命值。僅限熊形態。（德魯伊天賦）"
+      },
+      "berserk": {
+        "name": "狂暴",
+        "description": "攻擊強度提高 15 秒。（德魯伊天賦）"
+      },
+      "tranquility": {
+        "name": "寧靜",
+        "description": "引導恢復能量，每秒治療附近盟友。（德魯伊天賦）"
+      },
+      "holy_shock": {
+        "name": "神聖震擊",
+        "description": "以神聖能量震擊一名友方目標，為其恢復{damage}點生命值。（神聖專精招牌）"
+      },
+      "holy_shield": {
+        "name": "神聖之盾",
+        "description": "以神聖之力保護你10秒，護甲提高90，並對近戰攻擊者造成12點神聖傷害。（防護專精招牌）"
+      },
+      "repentance": {
+        "name": "懺悔",
+        "description": "使敵人進入冥想狀態，最多持續6秒。受到任何傷害都會打破效果。（懲戒專精招牌）"
+      },
+      "bestial_wrath": {
+        "name": "狂野怒火",
+        "description": "使你進入野獸怒火狀態，攻擊強度提高55點，持續15秒。（野獸控制專精招牌）"
+      },
+      "trueshot_aura": {
+        "name": "強擊光環",
+        "description": "鼓舞附近盟友，使攻擊強度提高35點，持續5分鐘。（射擊專精招牌）"
+      },
+      "wyvern_sting": {
+        "name": "翼龍釘刺",
+        "description": "從遠處釘刺敵人，使其癱瘓最多4秒。受到任何傷害都會打破效果。（生存專精招牌）"
+      },
+      "arcane_power": {
+        "name": "祕法強化",
+        "description": "法術傷害提高20%，法術加速提高10%，持續10秒。（祕法專精招牌）"
+      },
+      "combustion": {
+        "name": "燃燒",
+        "description": "法術致命一擊機率提高50%，持續15秒。（火焰專精招牌）"
+      },
+      "icy_veins": {
+        "name": "冰冷血脈",
+        "description": "法術加速提高30%，並防止施法被打斷或受到延遲，持續10秒。（冰霜專精招牌）"
+      },
+      "cone_of_cold": {
+        "name": "冰錐術",
+        "description": "以寒冰衝擊附近敵人，造成{damage}點冰霜傷害。（法師天賦）"
+      },
+      "cold_blood": {
+        "name": "冷血",
+        "description": "集中你的殺意，使下一次攻擊造成致命一擊。（刺殺專精招牌）"
+      },
+      "blade_flurry": {
+        "name": "劍刃亂舞",
+        "description": "釋放劍刃亂舞，攻擊速度提高20%，持續12秒。（戰鬥專精招牌）"
+      },
+      "hemorrhage": {
+        "name": "出血",
+        "description": "攻擊敵人，造成武器傷害加{damage}點傷害，並在12秒內造成流血傷害。獎勵1個連擊點。（敏銳專精招牌）"
+      },
+      "power_infusion": {
+        "name": "能量灌注",
+        "description": "向一名友方目標灌注能量，使其法術強度提高28點，持續15秒。（戒律專精招牌）"
+      },
+      "holy_nova": {
+        "name": "神聖新星",
+        "description": "引發神聖之光爆炸，為附近盟友恢復{damage}點生命值並傷害附近敵人。（神聖專精招牌）"
+      },
+      "shadowform": {
+        "name": "暗影形態",
+        "description": "進入暗影形態，強化暗影魔法直到你切換回來。再次施放可返回普通形態。（暗影專精招牌）"
+      },
+      "elemental_mastery": {
+        "name": "元素精通",
+        "description": "呼喚元素精通，使你的下一個法術變為瞬發。（元素專精招牌）"
+      },
+      "shamanistic_rage": {
+        "name": "薩滿之怒",
+        "description": "釋放薩滿之怒，恢復160點法力值。（增強專精招牌）"
+      },
+      "natures_swiftness": {
+        "name": "自然迅捷",
+        "description": "呼喚自然之力，使你的下一個法術變為瞬發。（恢復專精招牌）"
+      },
+      "siphon_life": {
+        "name": "生命虹吸",
+        "description": "虹吸敵人的生命，在30秒內造成{damage}點暗影傷害，並按造成的傷害治療你。（痛苦專精招牌）"
+      },
+      "fel_domination": {
+        "name": "惡魔支配",
+        "description": "支配魔能，使你的下一個法術變為瞬發。（惡魔學識專精招牌）"
+      },
+      "conflagrate": {
+        "name": "燃盡",
+        "description": "吞噬敵人身上的獻祭，將其點燃並造成{damage}點火焰傷害。（毀滅專精招牌）"
+      },
+      "moonkin_form": {
+        "name": "梟獸形態",
+        "description": "進入梟獸形態，強化施法直到你切換回來。再次施放可返回普通形態。（平衡專精招牌）"
+      },
+      "feral_charge": {
+        "name": "野性衝鋒",
+        "description": "衝向敵人並使其定身1秒。8-25碼距離。（野性專精招牌）"
+      },
+      "swiftmend": {
+        "name": "迅癒",
+        "description": "吞噬友方目標身上的持續治療效果，為其恢復{damage}點生命值。（恢復專精招牌）"
       },
       "summon_imp": {
         "name": "召喚小鬼",

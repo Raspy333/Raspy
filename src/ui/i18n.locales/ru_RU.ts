@@ -389,14 +389,17 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'game.hud.lowMana': 'Мало маны',
   'game.hud.lowEnergy': 'Мало энергии',
   'game.talents.title': 'Таланты',
+  'game.talents.choicesTab': 'Варианты',
+  'game.talents.rowUnlockToast': 'Доступен новый выбор таланта!',
+  'game.talents.rowUnlocks': 'Открывается на {level} уровне',
   'game.talents.classTab': 'Класс',
   'game.talents.specTab': 'Специализация',
   'game.talents.available': 'Доступно',
   'game.talents.spent': 'Потрачено',
   'game.talents.pointSource':
-    'Получайте 1 очко талантов за каждый уровень с {first} по {cap}. Повышайте уровень, чтобы получить больше очков.',
+    'Ряды выбора открываются с {first} по {cap} уровень. Выберите один вариант в каждом открытом ряду.',
   'game.talents.apply': 'Применить изменения',
-  'game.talents.clear': 'Сбросить очки',
+  'game.talents.clear': 'Сбросить выбор',
   'game.talents.reset': 'Сброс',
   'game.talents.chooseSpec': 'Выберите специализацию',
   'game.talents.noSpec': 'Специализация не выбрана',
@@ -416,7 +419,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'game.talents.currentBuildHint':
     'Выберите сохраненный билд, затем сохраните текущий для обновления. Экспорт делится выбранным билдом.',
   'game.talents.createBuildHint':
-    'Новый билд сохраняет текущие очки отдельно. Импорт вставляет общую строку.',
+    'Новый билд сохраняет текущий выбор отдельно. Импорт вставляет общую строку.',
   'game.talents.buildHint': 'Выберите сохраненный билд, обновите его или создайте новый.',
   'game.talents.buildInvalid': 'Этот билд пока недействителен.',
   'game.talents.selectBuildFirst': 'Сначала выберите сохраненный билд для удаления.',
@@ -441,7 +444,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'game.talents.nothingStaged': 'Нет изменений для применения.',
   'game.talents.pickSpecFirst': 'Выберите специализацию, чтобы открыть это дерево.',
   'game.talents.unlockBanner': 'Таланты открыты!',
-  'game.talents.unlockHint': 'Вы получили первое очко талантов: нажмите N, чтобы открыть Таланты.',
+  'game.talents.unlockHint': 'Варианты талантов доступны: нажмите N, чтобы открыть Таланты.',
   'game.talents.copy': 'Копировать',
   'game.talents.close': 'Закрыть',
   'game.talents.cancel': 'Отмена',
@@ -1181,6 +1184,7 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hud.errors.notEnoughMana': 'Недостаточно маны!',
   'hud.errors.notEnoughResource': 'Недостаточно {resource}!',
   'hud.errors.notEnoughHealth': 'Недостаточно здоровья.',
+  'hud.errors.nothingToConsume': 'Нечего поглотить.',
   'hud.errors.targetMustDodge': 'Ваша цель должна сначала уклониться.',
   'hud.errors.requiresCombo': 'Этой способности нужны очки серии.',
   'hud.errors.requiresForm': 'Вы должны быть в облике {form}.',
@@ -4235,20 +4239,20 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'guide.tag.solo': 'Удобен для одиночной игры',
   'guide.talentsPage.heading': 'Таланты и специализации',
   'guide.talentsPage.howBody':
-    'Таланты открываются на 10 уровне, и вы продолжаете получать очки по мере подъема к максимуму. Вы тратите их в панели талантов своего класса и можете сохранить несколько раскладок, чтобы переключаться между сборками.',
+    'Ряды открываются по мере роста уровня, а специализации доступны с 10 уровня. Выберите специализацию ради ключевой способности и мастерства, затем на вкладке вариантов выберите по одному варианту из каждого открытого ряда.',
   'guide.talentsPage.howHeading': 'Как они работают',
   'guide.talentsPage.intro':
-    'Таланты, это то, как вы делаете класс своим. Они необязательны, прощают ошибки и легко меняются, так что вы можете экспериментировать без страха.',
+    'Таланты позволяют настроить класс под себя. Они необязательны, гибки и легко меняются, поэтому можно экспериментировать без страха.',
   'guide.talentsPage.resetNote':
-    'Вы можете сбросить таланты в любой момент вне боя, так что ранний выбор никогда не становится ловушкой. Пробуйте, смотрите, что вам нравится, и свободно меняйте решение.',
+    'Вне боя можно в любой момент сбросить выбор, так что раннее решение никогда не станет ловушкой. Пробуйте варианты, находите любимые и свободно меняйте мнение.',
   'guide.talentsPage.resetTitle': 'Ничего не навсегда',
   'guide.talentsPage.shareNote':
-    'Готовую сборку можно скопировать в короткий код для обмена и передать другу, а тот вставит его прямо в свою панель талантов, чтобы загрузить.',
+    'Готовый билд можно скопировать как короткий код и передать другу, который вставит его прямо в свою панель талантов.',
   'guide.talentsPage.specsBody':
-    'У каждого класса есть несколько специализаций, у каждой своя роль и характерный упор. Здесь дан общий вид всех. Откройте класс, чтобы увидеть его полный набор.',
+    'У каждого класса есть несколько специализаций, каждая со своей ролью и ключевым фокусом. Здесь показана их общая форма. Откройте класс, чтобы увидеть весь набор.',
   'guide.talentsPage.specsHeading': 'Специализации по классам',
   'guide.talentsPage.whatBody':
-    'По мере роста уровня вы получаете очки талантов, чтобы тратить их на небольшие постоянные улучшения способностей и характеристик. Они задают, каким класс ощущается, склоняя его к большему урону, более крепкой защите или более сильному лечению.',
+    'С повышением уровня открываются ряды талантов с небольшим набором вариантов. Каждый выбор дает постоянное улучшение способностей, характеристик или набора приемов и меняет ощущение класса в бою.',
   'guide.talentsPage.whatHeading': 'Что дают таланты',
   'guide.toc.heading': 'На этой странице',
   'guide.wishPage.heading': 'Что бы я хотел знать заранее',
@@ -5146,4 +5150,237 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.dailyRewards.remainingMinutes': '{minutes}м',
   'hudChrome.dailyRewards.sol': '{amount} SOL',
   'hudChrome.dailyRewards.usd': '{amount} USD',
+  'entities.abilities.holy_shock.name': 'Шок небес',
+  'entities.abilities.holy_shock.description':
+    'Поражает дружественную цель энергией Света и исцеляет ее на {damage}. (знаковое умение Света)',
+  'entities.abilities.holy_shield.name': 'Священный щит',
+  'entities.abilities.holy_shield.description':
+    'Защищает вас силой Света на 10 сек., повышает броню на 90 и поражает атакующих в ближнем бою на 12 ед. урона от Света. (знаковое умение Защиты)',
+  'entities.abilities.repentance.name': 'Покаяние',
+  'entities.abilities.repentance.description':
+    'Погружает врага в созерцание на срок до 6 сек. Любой урон прерывает эффект. (знаковое умение Воздаяния)',
+  'entities.abilities.bestial_wrath.name': 'Звериный гнев',
+  'entities.abilities.bestial_wrath.description':
+    'Повергает вас в звериную ярость, повышая силу атаки на 55 на 15 сек. (знаковое умение Повелителя зверей)',
+  'entities.abilities.trueshot_aura.name': 'Аура меткого выстрела',
+  'entities.abilities.trueshot_aura.description':
+    'Воодушевляет ближайших союзников, повышая силу атаки на 35 на 5 мин. (знаковое умение Стрельбы)',
+  'entities.abilities.wyvern_sting.name': 'Укус виверны',
+  'entities.abilities.wyvern_sting.description':
+    'Поражает врага издалека и выводит его из строя на срок до 4 сек. Любой урон прерывает эффект. (знаковое умение Выживания)',
+  'entities.abilities.arcane_power.name': 'Мощь тайной магии',
+  'entities.abilities.arcane_power.description':
+    'Повышает урон от заклинаний на 20% и скорость заклинаний на 10% на 10 сек. (знаковое умение Тайной магии)',
+  'entities.abilities.combustion.name': 'Возгорание',
+  'entities.abilities.combustion.description':
+    'Повышает шанс критического эффекта заклинаний на 50% на 15 сек. (знаковое умение Огня)',
+  'entities.abilities.icy_veins.name': 'Ледяные жилы',
+  'entities.abilities.icy_veins.description':
+    'Повышает скорость заклинаний на 30% и предотвращает прерывание и задержку произнесения на 10 сек. (знаковое умение Льда)',
+  'entities.abilities.cone_of_cold.name': 'Конус холода',
+  'entities.abilities.cone_of_cold.description':
+    'Поражает ближайших врагов холодом, нанося {damage} ед. урона от магии льда. (талант мага)',
+  'entities.abilities.cold_blood.name': 'Хладнокровие',
+  'entities.abilities.cold_blood.description':
+    'Сосредоточивает убийственное намерение, чтобы следующая атака стала критической. (знаковое умение Ликвидации)',
+  'entities.abilities.blade_flurry.name': 'Шквал клинков',
+  'entities.abilities.blade_flurry.description':
+    'Обрушивает шквал клинков, повышая скорость атаки на 20% на 12 сек. (знаковое умение Боя)',
+  'entities.abilities.hemorrhage.name': 'Кровоизлияние',
+  'entities.abilities.hemorrhage.description':
+    'Бьет врага, нанося урон оружием плюс {damage}, и вызывает кровотечение на 12 сек. Дает 1 прием. (знаковое умение Скрытности)',
+  'entities.abilities.power_infusion.name': 'Придание сил',
+  'entities.abilities.power_infusion.description':
+    'Наполняет дружественную цель силой, повышая ее силу заклинаний на 28 на 15 сек. (знаковое умение Послушания)',
+  'entities.abilities.holy_nova.name': 'Кольцо света',
+  'entities.abilities.holy_nova.description':
+    'Вызывает взрыв Света, исцеляя ближайших союзников на {damage} и раня ближайших врагов. (знаковое умение Света)',
+  'entities.abilities.shadowform.name': 'Облик Тьмы',
+  'entities.abilities.shadowform.description':
+    'Вы принимаете Облик Тьмы, усиливая темную магию до обратного перехода. Примените снова, чтобы вернуться в обычный облик. (знаковое умение Тьмы)',
+  'entities.abilities.elemental_mastery.name': 'Покорение стихий',
+  'entities.abilities.elemental_mastery.description':
+    'Призывает покорение стихий, делая следующее заклинание мгновенным. (знаковое умение Стихий)',
+  'entities.abilities.shamanistic_rage.name': 'Шаманская ярость',
+  'entities.abilities.shamanistic_rage.description':
+    'Высвобождает шаманскую ярость и восстанавливает 160 маны. (знаковое умение Совершенствования)',
+  'entities.abilities.natures_swiftness.name': 'Природная стремительность',
+  'entities.abilities.natures_swiftness.description':
+    'Призывает природу, чтобы следующее заклинание стало мгновенным. (знаковое умение Исцеления)',
+  'entities.abilities.siphon_life.name': 'Вытягивание жизни',
+  'entities.abilities.siphon_life.description':
+    'Вытягивает жизнь из врага, нанося {damage} ед. урона от темной магии за 30 сек. и исцеляя вас на величину нанесенного урона. (знаковое умение Колдовства)',
+  'entities.abilities.fel_domination.name': 'Господство Скверны',
+  'entities.abilities.fel_domination.description':
+    'Подчиняет энергии Скверны, делая следующее заклинание мгновенным. (знаковое умение Демонологии)',
+  'entities.abilities.conflagrate.name': 'Поджигание',
+  'entities.abilities.conflagrate.description':
+    'Поглощает ваше Жертвенное пламя на враге, поджигая его и нанося {damage} ед. урона от огня. (знаковое умение Разрушения)',
+  'entities.abilities.moonkin_form.name': 'Облик лунного совуха',
+  'entities.abilities.moonkin_form.description':
+    'Вы принимаете Облик лунного совуха, усиливая заклинания до обратного перехода. Примените снова, чтобы вернуться в обычный облик. (знаковое умение Баланса)',
+  'entities.abilities.feral_charge.name': 'Звериная атака',
+  'entities.abilities.feral_charge.description':
+    'Вы бросаетесь к врагу и обездвиживаете его на 1 сек. Дистанция 8-25 м. (знаковое умение Силы зверя)',
+  'entities.abilities.swiftmend.name': 'Быстрое восстановление',
+  'entities.abilities.swiftmend.description':
+    'Поглощает эффект периодического исцеления на дружественной цели и исцеляет ее на {damage}. (знаковое умение Исцеления)',
+  'entities.abilities.heroic_leap.name': 'Героический прыжок',
+  'entities.abilities.heroic_leap.description':
+    'Прыжок в выбранную область, наносящий {damage} физического урона ближайшим врагам. (Талант воина)',
+  'entities.abilities.pummel.name': 'Зуботычина',
+  'entities.abilities.pummel.description':
+    'Прерывает произнесение заклинания и не дает применять заклинания этой школы 4 сек. (Талант воина)',
+  'entities.abilities.shield_wall.name': 'Глухая оборона',
+  'entities.abilities.shield_wall.description':
+    'Вы поднимаете щитовую стену, значительно повышая броню на 10 сек. (Талант воина)',
+  'entities.abilities.last_stand.name': 'Ни шагу назад',
+  'entities.abilities.last_stand.description':
+    'Временно повышает выносливость на 15 сек., увеличивая максимальный запас здоровья. (Талант воина)',
+  'entities.abilities.bladestorm.name': 'Вихрь клинков',
+  'entities.abilities.bladestorm.description':
+    'Вы становитесь бурей стали и каждую секунду поражаете ближайших врагов на {damage}. (Талант воина)',
+  'entities.abilities.avatar.name': 'Аватара',
+  'entities.abilities.avatar.description':
+    'Вы превращаетесь в колосса, повышая силу атаки на 20 сек. (Талант воина)',
+  'entities.abilities.rallying_cry.name': 'Ободряющий клич',
+  'entities.abilities.rallying_cry.description':
+    'Вы издаете ободряющий клич, повышая силу атаки ближайших союзников на 10 сек. (Талант воина)',
+  'entities.abilities.counterspell.name': 'Антимагия',
+  'entities.abilities.counterspell.description':
+    'Прерывает вражеское заклинание и не дает применять заклинания этой школы 6 сек. (Талант мага)',
+  'entities.abilities.ice_lance.name': 'Ледяное копье',
+  'entities.abilities.ice_lance.description':
+    'Метает осколок льда, наносящий {damage} урона от магии льда. Наносит тройной урон обездвиженным целям.',
+  'entities.abilities.presence_of_mind.name': 'Величие разума',
+  'entities.abilities.presence_of_mind.description':
+    'Ваше следующее заклинание со временем произнесения становится мгновенным. Длится 60 сек. (Талант мага)',
+  'entities.abilities.blink.name': 'Скачок',
+  'entities.abilities.blink.description':
+    'Телепортирует вас на 15 м вперед и снимает эффекты корней. (Талант мага)',
+  'entities.abilities.ice_block.name': 'Ледяная глыба',
+  'entities.abilities.ice_block.description':
+    'Заключает вас в лед, поглощая огромное количество урона в течение 8 сек. (Талант мага)',
+  'entities.abilities.deep_freeze.name': 'Глубокая заморозка',
+  'entities.abilities.deep_freeze.description':
+    'Глубоко замораживает цель, наносит {damage} урона от магии льда и оглушает на 4 сек. (Талант мага)',
+  'entities.abilities.meteor.name': 'Метеор',
+  'entities.abilities.meteor.description':
+    'Обрушивает метеор на выбранную область, наносит {damage} урона от огня и поджигает землю. (Талант мага)',
+  'entities.abilities.evocation.name': 'Прилив сил',
+  'entities.abilities.evocation.description': 'Быстро восстанавливает ману. (Талант мага)',
+  'entities.abilities.rebuke.name': 'Укор',
+  'entities.abilities.rebuke.description':
+    'Прерывает произнесение заклинания и не дает применять заклинания этой школы 4 сек. (талант паладина)',
+  'entities.abilities.crusader_strike.name': 'Удар воина Света',
+  'entities.abilities.crusader_strike.description':
+    'Бьет цель, нанося урон оружием плюс {damage} ед. урона от Света. (талант паладина)',
+  'entities.abilities.holy_wrath.name': 'Гнев Света',
+  'entities.abilities.holy_wrath.description':
+    'Высвобождает силу Света, нанося ближайшим врагам {damage} ед. урона. (талант паладина)',
+  'entities.abilities.divine_shield.name': 'Божественный щит',
+  'entities.abilities.divine_shield.description':
+    'Окутывает вас силой Света и поглощает огромный урон в течение 8 сек. (талант паладина)',
+  'entities.abilities.avenging_wrath.name': 'Гнев карателя',
+  'entities.abilities.avenging_wrath.description':
+    'Призывает карающую силу, повышая силу атаки и силу заклинаний на 20 сек. (талант паладина)',
+  'entities.abilities.hammer_of_wrath.name': 'Молот гнева',
+  'entities.abilities.hammer_of_wrath.description':
+    'Метает священный молот в раненого противника, нанося {damage} ед. урона от светлой магии. Можно использовать только против целей с менее чем 20% здоровья. (талант паладина)',
+  'entities.abilities.counter_shot.name': 'Ответный выстрел',
+  'entities.abilities.counter_shot.description':
+    'Прерывает произнесение заклинания и не дает применять заклинания этой школы 4 сек. (талант охотника)',
+  'entities.abilities.frost_trap.name': 'Ледяная ловушка',
+  'entities.abilities.frost_trap.description':
+    'Сковывает врагов в указанной области на 3 сек. (талант охотника)',
+  'entities.abilities.mend_pet.name': 'Лечение питомца',
+  'entities.abilities.mend_pet.description':
+    'Исцеляет дружественную цель на {damage} ед. за 15 сек. (талант охотника)',
+  'entities.abilities.multi_shot.name': 'Залп',
+  'entities.abilities.multi_shot.description':
+    'Выпускает несколько стрел, нанося ближайшим врагам {damage} ед. урона. (талант охотника)',
+  'entities.abilities.deterrence.name': 'Сдерживание',
+  'entities.abilities.deterrence.description':
+    'Повышает вероятность уклонения на 50% на 10 сек. (талант охотника)',
+  'entities.abilities.aspect_of_the_wild.name': 'Дух дикой природы',
+  'entities.abilities.aspect_of_the_wild.description':
+    'Вдохновляет ближайших союзников дикой силой, повышая силу атаки на 5 мин. (талант охотника)',
+  'entities.abilities.kick.name': 'Пинок',
+  'entities.abilities.kick.description':
+    'Прерывает произнесение заклинания и не дает применять заклинания этой школы 4 сек. (талант разбойника)',
+  'entities.abilities.preparation.name': 'Подготовка',
+  'entities.abilities.preparation.description':
+    'Завершает восстановление Спринта, Ускользания и Исчезновения. (талант разбойника)',
+  'entities.abilities.ghostly_strike.name': 'Призрачный удар',
+  'entities.abilities.ghostly_strike.description':
+    'Бьет врага, нанося урон оружием плюс {damage} ед. урона, и ненадолго повышает уклонение. Дает 1 прием серии. (талант разбойника)',
+  'entities.abilities.cloak_of_shadows.name': 'Плащ теней',
+  'entities.abilities.cloak_of_shadows.description':
+    'Окутывает вас тенями, поглощая урон в течение 5 сек. (талант разбойника)',
+  'entities.abilities.shadowstep.name': 'Шаг сквозь тень',
+  'entities.abilities.shadowstep.description':
+    'Позволяет шагнуть сквозь тени к цели. (талант разбойника)',
+  'entities.abilities.silence.name': 'Безмолвие',
+  'entities.abilities.silence.description': 'Накладывает на цель немоту на 4 сек. (талант жреца)',
+  'entities.abilities.psychic_scream.name': 'Ментальный крик',
+  'entities.abilities.psychic_scream.description':
+    'Пугает ближайших врагов на время до 4 сек. Урон может развеять эффект. (талант жреца)',
+  'entities.abilities.inner_focus.name': 'Внутреннее сосредоточение',
+  'entities.abilities.inner_focus.description':
+    'Следующее заклинание не требует ресурса. Длится 60 сек. (талант жреца)',
+  'entities.abilities.desperate_prayer.name': 'Молитва отчаяния',
+  'entities.abilities.desperate_prayer.description':
+    'Мгновенно исцеляет вас на {damage}. (талант жреца)',
+  'entities.abilities.prayer_of_healing.name': 'Молитва исцеления',
+  'entities.abilities.prayer_of_healing.description':
+    'Исцеляет ближайших союзников на {damage}. (талант жреца)',
+  'entities.abilities.mind_sear.name': 'Иссушение разума',
+  'entities.abilities.mind_sear.description':
+    'Направляет энергию Тьмы в выбранную область, каждую секунду нанося ближайшим противникам {damage} ед. урона. (талант жреца)',
+  'entities.abilities.earthbind.name': 'Оковы земли',
+  'entities.abilities.earthbind.description':
+    'Сковывает ближайших врагов землей, обездвиживая их на 2 сек. (талант шамана)',
+  'entities.abilities.healing_stream.name': 'Целительный поток',
+  'entities.abilities.healing_stream.description':
+    'Восстанавливает здоровье дружественной цели в течение 12 сек. (талант шамана)',
+  'entities.abilities.chain_lightning.name': 'Цепная молния',
+  'entities.abilities.chain_lightning.description':
+    'Бросает молнию в выбранную область, нанося ближайшим врагам {damage} ед. урона от сил природы. (талант шамана)',
+  'entities.abilities.bloodlust.name': 'Жажда крови',
+  'entities.abilities.bloodlust.description':
+    'Вводит ближайших союзников в боевой раж, повышая скорость атаки на 15 сек. (талант шамана)',
+  'entities.abilities.spell_lock.name': 'Запрет чар',
+  'entities.abilities.spell_lock.description':
+    'Прерывает применение заклинания и запрещает эту школу магии на 5 сек. (талант чернокнижника)',
+  'entities.abilities.howl_of_terror.name': 'Вой ужаса',
+  'entities.abilities.howl_of_terror.description':
+    'Повергает ближайших врагов в страх на срок до 3 сек. Урон может прервать эффект. (талант чернокнижника)',
+  'entities.abilities.curse_of_exhaustion.name': 'Проклятие изнеможения',
+  'entities.abilities.curse_of_exhaustion.description':
+    'Проклинает цель, снижая скорость передвижения на 30% на 12 сек. (талант чернокнижника)',
+  'entities.abilities.death_coil.name': 'Лик смерти',
+  'entities.abilities.death_coil.description':
+    'Поражает противника, нанося {damage} ед. урона от темной магии, затем повергает его в ужас на 3 сек. Эта версия не исцеляет заклинателя. (талант чернокнижника)',
+  'entities.abilities.chaos_bolt.name': 'Стрела хаоса',
+  'entities.abilities.chaos_bolt.description':
+    'Запускает стрелу хаотического огня, нанося {damage} ед. урона от огня. (талант чернокнижника)',
+  'entities.abilities.metamorphosis.name': 'Метаморфоза',
+  'entities.abilities.metamorphosis.description':
+    'Принимает демоническую силу, повышая броню и силу атаки на 20 сек. (талант чернокнижника)',
+  'entities.abilities.skull_bash.name': 'Удар черепом',
+  'entities.abilities.skull_bash.description':
+    'Прерывает применение заклинания и запрещает эту школу магии на 4 сек. (талант друида)',
+  'entities.abilities.innervate.name': 'Озарение',
+  'entities.abilities.innervate.description':
+    'Мгновенно восполняет 200 ед. текущего ресурса. (талант друида)',
+  'entities.abilities.frenzied_regeneration.name': 'Неистовое восстановление',
+  'entities.abilities.frenzied_regeneration.description':
+    'Восстанавливает здоровье в течение 10 сек. Только в облике медведя. (талант друида)',
+  'entities.abilities.berserk.name': 'Берсерк',
+  'entities.abilities.berserk.description': 'Повышает силу атаки на 15 сек. (талант друида)',
+  'entities.abilities.tranquility.name': 'Спокойствие',
+  'entities.abilities.tranquility.description':
+    'Направляет восстанавливающую энергию, каждую секунду исцеляя ближайших союзников. (талант друида)',
+  'game.talents.readout.rowsSummary': 'Таланты: {head}, выбрано рядов {picked}/{unlocked}.',
+  'game.talents.readout.specLocked': ' Специализации открываются на {level} уровне.',
 };

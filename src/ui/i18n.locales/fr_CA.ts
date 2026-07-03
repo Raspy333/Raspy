@@ -230,4 +230,237 @@ export const fr_CA: Partial<Record<TranslationKey, string>> = {
   'hudChrome.auraEffect.school.shadow': 'ombre',
   'hudChrome.auraEffect.school.holy': 'sacré',
   'hudChrome.auraEffect.school.nature': 'nature',
+  'entities.abilities.holy_shock.name': 'Horion sacré',
+  'entities.abilities.holy_shock.description':
+    'Frappe une cible alliée avec de l’énergie sacrée et lui rend {damage} points de vie. (signature Sacré)',
+  'entities.abilities.holy_shield.name': 'Bouclier sacré',
+  'entities.abilities.holy_shield.description':
+    'Vous protège avec une puissance sacrée pendant 10 s, augmente l’armure de 90 et frappe les attaquants en mêlée pour 12 points de dégâts du Sacré. (signature Protection)',
+  'entities.abilities.repentance.name': 'Repentir',
+  'entities.abilities.repentance.description':
+    'Plonge l’ennemi dans un état de méditation pendant un maximum de 6 s. Tout dégât interrompt l’effet. (signature Vindicte)',
+  'entities.abilities.bestial_wrath.name': 'Courroux bestial',
+  'entities.abilities.bestial_wrath.description':
+    'Vous plonge dans une rage bestiale, augmentant la puissance d’attaque de 55 pendant 15 s. (signature Maîtrise des bêtes)',
+  'entities.abilities.trueshot_aura.name': 'Aura de précision',
+  'entities.abilities.trueshot_aura.description':
+    'Inspire les alliés proches, augmentant leur puissance d’attaque de 35 pendant 5 min. (signature Précision)',
+  'entities.abilities.wyvern_sting.name': 'Piqûre de wyverne',
+  'entities.abilities.wyvern_sting.description':
+    'Pique l’ennemi à distance et le rend incapable d’agir pendant un maximum de 4 s. Tout dégât interrompt l’effet. (signature Survie)',
+  'entities.abilities.arcane_power.name': 'Pouvoir des Arcanes',
+  'entities.abilities.arcane_power.description':
+    'Augmente les dégâts des sorts de 20% et la hâte des sorts de 10% pendant 10 s. (signature Arcane)',
+  'entities.abilities.combustion.name': 'Combustion',
+  'entities.abilities.combustion.description':
+    'Augmente les chances de coup critique des sorts de 50% pendant 15 s. (signature Feu)',
+  'entities.abilities.icy_veins.name': 'Veines glaciales',
+  'entities.abilities.icy_veins.description':
+    'Augmente la hâte des sorts de 30% et empêche l’interruption et le recul des incantations pendant 10 s. (signature Givre)',
+  'entities.abilities.cone_of_cold.name': 'Cône de froid',
+  'entities.abilities.cone_of_cold.description':
+    'Frappe les ennemis proches avec du givre et inflige {damage} points de dégâts de Givre. (talent de mage)',
+  'entities.abilities.cold_blood.name': 'Sang froid',
+  'entities.abilities.cold_blood.description':
+    'Concentre votre intention meurtrière afin que votre prochaine attaque soit un coup critique. (signature Assassinat)',
+  'entities.abilities.blade_flurry.name': 'Déluge de lames',
+  'entities.abilities.blade_flurry.description':
+    'Déchaîne un déluge de lames, augmentant la vitesse d’attaque de 20% pendant 12 s. (signature Combat)',
+  'entities.abilities.hemorrhage.name': 'Hémorragie',
+  'entities.abilities.hemorrhage.description':
+    'Frappe l’ennemi pour les dégâts de l’arme plus {damage} et inflige des dégâts de saignement pendant 12 s. Confère 1 point de combo. (signature Finesse)',
+  'entities.abilities.power_infusion.name': 'Infusion de puissance',
+  'entities.abilities.power_infusion.description':
+    'Insuffle de la puissance à une cible alliée, augmentant sa puissance des sorts de 28 pendant 15 s. (signature Discipline)',
+  'entities.abilities.holy_nova.name': 'Nova sacrée',
+  'entities.abilities.holy_nova.description':
+    'Provoque une explosion de lumière sacrée, rend {damage} points de vie aux alliés proches et blesse les ennemis proches. (signature Sacré)',
+  'entities.abilities.shadowform.name': "Forme d'Ombre",
+  'entities.abilities.shadowform.description':
+    'Adopte la Forme d’Ombre, renforçant la magie de l’ombre jusqu’à ce que vous changiez de nouveau. Lancez à nouveau pour revenir à la forme normale. (signature Ombre)',
+  'entities.abilities.elemental_mastery.name': 'Maîtrise élémentaire',
+  'entities.abilities.elemental_mastery.description':
+    'Fait appel à la maîtrise élémentaire, rendant votre prochain sort instantané. (signature Élémentaire)',
+  'entities.abilities.shamanistic_rage.name': 'Rage chamanique',
+  'entities.abilities.shamanistic_rage.description':
+    'Libère une rage chamanique et rend 160 points de mana. (signature Amélioration)',
+  'entities.abilities.natures_swiftness.name': 'Rapidité de la nature',
+  'entities.abilities.natures_swiftness.description':
+    'Fait appel à la nature pour rendre votre prochain sort instantané. (signature Restauration)',
+  'entities.abilities.siphon_life.name': 'Siphon de vie',
+  'entities.abilities.siphon_life.description':
+    'Siphonne la vie de l’ennemi, inflige {damage} points de dégâts d’Ombre en 30 s et vous soigne du montant des dégâts infligés. (signature Affliction)',
+  'entities.abilities.fel_domination.name': 'Domination corrompue',
+  'entities.abilities.fel_domination.description':
+    'Domine les énergies gangrenées, rendant votre prochain sort instantané. (signature Démonologie)',
+  'entities.abilities.conflagrate.name': 'Conflagration',
+  'entities.abilities.conflagrate.description':
+    'Consume votre Immolation sur l’ennemi pour l’enflammer et lui infliger {damage} points de dégâts de Feu. (signature Destruction)',
+  'entities.abilities.moonkin_form.name': 'Forme de sélénien',
+  'entities.abilities.moonkin_form.description':
+    'Adopte la forme de sélénien, renforçant l’incantation jusqu’à ce que vous changiez de nouveau. Lancez à nouveau pour revenir à la forme normale. (signature Équilibre)',
+  'entities.abilities.feral_charge.name': 'Charge farouche',
+  'entities.abilities.feral_charge.description':
+    'Charge un ennemi et l’enracine pendant 1 s. Portée de 8-25 m. (signature Farouche)',
+  'entities.abilities.swiftmend.name': 'Prompte guérison',
+  'entities.abilities.swiftmend.description':
+    'Consume un effet de soins sur la durée sur une cible alliée pour lui rendre {damage} points de vie. (signature Restauration)',
+  'entities.abilities.heroic_leap.name': 'Bond héroïque',
+  'entities.abilities.heroic_leap.description':
+    'Bondit vers la zone ciblée et inflige {damage} points de dégâts physiques aux ennemis proches. (Talent de guerrier)',
+  'entities.abilities.pummel.name': 'Volée de coups',
+  'entities.abilities.pummel.description':
+    'Interrompt l’incantation et empêche de lancer des sorts de cette école pendant 4 s. (Talent de guerrier)',
+  'entities.abilities.shield_wall.name': 'Mur protecteur',
+  'entities.abilities.shield_wall.description':
+    'Dresse votre mur protecteur, ce qui augmente fortement l’armure pendant 10 s. (Talent de guerrier)',
+  'entities.abilities.last_stand.name': 'Dernier rempart',
+  'entities.abilities.last_stand.description':
+    'Augmente temporairement l’Endurance pendant 15 s, ce qui augmente les points de vie maximum. (Talent de guerrier)',
+  'entities.abilities.bladestorm.name': 'Tempête de lames',
+  'entities.abilities.bladestorm.description':
+    'Vous devenez une tempête d’acier et frappez les ennemis proches chaque seconde pour {damage} points de dégâts. (Talent de guerrier)',
+  'entities.abilities.avatar.name': 'Avatar',
+  'entities.abilities.avatar.description':
+    'Vous transforme en colosse, ce qui augmente la puissance d’attaque pendant 20 s. (Talent de guerrier)',
+  'entities.abilities.rallying_cry.name': 'Cri de ralliement',
+  'entities.abilities.rallying_cry.description':
+    'Pousse un cri de ralliement qui augmente la puissance d’attaque des alliés proches pendant 10 s. (Talent de guerrier)',
+  'entities.abilities.counterspell.name': 'Contresort',
+  'entities.abilities.counterspell.description':
+    'Contre l’incantation ennemie et empêche de lancer des sorts de cette école pendant 6 s. (Talent de mage)',
+  'entities.abilities.ice_lance.name': 'Javelot de glace',
+  'entities.abilities.ice_lance.description':
+    'Projette un éclat de glace qui inflige {damage} points de dégâts de Givre. Inflige le triple aux cibles enracinées.',
+  'entities.abilities.presence_of_mind.name': 'Présence spirituelle',
+  'entities.abilities.presence_of_mind.description':
+    'Rend instantané votre prochain sort avec un temps d incantation. Dure 60 s. (Talent de mage)',
+  'entities.abilities.blink.name': 'Transfert',
+  'entities.abilities.blink.description':
+    'Vous téléporte de 15 m vers l’avant et brise les racines. (Talent de mage)',
+  'entities.abilities.ice_block.name': 'Bloc de glace',
+  'entities.abilities.ice_block.description':
+    'Vous enferme dans la glace et absorbe une quantité massive de dégâts pendant 8 s. (Talent de mage)',
+  'entities.abilities.deep_freeze.name': 'Congélation profonde',
+  'entities.abilities.deep_freeze.description':
+    'Congèle profondément la cible, inflige {damage} points de dégâts de Givre et l’étourdit pendant 4 s. (Talent de mage)',
+  'entities.abilities.meteor.name': 'Météore',
+  'entities.abilities.meteor.description':
+    'Fait tomber un météore sur la zone ciblée, inflige {damage} points de dégâts de Feu et embrase le sol. (Talent de mage)',
+  'entities.abilities.evocation.name': 'Évocation',
+  'entities.abilities.evocation.description': 'Restaure rapidement du mana. (Talent de mage)',
+  'entities.abilities.rebuke.name': 'Réprimande',
+  'entities.abilities.rebuke.description':
+    'Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de paladin)',
+  'entities.abilities.crusader_strike.name': 'Frappe du croisé',
+  'entities.abilities.crusader_strike.description':
+    'Frappe la cible et inflige les dégâts de l’arme plus {damage} points de dégâts du Sacré. (talent de paladin)',
+  'entities.abilities.holy_wrath.name': 'Colère divine',
+  'entities.abilities.holy_wrath.description':
+    'Déchaîne la puissance sacrée et inflige {damage} points de dégâts aux ennemis proches. (talent de paladin)',
+  'entities.abilities.divine_shield.name': 'Bouclier divin',
+  'entities.abilities.divine_shield.description':
+    'Vous protège d’une puissance sacrée et absorbe une quantité massive de dégâts pendant 8 s. (talent de paladin)',
+  'entities.abilities.avenging_wrath.name': 'Courroux vengeur',
+  'entities.abilities.avenging_wrath.description':
+    'Appelle une puissance vengeresse, ce qui augmente la puissance d’attaque et la puissance des sorts pendant 20 s. (talent de paladin)',
+  'entities.abilities.hammer_of_wrath.name': 'Marteau de courroux',
+  'entities.abilities.hammer_of_wrath.description':
+    'Lance un marteau sacré sur un ennemi blessé et inflige {damage} points de dégâts du Sacré. Utilisable seulement sous 20% de points de vie. (talent de paladin)',
+  'entities.abilities.counter_shot.name': 'Flèche-bâillon',
+  'entities.abilities.counter_shot.description':
+    'Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de chasseur)',
+  'entities.abilities.frost_trap.name': 'Piège de givre',
+  'entities.abilities.frost_trap.description':
+    'Gèle les ennemis dans la zone ciblée pendant 3 s. (talent de chasseur)',
+  'entities.abilities.mend_pet.name': 'Guérison du familier',
+  'entities.abilities.mend_pet.description':
+    'Rend {damage} points de vie à une cible alliée en 15 s. (talent de chasseur)',
+  'entities.abilities.multi_shot.name': 'Flèches multiples',
+  'entities.abilities.multi_shot.description':
+    'Tire plusieurs projectiles qui touchent les ennemis proches et infligent {damage} points de dégâts. (talent de chasseur)',
+  'entities.abilities.deterrence.name': 'Dissuasion',
+  'entities.abilities.deterrence.description':
+    'Augmente vos chances d’esquiver de 50% pendant 10 s. (talent de chasseur)',
+  'entities.abilities.aspect_of_the_wild.name': 'Aspect de la nature',
+  'entities.abilities.aspect_of_the_wild.description':
+    'Inspire les alliés proches d’une force sauvage, ce qui augmente leur puissance d’attaque pendant 5 min. (talent de chasseur)',
+  'entities.abilities.kick.name': 'Coup de pied',
+  'entities.abilities.kick.description':
+    'Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de voleur)',
+  'entities.abilities.preparation.name': 'Préparation',
+  'entities.abilities.preparation.description':
+    'Met fin au temps de recharge de Sprint, Évasion et Disparition. (talent de voleur)',
+  'entities.abilities.ghostly_strike.name': 'Frappe fantomatique',
+  'entities.abilities.ghostly_strike.description':
+    'Frappe l’ennemi avec les dégâts de l’arme plus {damage} et augmente brièvement l’esquive. Confère 1 point de combo. (talent de voleur)',
+  'entities.abilities.cloak_of_shadows.name': 'Cape d’ombre',
+  'entities.abilities.cloak_of_shadows.description':
+    'Vous enveloppe d’ombres et absorbe les dégâts pendant 5 s. (talent de voleur)',
+  'entities.abilities.shadowstep.name': 'Pas de l’ombre',
+  'entities.abilities.shadowstep.description':
+    'Vous avancez à travers les ombres vers votre cible. (talent de voleur)',
+  'entities.abilities.silence.name': 'Silence',
+  'entities.abilities.silence.description':
+    'Réduit la cible au silence pendant 4 s. (talent de prêtre)',
+  'entities.abilities.psychic_scream.name': 'Cri psychique',
+  'entities.abilities.psychic_scream.description':
+    'Effraie les ennemis proches pendant un maximum de 4 s. Les dégâts peuvent interrompre l’effet. (talent de prêtre)',
+  'entities.abilities.inner_focus.name': 'Focalisation améliorée',
+  'entities.abilities.inner_focus.description':
+    'Rend votre prochain sort gratuit. Dure 60 s. (talent de prêtre)',
+  'entities.abilities.desperate_prayer.name': 'Prière du désespoir',
+  'entities.abilities.desperate_prayer.description':
+    'Vous rend instantanément {damage} points de vie. (talent de prêtre)',
+  'entities.abilities.prayer_of_healing.name': 'Prière de soins',
+  'entities.abilities.prayer_of_healing.description':
+    'Rend {damage} points de vie aux alliés proches. (talent de prêtre)',
+  'entities.abilities.mind_sear.name': 'Incandescence mentale',
+  'entities.abilities.mind_sear.description':
+    'Canalise de l’énergie d’Ombre dans la zone ciblée et inflige {damage} points de dégâts par seconde aux ennemis proches. (talent de prêtre)',
+  'entities.abilities.earthbind.name': 'Lien terrestre',
+  'entities.abilities.earthbind.description':
+    'Lie les ennemis proches à la terre et les immobilise pendant 2 s. (talent de chaman)',
+  'entities.abilities.healing_stream.name': 'Flot de soins',
+  'entities.abilities.healing_stream.description':
+    'Restaure une cible alliée pendant 12 s. (talent de chaman)',
+  'entities.abilities.chain_lightning.name': 'Chaîne d’éclairs',
+  'entities.abilities.chain_lightning.description':
+    'Projette des éclairs dans la zone ciblée et inflige {damage} points de dégâts aux ennemis proches. (talent de chaman)',
+  'entities.abilities.bloodlust.name': 'Furie sanguinaire',
+  'entities.abilities.bloodlust.description':
+    'Pousse les alliés proches à la frénésie et augmente leur vitesse d’attaque pendant 15 s. (talent de chaman)',
+  'entities.abilities.spell_lock.name': 'Verrou magique',
+  'entities.abilities.spell_lock.description':
+    'Interrompt l’incantation et empêche les sorts de cette école pendant 5 s. (talent de démoniste)',
+  'entities.abilities.howl_of_terror.name': 'Hurlement de terreur',
+  'entities.abilities.howl_of_terror.description':
+    'Effraie les ennemis proches pendant un maximum de 3 s. Les dégâts peuvent interrompre l’effet. (talent de démoniste)',
+  'entities.abilities.curse_of_exhaustion.name': 'Malédiction de fatigue',
+  'entities.abilities.curse_of_exhaustion.description':
+    'Maudit la cible et réduit sa vitesse de déplacement de 30% pendant 12 s. (talent de démoniste)',
+  'entities.abilities.death_coil.name': 'Voile mortel',
+  'entities.abilities.death_coil.description':
+    'Frappe l’ennemi et inflige {damage} points de dégâts d’Ombre, puis l’horrifie pendant 3 s. Cette version ne soigne pas le lanceur. (talent de démoniste)',
+  'entities.abilities.chaos_bolt.name': 'Trait du chaos',
+  'entities.abilities.chaos_bolt.description':
+    'Projette un trait de feu chaotique qui inflige {damage} points de dégâts de Feu. (talent de démoniste)',
+  'entities.abilities.metamorphosis.name': 'Métamorphose',
+  'entities.abilities.metamorphosis.description':
+    'Vous adoptez une puissance démoniaque, ce qui augmente l’armure et la puissance d’attaque pendant 20 s. (talent de démoniste)',
+  'entities.abilities.skull_bash.name': 'Coup de crâne',
+  'entities.abilities.skull_bash.description':
+    'Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de druide)',
+  'entities.abilities.innervate.name': 'Innervation',
+  'entities.abilities.innervate.description':
+    'Restaure instantanément 200 de votre ressource actuelle. (talent de druide)',
+  'entities.abilities.frenzied_regeneration.name': 'Régénération frénétique',
+  'entities.abilities.frenzied_regeneration.description':
+    'Régénère des points de vie pendant 10 s. Forme d’ours uniquement. (talent de druide)',
+  'entities.abilities.berserk.name': 'Berserk',
+  'entities.abilities.berserk.description':
+    'Augmente la puissance d’attaque pendant 15 s. (talent de druide)',
+  'entities.abilities.tranquility.name': 'Tranquillité',
+  'entities.abilities.tranquility.description':
+    'Canalise une énergie restauratrice qui soigne chaque seconde les alliés proches. (talent de druide)',
 };

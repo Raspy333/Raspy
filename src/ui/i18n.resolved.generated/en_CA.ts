@@ -85,11 +85,14 @@ export const en_CA: EnTranslations = {
       "title": "Talents",
       "classTab": "Class",
       "specTab": "Specialization",
+      "choicesTab": "Choices",
+      "rowUnlockToast": "New talent choice available!",
+      "rowUnlocks": "Unlocks at level {level}",
       "available": "Available",
       "spent": "Spent",
-      "pointSource": "Earn 1 talent point each level from level {first} to {cap}. Level up to get more points.",
+      "pointSource": "Choice rows unlock from level {first} to {cap}. Pick one option from each unlocked row.",
       "apply": "Apply changes",
-      "clear": "Reset points",
+      "clear": "Reset choices",
       "reset": "Reset",
       "chooseSpec": "Choose a Specialization",
       "noSpec": "No specialization chosen",
@@ -107,7 +110,7 @@ export const en_CA: EnTranslations = {
       "newBuild": "New build",
       "deleteBuild": "Delete",
       "currentBuildHint": "Choose a saved build, then Save current to update it. Export shares the selected build.",
-      "createBuildHint": "New build saves your current points as a separate build. Import pastes a shared build string.",
+      "createBuildHint": "New build saves your current choices as a separate build. Import pastes a shared build string.",
       "buildHint": "Choose a saved build, update it with Save current, or create another with New build.",
       "buildInvalid": "This build is not valid yet.",
       "selectBuildFirst": "Select a saved build to delete.",
@@ -131,7 +134,7 @@ export const en_CA: EnTranslations = {
       "nothingStaged": "No changes to apply.",
       "pickSpecFirst": "Choose a specialization to access this tree.",
       "unlockBanner": "Talents Unlocked!",
-      "unlockHint": "You've earned your first talent point — press N to open Talents.",
+      "unlockHint": "Talent choices are available: press N to open Talents.",
       "copy": "Copy",
       "close": "Close",
       "cancel": "Cancel",
@@ -143,6 +146,8 @@ export const en_CA: EnTranslations = {
         "noTree": "Your class has no talent tree yet.",
         "locked": "You have not unlocked talents yet — they begin at level {level}.",
         "noSpec": "no specialization",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Talents: {head} — {spent}/{total} points spent ({breakdown}).",
         "breakdownClass": "Class {classPts}",
         "breakdownSpec": "Class {classPts}, {spec} {specPts}",
@@ -1598,12 +1603,12 @@ export const en_CA: EnTranslations = {
       "heading": "Talents and specializations",
       "intro": "Talents are how you make a class your own. They are optional, forgiving, and easy to change, so you can experiment without fear.",
       "whatHeading": "What talents do",
-      "whatBody": "As you level, you earn talent points to spend on small, permanent upgrades to your abilities and stats. They shape how a class feels, leaning it toward more damage, sturdier defense, or stronger healing.",
+      "whatBody": "As you level, talent rows unlock with a small set of choices. Each pick adds a permanent upgrade to your abilities, stats, or toolkit, shaping how your class feels in combat.",
       "howHeading": "How they work",
-      "howBody": "Talents open up at level 10, and you keep earning points as you climb to the cap. You spend them in your class's talent panel, and you can save more than one layout to swap between builds.",
+      "howBody": "Rows unlock as you level, and specializations open at level 10. Choose a specialization for its signature ability and mastery, then use the Choices tab to pick one option from each unlocked row.",
       "shareNote": "A finished build can be copied to a short shareable code and handed to a friend, who pastes it straight into their own talent panel to load it.",
       "resetTitle": "Nothing is permanent",
-      "resetNote": "You can reset your talents any time you are out of combat, so an early pick is never a trap. Try things, see what you like, and change your mind freely.",
+      "resetNote": "You can reset your choices any time you are out of combat, so an early pick is never a trap. Try things, see what you like, and change your mind freely.",
       "specsHeading": "Specializations by class",
       "specsBody": "Every class has a handful of specializations, each with its own role and a signature focus. Here is the shape of all of them. Open a class for its full kit."
     },
@@ -3163,6 +3168,7 @@ export const en_CA: EnTranslations = {
       "notEnoughMana": "Not enough mana!",
       "notEnoughResource": "Not enough {resource}!",
       "notEnoughHealth": "Not enough health.",
+      "nothingToConsume": "Nothing to consume.",
       "targetMustDodge": "Your target must dodge first.",
       "requiresCombo": "That ability requires combo points.",
       "requiresForm": "You must be in {form} Form.",
@@ -4337,6 +4343,318 @@ export const en_CA: EnTranslations = {
       "berserker_rage": {
         "name": "Berserker Rage",
         "description": "Enter a berserker rage, generating 20 rage. (Warrior talent)"
+      },
+      "heroic_leap": {
+        "name": "Heroic Leap",
+        "description": "Leap to the target area, dealing {damage} Physical damage to nearby enemies. (Warrior talent)"
+      },
+      "pummel": {
+        "name": "Pummel",
+        "description": "Interrupts spellcasting and prevents any spell in that school from being cast for 4 sec. (Warrior talent)"
+      },
+      "shield_wall": {
+        "name": "Shield Wall",
+        "description": "Raise your shield wall, greatly increasing armor for 10 sec. (Warrior talent)"
+      },
+      "last_stand": {
+        "name": "Last Stand",
+        "description": "Temporarily increases Stamina for 15 sec, increasing maximum health. (Warrior talent)"
+      },
+      "bladestorm": {
+        "name": "Bladestorm",
+        "description": "Become a storm of steel, striking nearby enemies each second for {damage}. (Warrior talent)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Transform into a colossus, increasing attack power for 20 sec. (Warrior talent)"
+      },
+      "rallying_cry": {
+        "name": "Rallying Cry",
+        "description": "Lets loose a rallying cry, increasing nearby allies' attack power for 10 sec. (Warrior talent)"
+      },
+      "counterspell": {
+        "name": "Counterspell",
+        "description": "Counters enemy spellcasting, preventing any spell in that school from being cast for 6 sec. (Mage talent)"
+      },
+      "ice_lance": {
+        "name": "Ice Lance",
+        "description": "Hurls a shard of ice for {damage} Frost damage. Deals triple damage against rooted targets."
+      },
+      "presence_of_mind": {
+        "name": "Presence of Mind",
+        "description": "Makes your next spell with a cast time instant. Lasts 60 sec. (Mage talent)"
+      },
+      "blink": {
+        "name": "Blink",
+        "description": "Teleports you 15 yd forward and breaks roots. (Mage talent)"
+      },
+      "ice_block": {
+        "name": "Ice Block",
+        "description": "Encases you in ice, absorbing a massive amount of damage for 8 sec. (Mage talent)"
+      },
+      "deep_freeze": {
+        "name": "Deep Freeze",
+        "description": "Deep freezes the target, dealing {damage} Frost damage and stunning it for 4 sec. (Mage talent)"
+      },
+      "meteor": {
+        "name": "Meteor",
+        "description": "Calls down a meteor at the target area, dealing {damage} Fire damage and burning the ground. (Mage talent)"
+      },
+      "evocation": {
+        "name": "Evocation",
+        "description": "Rapidly restores mana. (Mage talent)"
+      },
+      "rebuke": {
+        "name": "Rebuke",
+        "description": "Interrupts spellcasting and prevents any spell in that school from being cast for 4 sec. (Paladin talent)"
+      },
+      "crusader_strike": {
+        "name": "Crusader Strike",
+        "description": "Strikes the target for weapon damage plus {damage} Holy damage. (Paladin talent)"
+      },
+      "holy_wrath": {
+        "name": "Holy Wrath",
+        "description": "Unleashes holy power, damaging nearby enemies for {damage}. (Paladin talent)"
+      },
+      "divine_shield": {
+        "name": "Divine Shield",
+        "description": "Shields you with holy power, absorbing a massive amount of damage for 8 sec. (Paladin talent)"
+      },
+      "avenging_wrath": {
+        "name": "Avenging Wrath",
+        "description": "Calls down avenging power, increasing attack power and spell power for 20 sec. (Paladin talent)"
+      },
+      "hammer_of_wrath": {
+        "name": "Hammer of Wrath",
+        "description": "Hurls a holy hammer at a wounded enemy for {damage} Holy damage. Only usable below 20% health. (Paladin talent)"
+      },
+      "counter_shot": {
+        "name": "Counter Shot",
+        "description": "Interrupts spellcasting and prevents any spell in that school from being cast for 4 sec. (Hunter talent)"
+      },
+      "frost_trap": {
+        "name": "Frost Trap",
+        "description": "Freezes enemies at the target area in place for 3 sec. (Hunter talent)"
+      },
+      "mend_pet": {
+        "name": "Mend Pet",
+        "description": "Heals a friendly target for {damage} over 15 sec. (Hunter talent)"
+      },
+      "multi_shot": {
+        "name": "Multi-Shot",
+        "description": "Fires several missiles, striking nearby enemies for {damage}. (Hunter talent)"
+      },
+      "deterrence": {
+        "name": "Deterrence",
+        "description": "Increases your dodge chance by 50% for 10 sec. (Hunter talent)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Aspect of the Wild",
+        "description": "Inspires nearby allies with wild strength, increasing attack power for 5 min. (Hunter talent)"
+      },
+      "kick": {
+        "name": "Kick",
+        "description": "Interrupts spellcasting and prevents any spell in that school from being cast for 4 sec. (Rogue talent)"
+      },
+      "preparation": {
+        "name": "Preparation",
+        "description": "Finishes the cooldown on Sprint, Evasion, and Vanish. (Rogue talent)"
+      },
+      "ghostly_strike": {
+        "name": "Ghostly Strike",
+        "description": "Strikes the enemy for weapon damage plus {damage} and briefly increases dodge. Awards 1 combo point. (Rogue talent)"
+      },
+      "cloak_of_shadows": {
+        "name": "Cloak of Shadows",
+        "description": "Wraps you in shadows, absorbing damage for 5 sec. (Rogue talent)"
+      },
+      "shadowstep": {
+        "name": "Shadowstep",
+        "description": "Steps through the shadows toward your target. (Rogue talent)"
+      },
+      "silence": {
+        "name": "Silence",
+        "description": "Silences the target for 4 sec. (Priest talent)"
+      },
+      "psychic_scream": {
+        "name": "Psychic Scream",
+        "description": "Frightens nearby enemies for up to 4 sec. Damage may break the effect. (Priest talent)"
+      },
+      "inner_focus": {
+        "name": "Inner Focus",
+        "description": "Makes your next spell free. Lasts 60 sec. (Priest talent)"
+      },
+      "desperate_prayer": {
+        "name": "Desperate Prayer",
+        "description": "Instantly heals you for {damage}. (Priest talent)"
+      },
+      "prayer_of_healing": {
+        "name": "Prayer of Healing",
+        "description": "Heals nearby allies for {damage}. (Priest talent)"
+      },
+      "mind_sear": {
+        "name": "Mind Sear",
+        "description": "Channels shadow energy at the target area, damaging nearby enemies each second for {damage}. (Priest talent)"
+      },
+      "earthbind": {
+        "name": "Earthbind",
+        "description": "Binds nearby enemies to the earth, rooting them for 2 sec. (Shaman talent)"
+      },
+      "healing_stream": {
+        "name": "Healing Stream",
+        "description": "Restores a friendly target over 12 sec. (Shaman talent)"
+      },
+      "chain_lightning": {
+        "name": "Chain Lightning",
+        "description": "Hurls lightning at the target area, damaging nearby enemies for {damage}. (Shaman talent)"
+      },
+      "bloodlust": {
+        "name": "Bloodlust",
+        "description": "Whips nearby allies into a frenzy, increasing attack speed for 15 sec. (Shaman talent)"
+      },
+      "spell_lock": {
+        "name": "Spell Lock",
+        "description": "Interrupts spellcasting and prevents any spell in that school from being cast for 5 sec. (Warlock talent)"
+      },
+      "howl_of_terror": {
+        "name": "Howl of Terror",
+        "description": "Frightens nearby enemies for up to 3 sec. Damage may break the effect. (Warlock talent)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Curse of Exhaustion",
+        "description": "Curses the target, slowing movement by 30% for 12 sec. (Warlock talent)"
+      },
+      "death_coil": {
+        "name": "Death Coil",
+        "description": "Blasts the enemy for {damage} Shadow damage, then horrifies them for 3 sec. This version does not heal the caster. (Warlock talent)"
+      },
+      "chaos_bolt": {
+        "name": "Chaos Bolt",
+        "description": "Hurls a bolt of chaotic fire for {damage} Fire damage. (Warlock talent)"
+      },
+      "metamorphosis": {
+        "name": "Metamorphosis",
+        "description": "Assume demonic power, increasing armor and attack power for 20 sec. (Warlock talent)"
+      },
+      "skull_bash": {
+        "name": "Skull Bash",
+        "description": "Interrupts spellcasting and prevents any spell in that school from being cast for 4 sec. (Druid talent)"
+      },
+      "innervate": {
+        "name": "Innervate",
+        "description": "Instantly restores 200 of your current resource. (Druid talent)"
+      },
+      "frenzied_regeneration": {
+        "name": "Frenzied Regeneration",
+        "description": "Regenerates health over 10 sec. Bear Form only. (Druid talent)"
+      },
+      "berserk": {
+        "name": "Berserk",
+        "description": "Increases attack power for 15 sec. (Druid talent)"
+      },
+      "tranquility": {
+        "name": "Tranquility",
+        "description": "Channels restorative energy, healing nearby allies each second. (Druid talent)"
+      },
+      "holy_shock": {
+        "name": "Holy Shock",
+        "description": "Shocks a friendly target with Holy energy, healing them for {damage}. (Holy signature)"
+      },
+      "holy_shield": {
+        "name": "Holy Shield",
+        "description": "Shields you with Holy power for 10 sec, increasing armor by 90 and striking melee attackers for 12 Holy damage. (Protection signature)"
+      },
+      "repentance": {
+        "name": "Repentance",
+        "description": "Puts the enemy in a state of meditation for up to 6 sec. Any damage breaks the effect. (Retribution signature)"
+      },
+      "bestial_wrath": {
+        "name": "Bestial Wrath",
+        "description": "Sends you into a bestial rage, increasing attack power by 55 for 15 sec. (Beast Mastery signature)"
+      },
+      "trueshot_aura": {
+        "name": "Trueshot Aura",
+        "description": "Inspires nearby allies, increasing attack power by 35 for 5 min. (Marksmanship signature)"
+      },
+      "wyvern_sting": {
+        "name": "Wyvern Sting",
+        "description": "Stings the enemy from range, incapacitating it for up to 4 sec. Any damage breaks the effect. (Survival signature)"
+      },
+      "arcane_power": {
+        "name": "Arcane Power",
+        "description": "Increases spell damage by 20% and spell haste by 10% for 10 sec. (Arcane signature)"
+      },
+      "combustion": {
+        "name": "Combustion",
+        "description": "Increases spell critical chance by 50% for 15 sec. (Fire signature)"
+      },
+      "icy_veins": {
+        "name": "Icy Veins",
+        "description": "Increases spell haste by 30% and prevents cast interruption and pushback for 10 sec. (Frost signature)"
+      },
+      "cone_of_cold": {
+        "name": "Cone of Cold",
+        "description": "Blasts nearby enemies with frost for {damage} Frost damage. (Mage talent)"
+      },
+      "cold_blood": {
+        "name": "Cold Blood",
+        "description": "Focuses your killing intent so your next attack is a critical strike. (Assassination signature)"
+      },
+      "blade_flurry": {
+        "name": "Blade Flurry",
+        "description": "Unleashes a flurry of blades, increasing attack speed by 20% for 12 sec. (Combat signature)"
+      },
+      "hemorrhage": {
+        "name": "Hemorrhage",
+        "description": "Strikes the enemy for weapon damage plus {damage} and causes bleeding damage over 12 sec. Awards 1 combo point. (Subtlety signature)"
+      },
+      "power_infusion": {
+        "name": "Power Infusion",
+        "description": "Infuses a friendly target with power, increasing spell power by 28 for 15 sec. (Discipline signature)"
+      },
+      "holy_nova": {
+        "name": "Holy Nova",
+        "description": "Causes an explosion of Holy light, healing nearby allies for {damage} and damaging nearby enemies. (Holy signature)"
+      },
+      "shadowform": {
+        "name": "Shadowform",
+        "description": "Assume a Shadowform, empowering shadow magic until you shift back. Cast again to return to normal form. (Shadow signature)"
+      },
+      "elemental_mastery": {
+        "name": "Elemental Mastery",
+        "description": "Calls on elemental mastery, making your next spell instant. (Elemental signature)"
+      },
+      "shamanistic_rage": {
+        "name": "Shamanistic Rage",
+        "description": "Releases shamanistic rage, restoring 160 mana. (Enhancement signature)"
+      },
+      "natures_swiftness": {
+        "name": "Nature's Swiftness",
+        "description": "Calls on nature to make your next spell instant. (Restoration signature)"
+      },
+      "siphon_life": {
+        "name": "Siphon Life",
+        "description": "Siphons life from the enemy, causing {damage} Shadow damage over 30 sec and healing you for the damage done. (Affliction signature)"
+      },
+      "fel_domination": {
+        "name": "Fel Domination",
+        "description": "Dominates fel energies, making your next spell instant. (Demonology signature)"
+      },
+      "conflagrate": {
+        "name": "Conflagrate",
+        "description": "Consumes your Immolate on the enemy to ignite them for {damage} Fire damage. (Destruction signature)"
+      },
+      "moonkin_form": {
+        "name": "Moonkin Form",
+        "description": "Assume Moonkin Form, empowering spellcasting until you shift back. Cast again to return to normal form. (Balance signature)"
+      },
+      "feral_charge": {
+        "name": "Feral Charge",
+        "description": "Charge an enemy and root it for 1 sec. 8-25 yd range. (Feral signature)"
+      },
+      "swiftmend": {
+        "name": "Swiftmend",
+        "description": "Consumes a heal-over-time effect on a friendly target to heal them for {damage}. (Restoration signature)"
       },
       "summon_imp": {
         "name": "Summon Imp",

@@ -85,6 +85,9 @@ export const fr_CA: EnTranslations = {
       "title": "Talents",
       "classTab": "Classe",
       "specTab": "Spécialisation",
+      "choicesTab": "Choix",
+      "rowUnlockToast": "Nouveau choix de talent disponible !",
+      "rowUnlocks": "Se débloque au niveau {level}",
       "available": "Disponibles",
       "spent": "Dépensés",
       "pointSource": "Gagnez 1 point de talent par niveau du niveau {first} au niveau {cap}. Montez de niveau pour obtenir plus de points.",
@@ -131,7 +134,7 @@ export const fr_CA: EnTranslations = {
       "nothingStaged": "Aucun changement à appliquer.",
       "pickSpecFirst": "Choisissez une spécialisation pour accéder à cet arbre.",
       "unlockBanner": "Talents débloqués!",
-      "unlockHint": "Vous avez gagné votre premier point de talent: appuyez sur N pour ouvrir Talents.",
+      "unlockHint": "Des choix de talents sont disponibles: appuyez sur N pour ouvrir Talents.",
       "copy": "Copier",
       "close": "Fermer",
       "cancel": "Annuler",
@@ -143,6 +146,8 @@ export const fr_CA: EnTranslations = {
         "noTree": "Votre classe n'a pas encore d'arbre de talents.",
         "locked": "Vous n'avez pas encore débloqué les talents — ils commencent au niveau {level}.",
         "noSpec": "aucune spécialisation",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Talents: {head} — {spent}/{total} points dépensés ({breakdown}).",
         "breakdownClass": "Classe {classPts}",
         "breakdownSpec": "Classe {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const fr_CA: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Talents et spécialisations",
-      "intro": "Les talents sont ce qui vous permet de vous approprier une classe. Ils sont facultatifs, indulgents et faciles à modifier, pour que vous puissiez expérimenter sans crainte.",
+      "intro": "Les talents vous permettent de personnaliser votre classe. Ils sont optionnels, souples et faciles à changer, vous pouvez donc expérimenter sans crainte.",
       "whatHeading": "Ce que font les talents",
-      "whatBody": "En gagnant des niveaux, vous obtenez des points de talent à dépenser pour de petites améliorations permanentes de vos capacités et de vos caractéristiques. Ils façonnent le ressenti d'une classe, l'orientant vers plus de dégâts, une défense plus solide ou des soins plus puissants.",
+      "whatBody": "En montant de niveau, des rangées de talents se débloquent avec quelques choix. Chaque choix ajoute une amélioration permanente à vos techniques, caractéristiques ou outils, et façonne le ressenti de votre classe en combat.",
       "howHeading": "Comment ils fonctionnent",
-      "howBody": "Les talents se débloquent au niveau 10, et vous continuez de gagner des points en grimpant jusqu'au plafond. Vous les dépensez dans le panneau de talents de votre classe, et vous pouvez enregistrer plusieurs configurations pour passer de l'une à l'autre.",
-      "shareNote": "Une configuration terminée peut être copiée en un court code partageable et transmise à un ami, qui le colle directement dans son propre panneau de talents pour la charger.",
+      "howBody": "Les rangées se débloquent avec les niveaux, et les spécialisations s ouvrent au niveau 10. Choisissez une spécialisation pour sa technique signature et sa maîtrise, puis utilisez l onglet Choix pour prendre une option dans chaque rangée débloquée.",
+      "shareNote": "Une configuration terminée peut être copiée sous forme de code court à partager avec un ami, qui le colle directement dans son panneau de talents pour la charger.",
       "resetTitle": "Rien n'est définitif",
-      "resetNote": "Vous pouvez réinitialiser vos talents à tout moment hors combat : un choix précoce n'est donc jamais un piège. Essayez des choses, voyez ce qui vous plaît, et changez d'avis librement.",
+      "resetNote": "Vous pouvez réinitialiser vos choix dès que vous êtes hors combat, donc un choix précoce n est jamais un piège. Essayez, voyez ce qui vous plaît et changez librement.",
       "specsHeading": "Spécialisations par classe",
-      "specsBody": "Chaque classe possède une poignée de spécialisations, chacune avec son propre rôle et une orientation emblématique. Voici à quoi elles ressemblent toutes. Ouvrez une classe pour voir sa panoplie complète."
+      "specsBody": "Chaque classe a plusieurs spécialisations, chacune avec son rôle et son axe signature. Voici leur profil général. Ouvrez une classe pour voir tout son kit."
     },
     "arenaPage": {
       "heading": "Arène et JcJ",
@@ -3163,6 +3168,7 @@ export const fr_CA: EnTranslations = {
       "notEnoughMana": "Pas assez de mana !",
       "notEnoughResource": "Pas assez de {resource} !",
       "notEnoughHealth": "Pas assez de points de vie.",
+      "nothingToConsume": "Rien à consommer.",
       "targetMustDodge": "Votre cible doit d'abord esquiver.",
       "requiresCombo": "Cette technique requiert des points de combo.",
       "requiresForm": "Vous devez être en forme de {form}.",
@@ -4337,6 +4343,318 @@ export const fr_CA: EnTranslations = {
       "berserker_rage": {
         "name": "Rage berserker",
         "description": "Entre dans une rage berserker et génère 20 rage. (talent de guerrier)"
+      },
+      "heroic_leap": {
+        "name": "Bond héroïque",
+        "description": "Bondit vers la zone ciblée et inflige {damage} points de dégâts physiques aux ennemis proches. (Talent de guerrier)"
+      },
+      "pummel": {
+        "name": "Volée de coups",
+        "description": "Interrompt l’incantation et empêche de lancer des sorts de cette école pendant 4 s. (Talent de guerrier)"
+      },
+      "shield_wall": {
+        "name": "Mur protecteur",
+        "description": "Dresse votre mur protecteur, ce qui augmente fortement l’armure pendant 10 s. (Talent de guerrier)"
+      },
+      "last_stand": {
+        "name": "Dernier rempart",
+        "description": "Augmente temporairement l’Endurance pendant 15 s, ce qui augmente les points de vie maximum. (Talent de guerrier)"
+      },
+      "bladestorm": {
+        "name": "Tempête de lames",
+        "description": "Vous devenez une tempête d’acier et frappez les ennemis proches chaque seconde pour {damage} points de dégâts. (Talent de guerrier)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Vous transforme en colosse, ce qui augmente la puissance d’attaque pendant 20 s. (Talent de guerrier)"
+      },
+      "rallying_cry": {
+        "name": "Cri de ralliement",
+        "description": "Pousse un cri de ralliement qui augmente la puissance d’attaque des alliés proches pendant 10 s. (Talent de guerrier)"
+      },
+      "counterspell": {
+        "name": "Contresort",
+        "description": "Contre l’incantation ennemie et empêche de lancer des sorts de cette école pendant 6 s. (Talent de mage)"
+      },
+      "ice_lance": {
+        "name": "Javelot de glace",
+        "description": "Projette un éclat de glace qui inflige {damage} points de dégâts de Givre. Inflige le triple aux cibles enracinées."
+      },
+      "presence_of_mind": {
+        "name": "Présence spirituelle",
+        "description": "Rend instantané votre prochain sort avec un temps d incantation. Dure 60 s. (Talent de mage)"
+      },
+      "blink": {
+        "name": "Transfert",
+        "description": "Vous téléporte de 15 m vers l’avant et brise les racines. (Talent de mage)"
+      },
+      "ice_block": {
+        "name": "Bloc de glace",
+        "description": "Vous enferme dans la glace et absorbe une quantité massive de dégâts pendant 8 s. (Talent de mage)"
+      },
+      "deep_freeze": {
+        "name": "Congélation profonde",
+        "description": "Congèle profondément la cible, inflige {damage} points de dégâts de Givre et l’étourdit pendant 4 s. (Talent de mage)"
+      },
+      "meteor": {
+        "name": "Météore",
+        "description": "Fait tomber un météore sur la zone ciblée, inflige {damage} points de dégâts de Feu et embrase le sol. (Talent de mage)"
+      },
+      "evocation": {
+        "name": "Évocation",
+        "description": "Restaure rapidement du mana. (Talent de mage)"
+      },
+      "rebuke": {
+        "name": "Réprimande",
+        "description": "Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de paladin)"
+      },
+      "crusader_strike": {
+        "name": "Frappe du croisé",
+        "description": "Frappe la cible et inflige les dégâts de l’arme plus {damage} points de dégâts du Sacré. (talent de paladin)"
+      },
+      "holy_wrath": {
+        "name": "Colère divine",
+        "description": "Déchaîne la puissance sacrée et inflige {damage} points de dégâts aux ennemis proches. (talent de paladin)"
+      },
+      "divine_shield": {
+        "name": "Bouclier divin",
+        "description": "Vous protège d’une puissance sacrée et absorbe une quantité massive de dégâts pendant 8 s. (talent de paladin)"
+      },
+      "avenging_wrath": {
+        "name": "Courroux vengeur",
+        "description": "Appelle une puissance vengeresse, ce qui augmente la puissance d’attaque et la puissance des sorts pendant 20 s. (talent de paladin)"
+      },
+      "hammer_of_wrath": {
+        "name": "Marteau de courroux",
+        "description": "Lance un marteau sacré sur un ennemi blessé et inflige {damage} points de dégâts du Sacré. Utilisable seulement sous 20% de points de vie. (talent de paladin)"
+      },
+      "counter_shot": {
+        "name": "Flèche-bâillon",
+        "description": "Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de chasseur)"
+      },
+      "frost_trap": {
+        "name": "Piège de givre",
+        "description": "Gèle les ennemis dans la zone ciblée pendant 3 s. (talent de chasseur)"
+      },
+      "mend_pet": {
+        "name": "Guérison du familier",
+        "description": "Rend {damage} points de vie à une cible alliée en 15 s. (talent de chasseur)"
+      },
+      "multi_shot": {
+        "name": "Flèches multiples",
+        "description": "Tire plusieurs projectiles qui touchent les ennemis proches et infligent {damage} points de dégâts. (talent de chasseur)"
+      },
+      "deterrence": {
+        "name": "Dissuasion",
+        "description": "Augmente vos chances d’esquiver de 50% pendant 10 s. (talent de chasseur)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Aspect de la nature",
+        "description": "Inspire les alliés proches d’une force sauvage, ce qui augmente leur puissance d’attaque pendant 5 min. (talent de chasseur)"
+      },
+      "kick": {
+        "name": "Coup de pied",
+        "description": "Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de voleur)"
+      },
+      "preparation": {
+        "name": "Préparation",
+        "description": "Met fin au temps de recharge de Sprint, Évasion et Disparition. (talent de voleur)"
+      },
+      "ghostly_strike": {
+        "name": "Frappe fantomatique",
+        "description": "Frappe l’ennemi avec les dégâts de l’arme plus {damage} et augmente brièvement l’esquive. Confère 1 point de combo. (talent de voleur)"
+      },
+      "cloak_of_shadows": {
+        "name": "Cape d’ombre",
+        "description": "Vous enveloppe d’ombres et absorbe les dégâts pendant 5 s. (talent de voleur)"
+      },
+      "shadowstep": {
+        "name": "Pas de l’ombre",
+        "description": "Vous avancez à travers les ombres vers votre cible. (talent de voleur)"
+      },
+      "silence": {
+        "name": "Silence",
+        "description": "Réduit la cible au silence pendant 4 s. (talent de prêtre)"
+      },
+      "psychic_scream": {
+        "name": "Cri psychique",
+        "description": "Effraie les ennemis proches pendant un maximum de 4 s. Les dégâts peuvent interrompre l’effet. (talent de prêtre)"
+      },
+      "inner_focus": {
+        "name": "Focalisation améliorée",
+        "description": "Rend votre prochain sort gratuit. Dure 60 s. (talent de prêtre)"
+      },
+      "desperate_prayer": {
+        "name": "Prière du désespoir",
+        "description": "Vous rend instantanément {damage} points de vie. (talent de prêtre)"
+      },
+      "prayer_of_healing": {
+        "name": "Prière de soins",
+        "description": "Rend {damage} points de vie aux alliés proches. (talent de prêtre)"
+      },
+      "mind_sear": {
+        "name": "Incandescence mentale",
+        "description": "Canalise de l’énergie d’Ombre dans la zone ciblée et inflige {damage} points de dégâts par seconde aux ennemis proches. (talent de prêtre)"
+      },
+      "earthbind": {
+        "name": "Lien terrestre",
+        "description": "Lie les ennemis proches à la terre et les immobilise pendant 2 s. (talent de chaman)"
+      },
+      "healing_stream": {
+        "name": "Flot de soins",
+        "description": "Restaure une cible alliée pendant 12 s. (talent de chaman)"
+      },
+      "chain_lightning": {
+        "name": "Chaîne d’éclairs",
+        "description": "Projette des éclairs dans la zone ciblée et inflige {damage} points de dégâts aux ennemis proches. (talent de chaman)"
+      },
+      "bloodlust": {
+        "name": "Furie sanguinaire",
+        "description": "Pousse les alliés proches à la frénésie et augmente leur vitesse d’attaque pendant 15 s. (talent de chaman)"
+      },
+      "spell_lock": {
+        "name": "Verrou magique",
+        "description": "Interrompt l’incantation et empêche les sorts de cette école pendant 5 s. (talent de démoniste)"
+      },
+      "howl_of_terror": {
+        "name": "Hurlement de terreur",
+        "description": "Effraie les ennemis proches pendant un maximum de 3 s. Les dégâts peuvent interrompre l’effet. (talent de démoniste)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Malédiction de fatigue",
+        "description": "Maudit la cible et réduit sa vitesse de déplacement de 30% pendant 12 s. (talent de démoniste)"
+      },
+      "death_coil": {
+        "name": "Voile mortel",
+        "description": "Frappe l’ennemi et inflige {damage} points de dégâts d’Ombre, puis l’horrifie pendant 3 s. Cette version ne soigne pas le lanceur. (talent de démoniste)"
+      },
+      "chaos_bolt": {
+        "name": "Trait du chaos",
+        "description": "Projette un trait de feu chaotique qui inflige {damage} points de dégâts de Feu. (talent de démoniste)"
+      },
+      "metamorphosis": {
+        "name": "Métamorphose",
+        "description": "Vous adoptez une puissance démoniaque, ce qui augmente l’armure et la puissance d’attaque pendant 20 s. (talent de démoniste)"
+      },
+      "skull_bash": {
+        "name": "Coup de crâne",
+        "description": "Interrompt l’incantation et empêche les sorts de cette école pendant 4 s. (talent de druide)"
+      },
+      "innervate": {
+        "name": "Innervation",
+        "description": "Restaure instantanément 200 de votre ressource actuelle. (talent de druide)"
+      },
+      "frenzied_regeneration": {
+        "name": "Régénération frénétique",
+        "description": "Régénère des points de vie pendant 10 s. Forme d’ours uniquement. (talent de druide)"
+      },
+      "berserk": {
+        "name": "Berserk",
+        "description": "Augmente la puissance d’attaque pendant 15 s. (talent de druide)"
+      },
+      "tranquility": {
+        "name": "Tranquillité",
+        "description": "Canalise une énergie restauratrice qui soigne chaque seconde les alliés proches. (talent de druide)"
+      },
+      "holy_shock": {
+        "name": "Horion sacré",
+        "description": "Frappe une cible alliée avec de l’énergie sacrée et lui rend {damage} points de vie. (signature Sacré)"
+      },
+      "holy_shield": {
+        "name": "Bouclier sacré",
+        "description": "Vous protège avec une puissance sacrée pendant 10 s, augmente l’armure de 90 et frappe les attaquants en mêlée pour 12 points de dégâts du Sacré. (signature Protection)"
+      },
+      "repentance": {
+        "name": "Repentir",
+        "description": "Plonge l’ennemi dans un état de méditation pendant un maximum de 6 s. Tout dégât interrompt l’effet. (signature Vindicte)"
+      },
+      "bestial_wrath": {
+        "name": "Courroux bestial",
+        "description": "Vous plonge dans une rage bestiale, augmentant la puissance d’attaque de 55 pendant 15 s. (signature Maîtrise des bêtes)"
+      },
+      "trueshot_aura": {
+        "name": "Aura de précision",
+        "description": "Inspire les alliés proches, augmentant leur puissance d’attaque de 35 pendant 5 min. (signature Précision)"
+      },
+      "wyvern_sting": {
+        "name": "Piqûre de wyverne",
+        "description": "Pique l’ennemi à distance et le rend incapable d’agir pendant un maximum de 4 s. Tout dégât interrompt l’effet. (signature Survie)"
+      },
+      "arcane_power": {
+        "name": "Pouvoir des Arcanes",
+        "description": "Augmente les dégâts des sorts de 20% et la hâte des sorts de 10% pendant 10 s. (signature Arcane)"
+      },
+      "combustion": {
+        "name": "Combustion",
+        "description": "Augmente les chances de coup critique des sorts de 50% pendant 15 s. (signature Feu)"
+      },
+      "icy_veins": {
+        "name": "Veines glaciales",
+        "description": "Augmente la hâte des sorts de 30% et empêche l’interruption et le recul des incantations pendant 10 s. (signature Givre)"
+      },
+      "cone_of_cold": {
+        "name": "Cône de froid",
+        "description": "Frappe les ennemis proches avec du givre et inflige {damage} points de dégâts de Givre. (talent de mage)"
+      },
+      "cold_blood": {
+        "name": "Sang froid",
+        "description": "Concentre votre intention meurtrière afin que votre prochaine attaque soit un coup critique. (signature Assassinat)"
+      },
+      "blade_flurry": {
+        "name": "Déluge de lames",
+        "description": "Déchaîne un déluge de lames, augmentant la vitesse d’attaque de 20% pendant 12 s. (signature Combat)"
+      },
+      "hemorrhage": {
+        "name": "Hémorragie",
+        "description": "Frappe l’ennemi pour les dégâts de l’arme plus {damage} et inflige des dégâts de saignement pendant 12 s. Confère 1 point de combo. (signature Finesse)"
+      },
+      "power_infusion": {
+        "name": "Infusion de puissance",
+        "description": "Insuffle de la puissance à une cible alliée, augmentant sa puissance des sorts de 28 pendant 15 s. (signature Discipline)"
+      },
+      "holy_nova": {
+        "name": "Nova sacrée",
+        "description": "Provoque une explosion de lumière sacrée, rend {damage} points de vie aux alliés proches et blesse les ennemis proches. (signature Sacré)"
+      },
+      "shadowform": {
+        "name": "Forme d'Ombre",
+        "description": "Adopte la Forme d’Ombre, renforçant la magie de l’ombre jusqu’à ce que vous changiez de nouveau. Lancez à nouveau pour revenir à la forme normale. (signature Ombre)"
+      },
+      "elemental_mastery": {
+        "name": "Maîtrise élémentaire",
+        "description": "Fait appel à la maîtrise élémentaire, rendant votre prochain sort instantané. (signature Élémentaire)"
+      },
+      "shamanistic_rage": {
+        "name": "Rage chamanique",
+        "description": "Libère une rage chamanique et rend 160 points de mana. (signature Amélioration)"
+      },
+      "natures_swiftness": {
+        "name": "Rapidité de la nature",
+        "description": "Fait appel à la nature pour rendre votre prochain sort instantané. (signature Restauration)"
+      },
+      "siphon_life": {
+        "name": "Siphon de vie",
+        "description": "Siphonne la vie de l’ennemi, inflige {damage} points de dégâts d’Ombre en 30 s et vous soigne du montant des dégâts infligés. (signature Affliction)"
+      },
+      "fel_domination": {
+        "name": "Domination corrompue",
+        "description": "Domine les énergies gangrenées, rendant votre prochain sort instantané. (signature Démonologie)"
+      },
+      "conflagrate": {
+        "name": "Conflagration",
+        "description": "Consume votre Immolation sur l’ennemi pour l’enflammer et lui infliger {damage} points de dégâts de Feu. (signature Destruction)"
+      },
+      "moonkin_form": {
+        "name": "Forme de sélénien",
+        "description": "Adopte la forme de sélénien, renforçant l’incantation jusqu’à ce que vous changiez de nouveau. Lancez à nouveau pour revenir à la forme normale. (signature Équilibre)"
+      },
+      "feral_charge": {
+        "name": "Charge farouche",
+        "description": "Charge un ennemi et l’enracine pendant 1 s. Portée de 8-25 m. (signature Farouche)"
+      },
+      "swiftmend": {
+        "name": "Prompte guérison",
+        "description": "Consume un effet de soins sur la durée sur une cible alliée pour lui rendre {damage} points de vie. (signature Restauration)"
       },
       "summon_imp": {
         "name": "Invoquer un diablotin",

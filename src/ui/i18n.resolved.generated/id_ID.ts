@@ -85,6 +85,9 @@ export const id_ID: EnTranslations = {
       "title": "Talenta",
       "classTab": "Kelas",
       "specTab": "Spesialisasi",
+      "choicesTab": "Pilihan",
+      "rowUnlockToast": "Pilihan talenta baru tersedia!",
+      "rowUnlocks": "Terbuka di level {level}",
       "available": "Tersedia",
       "spent": "Terpakai",
       "pointSource": "Dapatkan 1 poin talenta tiap level dari level {first} hingga {cap}. Naik level untuk mendapat lebih banyak poin.",
@@ -131,7 +134,7 @@ export const id_ID: EnTranslations = {
       "nothingStaged": "Tidak ada perubahan untuk diterapkan.",
       "pickSpecFirst": "Pilih spesialisasi untuk mengakses pohon ini.",
       "unlockBanner": "Talenta Terbuka!",
-      "unlockHint": "Kamu mendapat poin talenta pertamamu — tekan N untuk membuka Talenta.",
+      "unlockHint": "Pilihan talenta tersedia: tekan N untuk membuka Talenta.",
       "copy": "Salin",
       "close": "Tutup",
       "cancel": "Batal",
@@ -143,6 +146,8 @@ export const id_ID: EnTranslations = {
         "noTree": "Kelasmu belum memiliki pohon talenta.",
         "locked": "Kamu belum membuka talenta — talenta mulai tersedia di level {level}.",
         "noSpec": "tanpa spesialisasi",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Talenta: {head} — {spent}/{total} poin terpakai ({breakdown}).",
         "breakdownClass": "Kelas {classPts}",
         "breakdownSpec": "Kelas {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const id_ID: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Bakat dan spesialisasi",
-      "intro": "Bakat adalah cara kamu menjadikan sebuah kelas milikmu sendiri. Bakat bersifat opsional, pemaaf, dan mudah diubah, jadi kamu bisa bereksperimen tanpa rasa takut.",
+      "intro": "Talenta adalah cara membuat kelas terasa milikmu. Sistem ini opsional, mudah dimaafkan, dan gampang diubah, jadi kamu bisa bereksperimen tanpa takut.",
       "whatHeading": "Apa yang dilakukan bakat",
-      "whatBody": "Seiring kamu naik level, kamu mendapatkan poin bakat untuk dibelanjakan pada peningkatan kecil dan permanen bagi kemampuan dan statistikmu. Poin-poin itu membentuk bagaimana sebuah kelas terasa, mencondongkannya ke arah lebih banyak kerusakan, pertahanan lebih kokoh, atau penyembuhan lebih kuat.",
+      "whatBody": "Saat naik level, baris talenta terbuka dengan beberapa pilihan. Setiap pilihan menambahkan peningkatan permanen ke kemampuan, statistik, atau alatmu, dan membentuk rasa kelas dalam pertarungan.",
       "howHeading": "Cara kerjanya",
-      "howBody": "Bakat terbuka pada level 10, dan kamu terus mengumpulkan poin saat menanjak menuju batas tertinggi. Kamu membelanjakannya di panel bakat kelasmu, dan kamu bisa menyimpan lebih dari satu susunan untuk berganti antar-bangun.",
-      "shareNote": "Sebuah susunan yang rampung bisa disalin menjadi kode pendek yang dapat dibagikan dan diberikan kepada teman, yang menempelkannya langsung ke panel bakatnya sendiri untuk memuatnya.",
+      "howBody": "Baris terbuka saat kamu naik level, dan spesialisasi terbuka pada level 10. Pilih spesialisasi untuk kemampuan khas dan penguasaannya, lalu gunakan tab Pilihan untuk memilih satu opsi dari tiap baris yang terbuka.",
+      "shareNote": "Build selesai dapat disalin sebagai kode pendek yang bisa dibagikan kepada teman, lalu ditempel langsung ke panel talenta mereka untuk dimuat.",
       "resetTitle": "Tidak ada yang permanen",
-      "resetNote": "Kamu bisa mengatur ulang bakatmu kapan saja saat berada di luar pertempuran, jadi pilihan awal tidak pernah menjadi jebakan. Cobalah berbagai hal, lihat apa yang kamu suka, dan ubah pikiranmu dengan bebas.",
+      "resetNote": "Kamu bisa mereset pilihan kapan saja saat di luar pertarungan, jadi pilihan awal tidak pernah menjadi jebakan. Coba berbagai hal, lihat yang kamu suka, lalu ubah dengan bebas.",
       "specsHeading": "Spesialisasi per kelas",
-      "specsBody": "Setiap kelas memiliki beberapa spesialisasi, masing-masing dengan peran dan fokus khasnya sendiri. Inilah gambaran semuanya. Buka sebuah kelas untuk melihat perangkat lengkapnya."
+      "specsBody": "Setiap kelas memiliki beberapa spesialisasi, masing-masing dengan peran dan fokus khas. Inilah bentuk semuanya. Buka kelas untuk melihat kit lengkapnya."
     },
     "arenaPage": {
       "heading": "Arena dan PvP",
@@ -3163,6 +3168,7 @@ export const id_ID: EnTranslations = {
       "notEnoughMana": "Mana tidak cukup!",
       "notEnoughResource": "{resource} tidak cukup!",
       "notEnoughHealth": "Nyawa tidak cukup.",
+      "nothingToConsume": "Tidak ada yang bisa dikonsumsi.",
       "targetMustDodge": "Sasaranmu harus mengelak terlebih dahulu.",
       "requiresCombo": "Kemampuan itu membutuhkan poin kombo.",
       "requiresForm": "Kamu harus berada dalam Wujud {form}.",
@@ -4337,6 +4343,318 @@ export const id_ID: EnTranslations = {
       "berserker_rage": {
         "name": "Amukan Berserker",
         "description": "Memasuki amukan berserker, menghasilkan 20 amarah. (Talenta Prajurit)"
+      },
+      "heroic_leap": {
+        "name": "Salto heroico",
+        "description": "Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)"
+      },
+      "pummel": {
+        "name": "Zurrar",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)"
+      },
+      "shield_wall": {
+        "name": "Muro de escudo",
+        "description": "Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)"
+      },
+      "last_stand": {
+        "name": "Última carga",
+        "description": "Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)"
+      },
+      "bladestorm": {
+        "name": "Filotormenta",
+        "description": "Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)"
+      },
+      "rallying_cry": {
+        "name": "Grito de convocación",
+        "description": "Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)"
+      },
+      "counterspell": {
+        "name": "Contrahechizo",
+        "description": "Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)"
+      },
+      "ice_lance": {
+        "name": "Lanza de hielo",
+        "description": "Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados."
+      },
+      "presence_of_mind": {
+        "name": "Presencia mental",
+        "description": "Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)"
+      },
+      "blink": {
+        "name": "Traslación",
+        "description": "Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)"
+      },
+      "ice_block": {
+        "name": "Bloque de hielo",
+        "description": "Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)"
+      },
+      "deep_freeze": {
+        "name": "Congelación profunda",
+        "description": "Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)"
+      },
+      "meteor": {
+        "name": "Meteoro",
+        "description": "Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)"
+      },
+      "evocation": {
+        "name": "Evocación",
+        "description": "Restaura maná rápidamente. (Talento de mago)"
+      },
+      "rebuke": {
+        "name": "Hardik",
+        "description": "Menghentikan perapalan mantra dan mencegah mantra dari sekolah itu selama 4 dtk. (talenta Paladin)"
+      },
+      "crusader_strike": {
+        "name": "Serangan Tentara Salib",
+        "description": "Menyerang target dengan kerusakan senjata ditambah {damage} kerusakan Suci. (talenta Paladin)"
+      },
+      "holy_wrath": {
+        "name": "Murka Suci",
+        "description": "Melepaskan kekuatan suci dan melukai musuh di sekitar sebesar {damage}. (talenta Paladin)"
+      },
+      "divine_shield": {
+        "name": "Perisai Ilahi",
+        "description": "Melindungimu dengan kekuatan suci, menyerap kerusakan sangat besar selama 8 dtk. (talenta Paladin)"
+      },
+      "avenging_wrath": {
+        "name": "Murka Pembalas",
+        "description": "Memanggil kekuatan pembalas, meningkatkan daya serang dan kekuatan mantra selama 20 dtk. (talenta Paladin)"
+      },
+      "hammer_of_wrath": {
+        "name": "Palu Murka",
+        "description": "Melempar palu suci ke musuh yang terluka, menimbulkan {damage} kerusakan Suci. Hanya dapat digunakan di bawah 20% nyawa. (talenta Paladin)"
+      },
+      "counter_shot": {
+        "name": "Tembakan Balasan",
+        "description": "Menghentikan perapalan mantra dan mencegah mantra dari sekolah itu selama 4 dtk. (talenta Pemburu)"
+      },
+      "frost_trap": {
+        "name": "Perangkap Es",
+        "description": "Membekukan musuh di area target selama 3 dtk. (talenta Pemburu)"
+      },
+      "mend_pet": {
+        "name": "Sembuhkan Peliharaan",
+        "description": "Menyembuhkan target bersahabat sebesar {damage} selama 15 dtk. (talenta Pemburu)"
+      },
+      "multi_shot": {
+        "name": "Tembakan Ganda",
+        "description": "Menembakkan beberapa proyektil dan mengenai musuh di sekitar sebesar {damage}. (talenta Pemburu)"
+      },
+      "deterrence": {
+        "name": "Penangkisan",
+        "description": "Meningkatkan peluang menghindarmu sebesar 50% selama 10 dtk. (talenta Pemburu)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Aspek Alam Liar",
+        "description": "Mengilhami sekutu di sekitar dengan kekuatan liar, meningkatkan daya serang selama 5 mnt. (talenta Pemburu)"
+      },
+      "kick": {
+        "name": "Tendang",
+        "description": "Menghentikan perapalan mantra dan mencegah mantra dari sekolah itu selama 4 dtk. (talenta Rogue)"
+      },
+      "preparation": {
+        "name": "Persiapan",
+        "description": "Mengakhiri cooldown Sprint, Evasion, dan Vanish. (talenta Rogue)"
+      },
+      "ghostly_strike": {
+        "name": "Serangan Arwah",
+        "description": "Menyerang musuh dengan kerusakan senjata ditambah {damage} dan sebentar meningkatkan menghindar. Memberi 1 poin kombo. (talenta Rogue)"
+      },
+      "cloak_of_shadows": {
+        "name": "Jubah Bayangan",
+        "description": "Menyelimutimu dengan bayangan, menyerap kerusakan selama 5 dtk. (talenta Rogue)"
+      },
+      "shadowstep": {
+        "name": "Langkah Bayangan",
+        "description": "Melangkah melalui bayangan menuju targetmu. (talenta Rogue)"
+      },
+      "silence": {
+        "name": "Bungkam",
+        "description": "Membungkam target selama 4 dtk. (talenta Rogue)"
+      },
+      "psychic_scream": {
+        "name": "Jeritan Psikis",
+        "description": "Menakuti musuh di sekitar hingga 4 dtk. Kerusakan dapat mematahkan efek. (talenta Priest)"
+      },
+      "inner_focus": {
+        "name": "Fokus Batin",
+        "description": "Membuat mantra berikutnya gratis. Berlangsung 60 dtk. (talenta Priest)"
+      },
+      "desperate_prayer": {
+        "name": "Doa Putus Asa",
+        "description": "Seketika menyembuhkanmu sebesar {damage}. (talenta Priest)"
+      },
+      "prayer_of_healing": {
+        "name": "Doa Penyembuhan",
+        "description": "Menyembuhkan sekutu di sekitar sebesar {damage}. (talenta Priest)"
+      },
+      "mind_sear": {
+        "name": "Bakar Pikiran",
+        "description": "Menyalurkan energi Bayangan di area target, melukai musuh di sekitar tiap detik sebesar {damage}. (talenta Priest)"
+      },
+      "earthbind": {
+        "name": "Ikatan Bumi",
+        "description": "Mengikat musuh di sekitar ke tanah dan mengakar mereka selama 2 dtk. (talenta Shaman)"
+      },
+      "healing_stream": {
+        "name": "Aliran Penyembuhan",
+        "description": "Memulihkan target bersahabat selama 12 dtk. (talenta Shaman)"
+      },
+      "chain_lightning": {
+        "name": "Rantai Petir",
+        "description": "Melontarkan petir ke area target, melukai musuh di sekitar sebesar {damage}. (talenta Shaman)"
+      },
+      "bloodlust": {
+        "name": "Haus Darah",
+        "description": "Mengobarkan sekutu di sekitar, meningkatkan kecepatan serang selama 15 dtk. (talenta Shaman)"
+      },
+      "spell_lock": {
+        "name": "Kunci Mantra",
+        "description": "Menghentikan perapalan mantra dan mencegah mantra dari sekolah itu selama 5 dtk. (talenta Warlock)"
+      },
+      "howl_of_terror": {
+        "name": "Lolongan Teror",
+        "description": "Menakuti musuh di sekitar hingga 3 dtk. Kerusakan dapat mematahkan efek. (talenta Warlock)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Kutukan Kelelahan",
+        "description": "Mengutuk target, mengurangi kecepatan gerak sebesar 30% selama 12 dtk. (talenta Warlock)"
+      },
+      "death_coil": {
+        "name": "Kumparan Kematian",
+        "description": "Menghantam musuh dengan {damage} kerusakan Bayangan, lalu membuatnya ngeri selama 3 dtk. Versi ini tidak menyembuhkan perapal. (talenta Warlock)"
+      },
+      "chaos_bolt": {
+        "name": "Baut Kekacauan",
+        "description": "Melontarkan baut api kacau sebesar {damage} kerusakan Api. (talenta Warlock)"
+      },
+      "metamorphosis": {
+        "name": "Metamorfosis",
+        "description": "Mengambil kekuatan iblis, meningkatkan zirah dan daya serang selama 20 dtk. (talenta Warlock)"
+      },
+      "skull_bash": {
+        "name": "Hantaman Tengkorak",
+        "description": "Menghentikan perapalan mantra dan mencegah mantra dari sekolah itu selama 4 dtk. (talenta Druid)"
+      },
+      "innervate": {
+        "name": "Aliran Tenaga",
+        "description": "Seketika memulihkan 200 dari sumber daya saat ini. (talenta Druid)"
+      },
+      "frenzied_regeneration": {
+        "name": "Regenerasi Frenetik",
+        "description": "Meregenerasi nyawa selama 10 dtk. Hanya Bentuk Beruang. (talenta Druid)"
+      },
+      "berserk": {
+        "name": "Mengamuk",
+        "description": "Meningkatkan daya serang selama 15 dtk. (talenta Druid)"
+      },
+      "tranquility": {
+        "name": "Ketenangan",
+        "description": "Menyalurkan energi pemulih, menyembuhkan sekutu di sekitar setiap detik. (talenta Druid)"
+      },
+      "holy_shock": {
+        "name": "Kejutan Suci",
+        "description": "Mengejutkan target kawan dengan energi Suci dan memulihkannya sebesar {damage}. (ciri khas Suci)"
+      },
+      "holy_shield": {
+        "name": "Perisai Suci",
+        "description": "Melindungimu dengan kekuatan Suci selama 10 dtk, meningkatkan zirah sebesar 90, dan menghantam penyerang jarak dekat dengan 12 kerusakan Suci. (ciri khas Perlindungan)"
+      },
+      "repentance": {
+        "name": "Pertobatan",
+        "description": "Membuat musuh masuk ke keadaan meditasi hingga 6 dtk. Kerusakan apa pun mematahkan efek ini. (ciri khas Pembalasan)"
+      },
+      "bestial_wrath": {
+        "name": "Murka Buas",
+        "description": "Membawamu ke amarah buas, meningkatkan kekuatan serangan sebesar 55 selama 15 dtk. (ciri khas Penguasa Binatang)"
+      },
+      "trueshot_aura": {
+        "name": "Aura Tembakan Jitu",
+        "description": "Mengilhami sekutu di dekatmu, meningkatkan kekuatan serangan sebesar 35 selama 5 mnt. (ciri khas Penembakan)"
+      },
+      "wyvern_sting": {
+        "name": "Sengatan Wivern",
+        "description": "Menyengat musuh dari jarak jauh dan melumpuhkannya hingga 4 dtk. Kerusakan apa pun mematahkan efek ini. (ciri khas Bertahan Hidup)"
+      },
+      "arcane_power": {
+        "name": "Kekuatan Arkan",
+        "description": "Meningkatkan kerusakan mantra sebesar 20% dan haste mantra sebesar 10% selama 10 dtk. (signature Arcane)"
+      },
+      "combustion": {
+        "name": "Pembakaran",
+        "description": "Meningkatkan peluang kritis mantra sebesar 50% selama 15 dtk. (signature Fire)"
+      },
+      "icy_veins": {
+        "name": "Urat Es",
+        "description": "Meningkatkan haste mantra sebesar 30% dan mencegah interupsi serta pushback cast selama 10 dtk. (signature Frost)"
+      },
+      "cone_of_cold": {
+        "name": "Kerucut Dingin",
+        "description": "Menghantam musuh di sekitar dengan es sebesar {damage} kerusakan Frost. (talenta Mage)"
+      },
+      "cold_blood": {
+        "name": "Darah Dingin",
+        "description": "Memusatkan niat membunuhmu sehingga serangan berikutnya menjadi serangan kritis. (ciri khas Pembunuhan)"
+      },
+      "blade_flurry": {
+        "name": "Tebasan Bertubi",
+        "description": "Melepaskan hujan bilah, meningkatkan kecepatan serangan sebesar 20% selama 12 dtk. (ciri khas Pertarungan)"
+      },
+      "hemorrhage": {
+        "name": "Pendarahan",
+        "description": "Menyerang musuh dengan kerusakan senjata ditambah {damage} dan menyebabkan kerusakan berdarah selama 12 dtk. Memberi 1 poin kombo. (ciri khas Kelicikan)"
+      },
+      "power_infusion": {
+        "name": "Infusi Kekuatan",
+        "description": "Mengisi target kawan dengan kekuatan, meningkatkan kekuatan mantra sebesar 28 selama 15 dtk. (ciri khas Disiplin)"
+      },
+      "holy_nova": {
+        "name": "Nova Suci",
+        "description": "Menimbulkan ledakan cahaya Suci, memulihkan sekutu di dekatmu sebesar {damage} dan melukai musuh di dekatmu. (ciri khas Suci)"
+      },
+      "shadowform": {
+        "name": "Wujud Bayangan",
+        "description": "Mengambil wujud bayangan, memperkuat sihir bayangan sampai kamu berubah kembali. Gunakan lagi untuk kembali ke wujud normal. (ciri khas Bayangan)"
+      },
+      "elemental_mastery": {
+        "name": "Penguasaan Elemen",
+        "description": "Memanggil penguasaan elemen, membuat mantra berikutnya seketika. (ciri khas Elemen)"
+      },
+      "shamanistic_rage": {
+        "name": "Amarah Shamanistik",
+        "description": "Melepaskan amarah shamanistik, memulihkan 160 mana. (ciri khas Peningkatan)"
+      },
+      "natures_swiftness": {
+        "name": "Kelincahan Alam",
+        "description": "Memanggil alam untuk membuat mantra berikutnya seketika. (ciri khas Pemulihan)"
+      },
+      "siphon_life": {
+        "name": "Sifon Nyawa",
+        "description": "Menyedot nyawa dari musuh, menimbulkan {damage} kerusakan Bayangan selama 30 dtk dan memulihkanmu sebesar kerusakan yang terjadi. (ciri khas Penderitaan)"
+      },
+      "fel_domination": {
+        "name": "Dominasi Iblis",
+        "description": "Menguasai energi iblis, membuat mantra berikutnya seketika. (ciri khas Demonologi)"
+      },
+      "conflagrate": {
+        "name": "Kobaran Api",
+        "description": "Menghabiskan Pembakaran milikmu pada musuh untuk menyulutnya dengan {damage} kerusakan Api. (ciri khas Penghancuran)"
+      },
+      "moonkin_form": {
+        "name": "Wujud Burung Bulan",
+        "description": "Mengambil wujud burung bulan, memperkuat perapalan mantra sampai kamu berubah kembali. Gunakan lagi untuk kembali ke wujud normal. (ciri khas Keseimbangan)"
+      },
+      "feral_charge": {
+        "name": "Terjangan Liar",
+        "description": "Menerjang musuh dan mengakarkannya selama 1 dtk. Jarak 8-25 m. (ciri khas Keganasan)"
+      },
+      "swiftmend": {
+        "name": "Pemulihan Cepat",
+        "description": "Menghabiskan efek pemulihan berkala pada target kawan untuk memulihkannya sebesar {damage}. (ciri khas Pemulihan)"
       },
       "summon_imp": {
         "name": "Panggil Imp",

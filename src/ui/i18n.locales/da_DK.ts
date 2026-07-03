@@ -2156,9 +2156,11 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'game.talents.specTab': 'Specialisering',
   'game.talents.spent': 'Brugt',
   'game.talents.title': 'Talenter',
+  'game.talents.choicesTab': 'Valg',
+  'game.talents.rowUnlockToast': 'Nyt talentvalg tilgængeligt!',
+  'game.talents.rowUnlocks': 'Låses op på niveau {level}',
   'game.talents.unlockBanner': 'Talenter Låst Op!',
-  'game.talents.unlockHint':
-    'Du har optjent dit første talentpoint — tryk på N for at åbne Talenter.',
+  'game.talents.unlockHint': 'Talentvalg er tilgængelige: tryk N for at åbne Talenter.',
   'game.xp.lv': 'Niv',
   'game.xp.maxLevel': 'MAKS NIVEAU',
   'game.xp.rested': 'Udhvilet',
@@ -3087,20 +3089,20 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'guide.tagline': 'En klassisk MMO, du spiller gratis i din browser.',
   'guide.talentsPage.heading': 'Talenter og specialiseringer',
   'guide.talentsPage.howBody':
-    'Talenter låses op på niveau 10, og du bliver ved med at tjene point, mens du klatrer mod grænsen. Du bruger dem i din klasses talentpanel, og du kan gemme mere end ét opsæt for at skifte mellem builds.',
+    'Rækker låses op, når du stiger i niveau, og specialiseringer åbner på niveau 10. Vælg en specialisering for dens signaturevne og mesterskab, og brug derefter fanen Valg til at vælge én mulighed fra hver oplåst række.',
   'guide.talentsPage.howHeading': 'Sådan virker de',
   'guide.talentsPage.intro':
     'Talenter er måden, du gør en klasse til din egen. De er valgfrie, tilgivende og nemme at ændre, så du kan eksperimentere uden frygt.',
   'guide.talentsPage.resetNote':
-    'Du kan nulstille dine talenter når som helst, du er uden for kamp, så et tidligt valg er aldrig en fælde. Prøv tingene, se hvad du kan lide, og skift mening frit.',
+    'Du kan nulstille dine valg når som helst uden for kamp, så et tidligt valg er aldrig en fælde. Prøv ting af, se hvad du kan lide, og skift frit mening.',
   'guide.talentsPage.resetTitle': 'Intet er permanent',
   'guide.talentsPage.shareNote':
-    'En færdig build kan kopieres til en kort delbar kode og gives til en ven, der indsætter den direkte i sit eget talentpanel for at indlæse den.',
+    'Et færdigt build kan kopieres som en kort delingskode og gives til en ven, som indsætter den direkte i sit eget talentpanel.',
   'guide.talentsPage.specsBody':
-    'Hver klasse har en håndfuld specialiseringer, hver med sin egen rolle og sit særkende. Her er formen på dem alle. Åbn en klasse for dens fulde udstyr.',
+    'Hver klasse har flere specialiseringer, hver med sin egen rolle og signaturfokus. Her er formen på dem alle. Åbn en klasse for hele sættet.',
   'guide.talentsPage.specsHeading': 'Specialiseringer efter klasse',
   'guide.talentsPage.whatBody':
-    'Efterhånden som du stiger i niveau, tjener du talentpoint at bruge på små, permanente forbedringer af dine evner og egenskaber. De former, hvordan en klasse føles, og hælder den mod mere skade, sejere forsvar eller stærkere helbredelse.',
+    'Når du stiger i niveau, låses talentrækker op med et lille udvalg af valg. Hvert valg giver en permanent forbedring til dine evner, værdier eller værktøjer og former, hvordan klassen føles i kamp.',
   'guide.talentsPage.whatHeading': 'Hvad talenter gør',
   'guide.toc.heading': 'På denne side',
   'guide.viewer.canvasLabel': 'Roterbar 3D-model af {name}',
@@ -3331,6 +3333,7 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hud.errors.noTarget': 'Du har intet mål.',
   'hud.errors.notEnoughEnergy': 'Ikke nok energi!',
   'hud.errors.notEnoughHealth': 'Ikke nok helbred.',
+  'hud.errors.nothingToConsume': 'Intet at forbruge.',
   'hud.errors.notEnoughMana': 'Ikke nok mana!',
   'hud.errors.notEnoughRage': 'Ikke nok raseri!',
   'hud.errors.notEnoughResource': 'Ikke nok {resource}!',
@@ -5080,4 +5083,235 @@ export const da_DK: Partial<Record<TranslationKey, string>> = {
   'hudChrome.nativeUpdate.update': 'Opdater',
   'errors.api.desktopCodeInvalid':
     'Desktop-loginkoden er ugyldig eller udløbet. Prøv venligst igen.',
+  'entities.abilities.holy_shock.name': 'Hellig chok',
+  'entities.abilities.holy_shock.description':
+    'Chokerer et venligt mål med hellig energi og helbreder det for {damage}. (Hellig signatur)',
+  'entities.abilities.holy_shield.name': 'Hellig skjold',
+  'entities.abilities.holy_shield.description':
+    'Beskytter dig med hellig kraft i 10 sek, øger rustning med 90 og rammer nærkampsangribere for 12 hellig skade. (Beskyttelsessignatur)',
+  'entities.abilities.repentance.name': 'Anger',
+  'entities.abilities.repentance.description':
+    'Sætter fjenden i en meditativ tilstand i op til 6 sek. Enhver skade bryder effekten. (Gengældelsessignatur)',
+  'entities.abilities.bestial_wrath.name': 'Bestialsk vrede',
+  'entities.abilities.bestial_wrath.description':
+    'Sender dig i bestialsk raseri, så angrebskraft øges med 55 i 15 sek. (Bæstmestersignatur)',
+  'entities.abilities.trueshot_aura.name': 'Træfsikkerhedsaura',
+  'entities.abilities.trueshot_aura.description':
+    'Inspirerer nærliggende allierede og øger angrebskraft med 35 i 5 min. (Skytte signatur)',
+  'entities.abilities.wyvern_sting.name': 'Wyvernstik',
+  'entities.abilities.wyvern_sting.description':
+    'Stikker fjenden på afstand og gør den ukampdygtig i op til 4 sek. Enhver skade bryder effekten. (Overlevelsessignatur)',
+  'entities.abilities.arcane_power.name': 'Arkan kraft',
+  'entities.abilities.arcane_power.description':
+    'Øger besværgelsesskade med 20% og besværgelseshast med 10% i 10 sek. (Arcane-signatur)',
+  'entities.abilities.combustion.name': 'Forbrænding',
+  'entities.abilities.combustion.description':
+    'Øger kritisk chance med besværgelser med 50% i 15 sek. (Fire-signatur)',
+  'entities.abilities.icy_veins.name': 'Iskolde Årer',
+  'entities.abilities.icy_veins.description':
+    'Øger besværgelseshast med 30% og forhindrer afbrydelse og tilbageslag i 10 sek. (Frost-signatur)',
+  'entities.abilities.cone_of_cold.name': 'Kuldekegle',
+  'entities.abilities.cone_of_cold.description':
+    'Ram nærliggende fjender med frost for {damage} Frost-skade. (magikertalent)',
+  'entities.abilities.cold_blood.name': 'Koldt blod',
+  'entities.abilities.cold_blood.description':
+    'Fokuserer din dræbervilje, så dit næste angreb bliver et kritisk træf. (Snigmordersignatur)',
+  'entities.abilities.blade_flurry.name': 'Klingevirvel',
+  'entities.abilities.blade_flurry.description':
+    'Udløser en byge af klinger og øger angrebshastighed med 20% i 12 sek. (Kampsignatur)',
+  'entities.abilities.hemorrhage.name': 'Blødning',
+  'entities.abilities.hemorrhage.description':
+    'Ramler fjenden for våbenskade plus {damage} og påfører blødningsskade over 12 sek. Giver 1 combopoint. (Underfundighedssignatur)',
+  'entities.abilities.power_infusion.name': 'Kraftinfusion',
+  'entities.abilities.power_infusion.description':
+    'Indgyder et venligt mål med kraft og øger besværgelseskraft med 28 i 15 sek. (Disciplin signatur)',
+  'entities.abilities.holy_nova.name': 'Hellig nova',
+  'entities.abilities.holy_nova.description':
+    'Udløser en eksplosion af helligt lys, helbreder nærliggende allierede for {damage} og skader nærliggende fjender. (Hellig signatur)',
+  'entities.abilities.shadowform.name': 'Skyggeform',
+  'entities.abilities.shadowform.description':
+    'Antag skyggeform, som styrker skyggemagi, indtil du skifter tilbage. Kast igen for at vende tilbage til normal form. (Skyggesignatur)',
+  'entities.abilities.elemental_mastery.name': 'Elementær beherskelse',
+  'entities.abilities.elemental_mastery.description':
+    'Påkalder elementær beherskelse og gør din næste besværgelse øjeblikkelig. (Elementær signatur)',
+  'entities.abilities.shamanistic_rage.name': 'Shamanistisk raseri',
+  'entities.abilities.shamanistic_rage.description':
+    'Frigør shamanistisk raseri og genopretter 160 mana. (Forstærkningssignatur)',
+  'entities.abilities.natures_swiftness.name': 'Naturens hurtighed',
+  'entities.abilities.natures_swiftness.description':
+    'Påkalder naturen for at gøre din næste besværgelse øjeblikkelig. (Genoprettelsessignatur)',
+  'entities.abilities.siphon_life.name': 'Sug liv',
+  'entities.abilities.siphon_life.description':
+    'Suger liv fra fjenden, påfører {damage} skyggeskade over 30 sek og helbreder dig for den skade, der bliver gjort. (Lidelsessignatur)',
+  'entities.abilities.fel_domination.name': 'Dæmonisk dominans',
+  'entities.abilities.fel_domination.description':
+    'Behersker dæmoniske energier og gør din næste besværgelse øjeblikkelig. (Dæmonologisignatur)',
+  'entities.abilities.conflagrate.name': 'Antændelse',
+  'entities.abilities.conflagrate.description':
+    'Forbruger din Opbrænding på fjenden for at antænde den for {damage} ildskade. (Ødelæggelsessignatur)',
+  'entities.abilities.moonkin_form.name': 'Månekinform',
+  'entities.abilities.moonkin_form.description':
+    'Antag månekinform, som styrker besværgelser, indtil du skifter tilbage. Kast igen for at vende tilbage til normal form. (Balancesignatur)',
+  'entities.abilities.feral_charge.name': 'Vild ladning',
+  'entities.abilities.feral_charge.description':
+    'Storm mod en fjende og rodfæst den i 1 sek. 8-25 m rækkevidde. (Vildskabssignatur)',
+  'entities.abilities.swiftmend.name': 'Hurtig heling',
+  'entities.abilities.swiftmend.description':
+    'Forbruger en helbredelse over tid-effekt på et venligt mål for at helbrede det for {damage}. (Genoprettelsessignatur)',
+  'entities.abilities.heroic_leap.name': 'Salto heroico',
+  'entities.abilities.heroic_leap.description':
+    'Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)',
+  'entities.abilities.pummel.name': 'Zurrar',
+  'entities.abilities.pummel.description':
+    'Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)',
+  'entities.abilities.shield_wall.name': 'Muro de escudo',
+  'entities.abilities.shield_wall.description':
+    'Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)',
+  'entities.abilities.last_stand.name': 'Última carga',
+  'entities.abilities.last_stand.description':
+    'Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)',
+  'entities.abilities.bladestorm.name': 'Filotormenta',
+  'entities.abilities.bladestorm.description':
+    'Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)',
+  'entities.abilities.avatar.name': 'Avatar',
+  'entities.abilities.avatar.description':
+    'Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)',
+  'entities.abilities.rallying_cry.name': 'Grito de convocación',
+  'entities.abilities.rallying_cry.description':
+    'Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)',
+  'entities.abilities.counterspell.name': 'Contrahechizo',
+  'entities.abilities.counterspell.description':
+    'Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)',
+  'entities.abilities.ice_lance.name': 'Lanza de hielo',
+  'entities.abilities.ice_lance.description':
+    'Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados.',
+  'entities.abilities.presence_of_mind.name': 'Presencia mental',
+  'entities.abilities.presence_of_mind.description':
+    'Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)',
+  'entities.abilities.blink.name': 'Traslación',
+  'entities.abilities.blink.description':
+    'Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)',
+  'entities.abilities.ice_block.name': 'Bloque de hielo',
+  'entities.abilities.ice_block.description':
+    'Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)',
+  'entities.abilities.deep_freeze.name': 'Congelación profunda',
+  'entities.abilities.deep_freeze.description':
+    'Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)',
+  'entities.abilities.meteor.name': 'Meteoro',
+  'entities.abilities.meteor.description':
+    'Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)',
+  'entities.abilities.evocation.name': 'Evocación',
+  'entities.abilities.evocation.description': 'Restaura maná rápidamente. (Talento de mago)',
+  'entities.abilities.rebuke.name': 'Irettesættelse',
+  'entities.abilities.rebuke.description':
+    'Afbryder besværgelse og forhindrer besværgelser fra den skole i 4 sek. (Paladin-talent)',
+  'entities.abilities.crusader_strike.name': 'Korsfarerslag',
+  'entities.abilities.crusader_strike.description':
+    'Slår målet for våbenskade plus {damage} hellig skade. (Paladin-talent)',
+  'entities.abilities.holy_wrath.name': 'Hellig vrede',
+  'entities.abilities.holy_wrath.description':
+    'Udløser hellig kraft og skader fjender i nærheden for {damage}. (Paladin-talent)',
+  'entities.abilities.divine_shield.name': 'Guddommeligt skjold',
+  'entities.abilities.divine_shield.description':
+    'Skærmer dig med hellig kraft og absorberer en enorm mængde skade i 8 sek. (Paladin-talent)',
+  'entities.abilities.avenging_wrath.name': 'Hævnende vrede',
+  'entities.abilities.avenging_wrath.description':
+    'Kalder hævnende kraft frem og øger angrebskraft og spell power i 20 sek. (Paladin-talent)',
+  'entities.abilities.hammer_of_wrath.name': 'Vredens hammer',
+  'entities.abilities.hammer_of_wrath.description':
+    'Kaster en hellig hammer mod en såret fjende for {damage} hellig skade. Kan kun bruges under 20% helbred. (Paladin-talent)',
+  'entities.abilities.counter_shot.name': 'Modskud',
+  'entities.abilities.counter_shot.description':
+    'Afbryder besværgelse og forhindrer besværgelser fra den skole i 4 sek. (Jæger-talent)',
+  'entities.abilities.frost_trap.name': 'Frostfælde',
+  'entities.abilities.frost_trap.description':
+    'Fryser fjender på målområdet fast i 3 sek. (Jæger-talent)',
+  'entities.abilities.mend_pet.name': 'Helbred kæledyr',
+  'entities.abilities.mend_pet.description':
+    'Helbreder et venligt mål for {damage} over 15 sek. (Jæger-talent)',
+  'entities.abilities.multi_shot.name': 'Multiskud',
+  'entities.abilities.multi_shot.description':
+    'Affyrer flere projektiler og rammer fjender i nærheden for {damage}. (Jæger-talent)',
+  'entities.abilities.deterrence.name': 'Afskrækkelse',
+  'entities.abilities.deterrence.description':
+    'Øger din undvigelseschance med 50% i 10 sek. (Jæger-talent)',
+  'entities.abilities.aspect_of_the_wild.name': 'Vildmarkens aspekt',
+  'entities.abilities.aspect_of_the_wild.description':
+    'Inspirerer nærliggende allierede med vild styrke og øger angrebskraft i 5 min. (Jæger-talent)',
+  'entities.abilities.kick.name': 'Spark',
+  'entities.abilities.kick.description':
+    'Afbryder besværgelse og forhindrer besværgelser fra den skole i 4 sek. (Rogue-talent)',
+  'entities.abilities.preparation.name': 'Forberedelse',
+  'entities.abilities.preparation.description':
+    'Afslutter nedkølingen på Sprint, Evasion og Vanish. (Rogue-talent)',
+  'entities.abilities.ghostly_strike.name': 'Spøgelsesagtigt slag',
+  'entities.abilities.ghostly_strike.description':
+    'Slår fjenden for våbenskade plus {damage} og øger kortvarigt undvigelse. Giver 1 combo point. (Rogue-talent)',
+  'entities.abilities.cloak_of_shadows.name': 'Skyggernes kappe',
+  'entities.abilities.cloak_of_shadows.description':
+    'Indhyller dig i skygger og absorberer skade i 5 sek. (Rogue-talent)',
+  'entities.abilities.shadowstep.name': 'Skyggeskridt',
+  'entities.abilities.shadowstep.description':
+    'Træder gennem skyggerne mod dit mål. (Rogue-talent)',
+  'entities.abilities.silence.name': 'Stilhed',
+  'entities.abilities.silence.description': 'Gør målet tavst i 4 sek. (Præst-talent)',
+  'entities.abilities.psychic_scream.name': 'Psykisk skrig',
+  'entities.abilities.psychic_scream.description':
+    'Skræmmer fjender i nærheden i op til 4 sek. Skade kan bryde effekten. (Præst-talent)',
+  'entities.abilities.inner_focus.name': 'Indre fokus',
+  'entities.abilities.inner_focus.description':
+    'Gør din næste besværgelse gratis. Varer 60 sek. (Præst-talent)',
+  'entities.abilities.desperate_prayer.name': 'Desperat bøn',
+  'entities.abilities.desperate_prayer.description':
+    'Helbreder dig øjeblikkeligt for {damage}. (Præst-talent)',
+  'entities.abilities.prayer_of_healing.name': 'Helbredelsesbøn',
+  'entities.abilities.prayer_of_healing.description':
+    'Helbreder nærliggende allierede for {damage}. (Præst-talent)',
+  'entities.abilities.mind_sear.name': 'Sindssvidning',
+  'entities.abilities.mind_sear.description':
+    'Kanaliserer skyggeenergi mod målområdet og skader fjender i nærheden hvert sekund for {damage}. (Præst-talent)',
+  'entities.abilities.earthbind.name': 'Jordbinding',
+  'entities.abilities.earthbind.description':
+    'Binder fjender i nærheden til jorden og rodfæster dem i 2 sek. (Shaman-talent)',
+  'entities.abilities.healing_stream.name': 'Helbredende strøm',
+  'entities.abilities.healing_stream.description':
+    'Genopretter et venligt mål over 12 sek. (Shaman-talent)',
+  'entities.abilities.chain_lightning.name': 'Kædelyn',
+  'entities.abilities.chain_lightning.description':
+    'Slynger lyn mod målområdet og skader fjender i nærheden for {damage}. (Shaman-talent)',
+  'entities.abilities.bloodlust.name': 'Blodrus',
+  'entities.abilities.bloodlust.description':
+    'Pisker nærliggende allierede op i raseri og øger angrebshastighed i 15 sek. (Shaman-talent)',
+  'entities.abilities.spell_lock.name': 'Besværgelseslås',
+  'entities.abilities.spell_lock.description':
+    'Afbryder besværgelse og forhindrer besværgelser fra den skole i 5 sek. (Warlock-talent)',
+  'entities.abilities.howl_of_terror.name': 'Rædselshyl',
+  'entities.abilities.howl_of_terror.description':
+    'Skræmmer fjender i nærheden i op til 3 sek. Skade kan bryde effekten. (Warlock-talent)',
+  'entities.abilities.curse_of_exhaustion.name': 'Udmattelsens forbandelse',
+  'entities.abilities.curse_of_exhaustion.description':
+    'Forbander målet og sænker bevægelseshastighed med 30% i 12 sek. (Warlock-talent)',
+  'entities.abilities.death_coil.name': 'Dødsspiral',
+  'entities.abilities.death_coil.description':
+    'Sprænger fjenden for {damage} skyggeskade og rædselsskræmmer dem derefter i 3 sek. Denne version helbreder ikke kasteren. (Warlock-talent)',
+  'entities.abilities.chaos_bolt.name': 'Kaosbolt',
+  'entities.abilities.chaos_bolt.description':
+    'Slynger en kaotisk ildbolt for {damage} ildskade. (Warlock-talent)',
+  'entities.abilities.metamorphosis.name': 'Metamorfose',
+  'entities.abilities.metamorphosis.description':
+    'Antag dæmonisk kraft og øg rustning og angrebskraft i 20 sek. (Warlock-talent)',
+  'entities.abilities.skull_bash.name': 'Kranieslag',
+  'entities.abilities.skull_bash.description':
+    'Afbryder besværgelse og forhindrer besværgelser fra den skole i 4 sek. (Druide-talent)',
+  'entities.abilities.innervate.name': 'Innervering',
+  'entities.abilities.innervate.description':
+    'Gendanner øjeblikkeligt 200 af din aktuelle ressource. (Druide-talent)',
+  'entities.abilities.frenzied_regeneration.name': 'Vanvittig regeneration',
+  'entities.abilities.frenzied_regeneration.description':
+    'Gendanner helbred over 10 sek. Kun Bjørneform. (Druide-talent)',
+  'entities.abilities.berserk.name': 'Bersærk',
+  'entities.abilities.berserk.description': 'Øger angrebskraft i 15 sek. (Druide-talent)',
+  'entities.abilities.tranquility.name': 'Ro',
+  'entities.abilities.tranquility.description':
+    'Kanaliserer genoprettende energi og helbreder nærliggende allierede hvert sekund. (Druide-talent)',
 };

@@ -85,11 +85,14 @@ export const ko_KR: EnTranslations = {
       "title": "특성",
       "classTab": "직업",
       "specTab": "전문화",
+      "choicesTab": "선택",
+      "rowUnlockToast": "새로운 특성 선택이 열렸습니다!",
+      "rowUnlocks": "{level} 레벨에 해제",
       "available": "사용 가능",
       "spent": "사용함",
-      "pointSource": "{first}레벨부터 {cap}레벨까지 레벨마다 특성 점수 1점을 얻습니다. 더 많은 점수를 얻으려면 레벨을 올리세요.",
+      "pointSource": "선택 줄은 {first}레벨부터 {cap}레벨까지 해제됩니다. 해제된 각 줄에서 하나를 고르세요.",
       "apply": "변경 적용",
-      "clear": "점수 초기화",
+      "clear": "선택 초기화",
       "reset": "초기화",
       "chooseSpec": "전문화 선택",
       "noSpec": "선택한 전문화 없음",
@@ -107,7 +110,7 @@ export const ko_KR: EnTranslations = {
       "newBuild": "새 빌드",
       "deleteBuild": "삭제",
       "currentBuildHint": "저장한 빌드를 고른 뒤 현재 저장으로 갱신하세요. 내보내기는 선택한 빌드를 공유합니다.",
-      "createBuildHint": "새 빌드는 현재 점수를 별도 빌드로 저장합니다. 가져오기는 공유 문자열을 붙여넣습니다.",
+      "createBuildHint": "새 빌드는 현재 선택을 별도 빌드로 저장합니다. 가져오기는 공유 문자열을 붙여넣습니다.",
       "buildHint": "저장한 빌드를 고르고 현재 저장으로 갱신하거나 새 빌드를 만드세요.",
       "buildInvalid": "이 빌드는 아직 유효하지 않습니다.",
       "selectBuildFirst": "삭제할 저장 빌드를 먼저 선택하세요.",
@@ -131,7 +134,7 @@ export const ko_KR: EnTranslations = {
       "nothingStaged": "적용할 변경이 없습니다.",
       "pickSpecFirst": "이 트리를 사용하려면 전문화를 선택하세요.",
       "unlockBanner": "특성 해제!",
-      "unlockHint": "첫 특성 점수를 얻었습니다. N을 눌러 특성을 여세요.",
+      "unlockHint": "특성 선택을 사용할 수 있습니다. N을 눌러 특성을 여세요.",
       "copy": "복사",
       "close": "닫기",
       "cancel": "취소",
@@ -143,6 +146,8 @@ export const ko_KR: EnTranslations = {
         "noTree": "이 직업은 아직 특성 트리가 없습니다.",
         "locked": "아직 특성을 해제하지 않았습니다 — 특성은 {level}레벨부터 시작됩니다.",
         "noSpec": "전문화 없음",
+        "rowsSummary": "특성: {head}, 선택한 줄 {picked}/{unlocked}.",
+        "specLocked": " 전문화는 {level}레벨에 해제됩니다.",
         "summary": "특성: {head} — {spent}/{total} 점 사용 ({breakdown}).",
         "breakdownClass": "직업 {classPts}",
         "breakdownSpec": "직업 {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const ko_KR: EnTranslations = {
     },
     "talentsPage": {
       "heading": "특성과 전문화",
-      "intro": "특성은 직업을 자신만의 것으로 만드는 방법입니다. 선택은 자유롭고, 부담 없이 바꿀 수 있으므로 마음껏 시도해 볼 수 있습니다.",
+      "intro": "특성은 직업을 내 방식으로 다듬는 수단입니다. 선택 사항이고 부담 없이 바꿀 수 있어 마음껏 실험할 수 있습니다.",
       "whatHeading": "특성이 하는 일",
-      "whatBody": "레벨을 올리면 특성 점수를 얻어, 기술과 능력치를 작게 영구적으로 강화하는 데 투자합니다. 이 점수는 직업의 감각을 빚어내며, 더 강한 피해나 더 단단한 방어, 더 강력한 치유 쪽으로 기울입니다.",
+      "whatBody": "레벨을 올리면 몇 가지 선택지가 있는 특성 줄이 열립니다. 각 선택은 능력, 능력치, 도구에 영구적인 강화를 더해 전투에서 직업의 느낌을 바꿉니다.",
       "howHeading": "작동 방식",
-      "howBody": "특성은 10레벨에 열리며, 최고 레벨까지 오르는 동안 계속 점수를 얻습니다. 직업의 특성 창에서 점수를 투자하며, 빌드를 바꿔 가며 쓸 수 있도록 두 가지 이상의 구성을 저장할 수 있습니다.",
-      "shareNote": "완성한 특성 구성은 짧은 공유 코드로 복사해 친구에게 건넬 수 있고, 친구는 그 코드를 자신의 특성 창에 그대로 붙여 넣어 불러올 수 있습니다.",
+      "howBody": "줄은 레벨에 따라 열리고 전문화는 10레벨에 열립니다. 대표 능력과 숙련을 보고 전문화를 고른 뒤, 선택 탭에서 열린 각 줄마다 하나의 선택지를 고르세요.",
+      "shareNote": "완성한 빌드는 짧은 공유 코드로 복사해 친구에게 줄 수 있으며, 친구는 자신의 특성 패널에 붙여넣어 바로 불러올 수 있습니다.",
       "resetTitle": "영구적인 것은 없습니다",
-      "resetNote": "특성은 전투 중이 아닐 때면 언제든 초기화할 수 있으므로, 초반의 선택이 발목을 잡는 일은 없습니다. 이것저것 시도해 보고, 마음에 드는 것을 찾고, 자유롭게 마음을 바꾸세요.",
+      "resetNote": "전투 중이 아닐 때는 언제든 선택을 초기화할 수 있으므로 초반 선택이 함정이 되지 않습니다. 여러 가지를 시험하고 마음에 드는 것을 찾은 뒤 자유롭게 바꾸세요.",
       "specsHeading": "직업별 전문화",
-      "specsBody": "모든 직업에는 몇 가지 전문화가 있으며, 각각 고유한 역할과 대표적인 특징을 지닙니다. 여기 그 전체 윤곽을 정리했습니다. 전체 기술 구성은 직업을 열어 확인하세요."
+      "specsBody": "각 직업에는 여러 전문화가 있으며, 각각 고유한 역할과 대표 초점이 있습니다. 여기에서 전체 형태를 확인하세요. 전체 기술 구성을 보려면 직업을 여세요."
     },
     "arenaPage": {
       "heading": "투기장과 PvP",
@@ -3163,6 +3168,7 @@ export const ko_KR: EnTranslations = {
       "notEnoughMana": "마나가 부족합니다!",
       "notEnoughResource": "{resource}이 부족합니다!",
       "notEnoughHealth": "생명력이 부족합니다.",
+      "nothingToConsume": "소모할 효과가 없습니다.",
       "targetMustDodge": "대상이 먼저 회피해야 합니다.",
       "requiresCombo": "그 능력은 연계 점수가 필요합니다.",
       "requiresForm": "{form} 변신 상태여야 합니다.",
@@ -4337,6 +4343,318 @@ export const ko_KR: EnTranslations = {
       "berserker_rage": {
         "name": "광전사의 격노",
         "description": "광전사의 격노에 들어가 분노 20을 생성합니다. (전사 특성)"
+      },
+      "heroic_leap": {
+        "name": "영웅의 도약",
+        "description": "대상 지역으로 뛰어올라 주변 적에게 {damage}의 물리 피해를 줍니다. (전사 특성)"
+      },
+      "pummel": {
+        "name": "자루 공격",
+        "description": "주문 시전을 방해하고 4초 동안 같은 계열의 주문을 시전하지 못하게 합니다. (전사 특성)"
+      },
+      "shield_wall": {
+        "name": "방패의 벽",
+        "description": "방패의 벽을 세워 10초 동안 방어도를 크게 증가시킵니다. (전사 특성)"
+      },
+      "last_stand": {
+        "name": "최후의 저항",
+        "description": "15초 동안 체력을 일시적으로 증가시켜 최대 생명력을 높입니다. (전사 특성)"
+      },
+      "bladestorm": {
+        "name": "칼날폭풍",
+        "description": "강철의 폭풍이 되어 매초 주변 적에게 {damage}의 피해를 줍니다. (전사 특성)"
+      },
+      "avatar": {
+        "name": "투신",
+        "description": "거인으로 변신해 20초 동안 전투력을 증가시킵니다. (전사 특성)"
+      },
+      "rallying_cry": {
+        "name": "재집결의 함성",
+        "description": "재집결의 함성을 질러 10초 동안 주변 아군의 전투력을 증가시킵니다. (전사 특성)"
+      },
+      "counterspell": {
+        "name": "마법 차단",
+        "description": "적의 주문 시전을 차단하고 6초 동안 같은 계열의 주문을 시전하지 못하게 합니다. (마법사 특성)"
+      },
+      "ice_lance": {
+        "name": "얼음창",
+        "description": "얼음 파편을 던져 {damage}의 냉기 피해를 줍니다. 이동 불가 대상에게 세 배의 피해를 줍니다."
+      },
+      "presence_of_mind": {
+        "name": "냉정",
+        "description": "다음 시전 시간이 있는 주문을 즉시 시전하게 합니다. 60초 동안 지속됩니다. (마법사 특성)"
+      },
+      "blink": {
+        "name": "점멸",
+        "description": "15미터 앞으로 순간이동하고 이동 불가 효과를 해제합니다. (마법사 특성)"
+      },
+      "ice_block": {
+        "name": "얼음 방패",
+        "description": "얼음 속에 자신을 가두어 8초 동안 막대한 피해를 흡수합니다. (마법사 특성)"
+      },
+      "deep_freeze": {
+        "name": "동결",
+        "description": "대상을 깊이 얼려 {damage}의 냉기 피해를 주고 4초 동안 기절시킵니다. (마법사 특성)"
+      },
+      "meteor": {
+        "name": "유성",
+        "description": "대상 지역에 유성을 불러내 {damage}의 화염 피해를 주고 지면을 불태웁니다. (마법사 특성)"
+      },
+      "evocation": {
+        "name": "환기",
+        "description": "마나를 빠르게 회복합니다. (마법사 특성)"
+      },
+      "rebuke": {
+        "name": "비난",
+        "description": "주문 시전을 방해하고 같은 계열 주문을 4초 동안 시전하지 못하게 합니다. (성기사 특성)"
+      },
+      "crusader_strike": {
+        "name": "성전사의 일격",
+        "description": "대상을 공격해 무기 피해에 추가로 {damage}의 신성 피해를 줍니다. (성기사 특성)"
+      },
+      "holy_wrath": {
+        "name": "신성한 격노",
+        "description": "신성한 힘을 방출해 주위 적에게 {damage}의 피해를 줍니다. (성기사 특성)"
+      },
+      "divine_shield": {
+        "name": "천상의 보호막",
+        "description": "신성한 힘으로 자신을 보호해 8초 동안 막대한 피해를 흡수합니다. (성기사 특성)"
+      },
+      "avenging_wrath": {
+        "name": "응징의 격노",
+        "description": "응징의 힘을 불러 20초 동안 전투력과 주문력을 높입니다. (성기사 특성)"
+      },
+      "hammer_of_wrath": {
+        "name": "응징의 망치",
+        "description": "부상당한 적에게 신성한 망치를 던져 {damage}의 신성 피해를 줍니다. 생명력이 20% 미만인 대상에게만 사용할 수 있습니다. (성기사 특성)"
+      },
+      "counter_shot": {
+        "name": "반격 사격",
+        "description": "주문 시전을 방해하고 같은 계열 주문을 4초 동안 시전하지 못하게 합니다. (사냥꾼 특성)"
+      },
+      "frost_trap": {
+        "name": "냉기 덫",
+        "description": "대상 지점의 적을 얼려 3초 동안 이동하지 못하게 합니다. (사냥꾼 특성)"
+      },
+      "mend_pet": {
+        "name": "동물 치료",
+        "description": "아군 대상의 생명력을 15초에 걸쳐 {damage}만큼 회복시킵니다. (사냥꾼 특성)"
+      },
+      "multi_shot": {
+        "name": "일제 사격",
+        "description": "여러 발을 발사해 주위 적에게 {damage}의 피해를 줍니다. (사냥꾼 특성)"
+      },
+      "deterrence": {
+        "name": "공격 저지",
+        "description": "10초 동안 회피 확률이 50% 증가합니다. (사냥꾼 특성)"
+      },
+      "aspect_of_the_wild": {
+        "name": "야생의 상",
+        "description": "야생의 힘으로 주위 아군을 고무해 5분 동안 전투력을 높입니다. (사냥꾼 특성)"
+      },
+      "kick": {
+        "name": "발차기",
+        "description": "주문 시전을 방해하고 같은 계열 주문을 4초 동안 시전하지 못하게 합니다. (도적 특성)"
+      },
+      "preparation": {
+        "name": "마음가짐",
+        "description": "전력 질주, 회피, 소멸의 재사용 대기시간을 끝냅니다. (도적 특성)"
+      },
+      "ghostly_strike": {
+        "name": "유령의 일격",
+        "description": "적을 공격해 무기 피해에 추가로 {damage}의 피해를 주고 잠시 회피를 높입니다. 연계 점수 1점을 얻습니다. (도적 특성)"
+      },
+      "cloak_of_shadows": {
+        "name": "그림자 망토",
+        "description": "그림자로 몸을 감싸 5초 동안 피해를 흡수합니다. (도적 특성)"
+      },
+      "shadowstep": {
+        "name": "그림자 밟기",
+        "description": "그림자를 지나 대상에게 이동합니다. (도적 특성)"
+      },
+      "silence": {
+        "name": "침묵",
+        "description": "대상을 4초 동안 침묵시킵니다. (사제 특성)"
+      },
+      "psychic_scream": {
+        "name": "영혼의 절규",
+        "description": "주위 적을 최대 4초 동안 공포에 빠뜨립니다. 피해를 받으면 효과가 깨질 수 있습니다. (사제 특성)"
+      },
+      "inner_focus": {
+        "name": "내면의 집중력",
+        "description": "다음 주문의 비용을 없앱니다. 60초 동안 지속됩니다. (사제 특성)"
+      },
+      "desperate_prayer": {
+        "name": "구원의 기도",
+        "description": "즉시 자신을 {damage}만큼 치유합니다. (사제 특성)"
+      },
+      "prayer_of_healing": {
+        "name": "치유의 기원",
+        "description": "주위 아군을 {damage}만큼 치유합니다. (사제 특성)"
+      },
+      "mind_sear": {
+        "name": "정신 불태우기",
+        "description": "대상 지역에 암흑 에너지를 집중해 주변 적에게 매초 {damage}의 피해를 줍니다. (사제 특성)"
+      },
+      "earthbind": {
+        "name": "대지 결속",
+        "description": "주변 적을 대지에 묶어 2초 동안 이동 불가로 만듭니다. (주술사 특성)"
+      },
+      "healing_stream": {
+        "name": "치유의 물줄기",
+        "description": "12초에 걸쳐 아군 대상의 생명력을 회복시킵니다. (주술사 특성)"
+      },
+      "chain_lightning": {
+        "name": "연쇄 번개",
+        "description": "대상 지역에 번개를 던져 주변 적에게 {damage}의 자연 피해를 줍니다. (주술사 특성)"
+      },
+      "bloodlust": {
+        "name": "피의 욕망",
+        "description": "주변 아군을 광분시켜 15초 동안 공격 속도를 높입니다. (주술사 특성)"
+      },
+      "spell_lock": {
+        "name": "주문 잠금",
+        "description": "시전을 방해하고 해당 계열 주문을 5초 동안 막습니다. (흑마법사 특성)"
+      },
+      "howl_of_terror": {
+        "name": "공포의 울부짖음",
+        "description": "주변 적을 최대 3초 동안 공포에 빠뜨립니다. 피해를 받으면 효과가 풀릴 수 있습니다. (흑마법사 특성)"
+      },
+      "curse_of_exhaustion": {
+        "name": "피로의 저주",
+        "description": "대상을 저주해 12초 동안 이동 속도를 30% 낮춥니다. (흑마법사 특성)"
+      },
+      "death_coil": {
+        "name": "죽음의 고리",
+        "description": "적에게 {damage}의 암흑 피해를 준 뒤 3초 동안 공포에 빠뜨립니다. 이 버전은 시전자를 치유하지 않습니다. (흑마법사 특성)"
+      },
+      "chaos_bolt": {
+        "name": "혼돈의 화살",
+        "description": "혼돈의 불꽃 화살을 던져 {damage}의 화염 피해를 줍니다. (흑마법사 특성)"
+      },
+      "metamorphosis": {
+        "name": "악마 변신",
+        "description": "악마의 힘을 받아 20초 동안 방어도와 전투력을 높입니다. (흑마법사 특성)"
+      },
+      "skull_bash": {
+        "name": "두개골 강타",
+        "description": "시전을 방해하고 해당 계열 주문을 4초 동안 막습니다. (드루이드 특성)"
+      },
+      "innervate": {
+        "name": "정신 자극",
+        "description": "현재 자원을 즉시 200 회복합니다. (드루이드 특성)"
+      },
+      "frenzied_regeneration": {
+        "name": "광포한 재생력",
+        "description": "10초에 걸쳐 생명력을 회복합니다. 곰 변신 전용. (드루이드 특성)"
+      },
+      "berserk": {
+        "name": "광폭화",
+        "description": "15초 동안 전투력을 높입니다. (드루이드 특성)"
+      },
+      "tranquility": {
+        "name": "평온",
+        "description": "회복 에너지를 집중하여 주변 아군을 매초 치유합니다. (드루이드 특성)"
+      },
+      "holy_shock": {
+        "name": "신성 충격",
+        "description": "신성한 기운으로 아군 대상을 충격시켜 생명력을 {damage}만큼 회복시킵니다. (신성 전문화 상징)"
+      },
+      "holy_shield": {
+        "name": "신성한 방패",
+        "description": "10초 동안 신성한 힘으로 자신을 보호하여 방어도를 90만큼 올리고 근접 공격자에게 12의 신성 피해를 줍니다. (보호 전문화 상징)"
+      },
+      "repentance": {
+        "name": "참회",
+        "description": "적을 최대 6초 동안 명상 상태로 만듭니다. 피해를 받으면 효과가 해제됩니다. (징벌 전문화 상징)"
+      },
+      "bestial_wrath": {
+        "name": "야수의 격노",
+        "description": "야수의 분노에 휩싸여 15초 동안 전투력이 55만큼 증가합니다. (야수 전문화 상징)"
+      },
+      "trueshot_aura": {
+        "name": "정조준 오라",
+        "description": "주위 아군을 고무하여 5분 동안 전투력을 35만큼 증가시킵니다. (사격 전문화 상징)"
+      },
+      "wyvern_sting": {
+        "name": "비룡 쐐기",
+        "description": "원거리에서 적을 쏘아 최대 4초 동안 행동 불가로 만듭니다. 피해를 받으면 효과가 해제됩니다. (생존 전문화 상징)"
+      },
+      "arcane_power": {
+        "name": "신비의 마법 강화",
+        "description": "10초 동안 주문 공격력이 20%, 주문 가속이 10% 증가합니다. (비전 전문화 상징)"
+      },
+      "combustion": {
+        "name": "발화",
+        "description": "15초 동안 주문 치명타율이 50% 증가합니다. (화염 전문화 상징)"
+      },
+      "icy_veins": {
+        "name": "얼음 핏줄",
+        "description": "10초 동안 주문 가속이 30% 증가하고 시전 방해와 밀림을 막습니다. (냉기 전문화 상징)"
+      },
+      "cone_of_cold": {
+        "name": "냉기 돌풍",
+        "description": "주위 적에게 냉기를 내뿜어 {damage}의 냉기 피해를 줍니다. (마법사 특성)"
+      },
+      "cold_blood": {
+        "name": "냉혈",
+        "description": "살의를 집중하여 다음 공격이 치명타로 적중하게 합니다. (암살 전문화 상징)"
+      },
+      "blade_flurry": {
+        "name": "폭풍의 칼날",
+        "description": "칼날의 폭풍을 일으켜 12초 동안 공격 속도를 20% 증가시킵니다. (전투 전문화 상징)"
+      },
+      "hemorrhage": {
+        "name": "과다출혈",
+        "description": "적을 공격하여 무기 피해에 더해 {damage}의 피해를 주고 12초 동안 출혈 피해를 줍니다. 연계 점수 1점을 얻습니다. (잠행 전문화 상징)"
+      },
+      "power_infusion": {
+        "name": "마력 주입",
+        "description": "아군 대상에게 힘을 주입하여 15초 동안 주문력을 28만큼 증가시킵니다. (수양 전문화 상징)"
+      },
+      "holy_nova": {
+        "name": "신성한 폭발",
+        "description": "신성한 빛을 폭발시켜 주위 아군을 {damage}만큼 치유하고 주위 적에게 피해를 줍니다. (신성 전문화 상징)"
+      },
+      "shadowform": {
+        "name": "어둠의 형상",
+        "description": "어둠의 형상을 취해 돌아올 때까지 암흑 마법을 강화합니다. 다시 시전하면 일반 형상으로 돌아옵니다. (암흑 전문화 상징)"
+      },
+      "elemental_mastery": {
+        "name": "정기의 깨달음",
+        "description": "정기의 깨달음을 불러 다음 주문을 즉시 시전하게 합니다. (정기 전문화 상징)"
+      },
+      "shamanistic_rage": {
+        "name": "주술의 분노",
+        "description": "주술의 분노를 방출하여 마나 160를 회복합니다. (고양 전문화 상징)"
+      },
+      "natures_swiftness": {
+        "name": "자연의 신속함",
+        "description": "자연을 불러 다음 주문을 즉시 시전하게 합니다. (복원 전문화 상징)"
+      },
+      "siphon_life": {
+        "name": "생명력 착취",
+        "description": "적의 생명력을 착취하여 30초에 걸쳐 {damage}의 암흑 피해를 주고 준 피해만큼 자신을 치유합니다. (고통 전문화 상징)"
+      },
+      "fel_domination": {
+        "name": "악마 지배",
+        "description": "지옥의 기운을 지배하여 다음 주문을 즉시 시전하게 합니다. (악마 전문화 상징)"
+      },
+      "conflagrate": {
+        "name": "점화",
+        "description": "적에게 걸린 제물 효과를 소모해 불태우고 {damage}의 화염 피해를 줍니다. (파괴 전문화 상징)"
+      },
+      "moonkin_form": {
+        "name": "달빛야수 변신",
+        "description": "달빛야수 형상을 취해 돌아올 때까지 주문 시전을 강화합니다. 다시 시전하면 일반 형상으로 돌아옵니다. (조화 전문화 상징)"
+      },
+      "feral_charge": {
+        "name": "야성의 돌진",
+        "description": "적에게 돌진하고 1초 동안 묶습니다. 8-25미터 거리. (야성 전문화 상징)"
+      },
+      "swiftmend": {
+        "name": "신속한 치유",
+        "description": "아군 대상의 지속 치유 효과를 소모하여 생명력을 {damage}만큼 회복시킵니다. (복원 전문화 상징)"
       },
       "summon_imp": {
         "name": "임프 소환",

@@ -18,6 +18,7 @@
 import { ABILITIES } from '../data';
 import { recalcPlayerStats } from '../entity';
 import type { GroundAoE } from '../entity_roster';
+import { PLAYER_BODY_RADIUS, PLAYER_MAX_CLIMB_SLOPE, PLAYER_SWIM_DEPTH } from '../pathfind';
 import type { PlayerMeta, ResolvedAbility } from '../sim';
 import type { SimContext } from '../sim_context';
 import {
@@ -31,11 +32,17 @@ import { stunDrCategory } from '../stun_dr';
 import { addThreat } from '../threat';
 import type { AbilityDef, Entity } from '../types';
 import { armorReduction, FISHING_CAST_ID, meleeMissChance } from '../types';
+import { groundHeight, WATER_LEVEL } from '../world';
 import { isRooted } from './cc';
 import { consumeNextAttackCrit } from './empower_next';
 import { exclusiveAuraConflicts } from './exclusive_aura';
+import { isFormAuraKind } from './forms';
+import { hasCastShield, noteSpellHit, spellDamageMultFromAuras } from './spell_combat';
 
 const CHARGE_MAX_DURATION = 3; // seconds before a blocked charge gives up
+const TELEPORT_SWEEP_STEP = 0.5;
+const TELEPORT_MAX_CLIMB_SLOPE = PLAYER_MAX_CLIMB_SLOPE;
+const TELEPORT_MIN_GROUND = WATER_LEVEL - PLAYER_SWIM_DEPTH;
 
 function isStealthToggle(ability: AbilityDef): boolean {
   return ability.effects.some((e) => e.type === 'selfBuff' && e.kind === 'stealth');
@@ -43,6 +50,82 @@ function isStealthToggle(ability: AbilityDef): boolean {
 
 function preservesStealth(ability: AbilityDef): boolean {
   return isStealthToggle(ability) || ability.id === 'sprint';
+}
+
+function consumeMatchingAura(
+  ctx: SimContext,
+  caster: Entity,
+  target: Entity | null,
+  eff: Extract<ResolvedAbility['effects'][number], { type: 'consumeAura' }>,
+): number {
+  if (!target) return -1;
+  return target.auras.findIndex((a) => {
+    // Only dot/hot auras are consumable, even by id: a raw splice skips the
+    // stat-aura teardown expiry performs, so consuming a stat-carrying aura
+    // (buff_*/form_*) would leak its contribution permanently.
+    if (a.kind !== 'dot' && a.kind !== 'hot') return false;
+    const matchesId = eff.auraIds?.includes(a.id);
+    const matchesKind = eff.auraKind !== undefined && a.kind === eff.auraKind;
+    if (!matchesId && !matchesKind) return false;
+    if (target !== caster && ctx.isHostileTo(caster, target) && a.kind === 'dot') {
+      return a.sourceId === caster.id;
+    }
+    return true;
+  });
+}
+
+function removeRootAuras(ctx: SimContext, p: Entity): void {
+  for (let i = p.auras.length - 1; i >= 0; i--) {
+    const aura = p.auras[i];
+    if (aura.kind !== 'root') continue;
+    p.auras.splice(i, 1);
+    ctx.emit({ type: 'aura', targetId: p.id, name: aura.name, gained: false });
+  }
+}
+
+function sweptReposition(ctx: SimContext, p: Entity, destX: number, destZ: number): void {
+  const fromX = p.pos.x;
+  const fromZ = p.pos.z;
+  const dx = destX - fromX;
+  const dz = destZ - fromZ;
+  const distance = Math.hypot(dx, dz);
+  let safeX = fromX;
+  let safeZ = fromZ;
+  let prevGround = groundHeight(fromX, fromZ, ctx.cfg.seed);
+  if (distance > 1e-6) {
+    const steps = Math.max(1, Math.ceil(distance / TELEPORT_SWEEP_STEP));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const nextX = fromX + dx * t;
+      const nextZ = fromZ + dz * t;
+      const step = Math.hypot(nextX - safeX, nextZ - safeZ);
+      const nextGround = groundHeight(nextX, nextZ, ctx.cfg.seed);
+      if (nextGround < TELEPORT_MIN_GROUND) break;
+      if (
+        nextGround > prevGround &&
+        step > 1e-6 &&
+        (nextGround - prevGround) / step > TELEPORT_MAX_CLIMB_SLOPE
+      ) {
+        break;
+      }
+      const resolved = ctx.resolveMove(safeX, safeZ, nextX, nextZ, PLAYER_BODY_RADIUS, p);
+      const moved = Math.hypot(resolved.x - safeX, resolved.z - safeZ);
+      const blocked =
+        Math.hypot(resolved.x - nextX, resolved.z - nextZ) > PLAYER_BODY_RADIUS * 0.25;
+      if (blocked || moved < step * 0.5) break;
+      safeX = resolved.x;
+      safeZ = resolved.z;
+      prevGround = groundHeight(safeX, safeZ, ctx.cfg.seed);
+    }
+  }
+  p.pos.x = safeX;
+  p.pos.z = safeZ;
+  p.pos.y = groundHeight(safeX, safeZ, ctx.cfg.seed);
+  p.vy = 0;
+  p.onGround = true;
+  p.fallStartY = p.pos.y;
+  p.chargeTargetId = null;
+  p.chargePath = [];
 }
 
 export function runEffects(
@@ -94,9 +177,11 @@ export function runEffects(
         // applies the AP scale-down. A non-scaling effect just contributes 0.
         dmg += directHitBonus(abilityScalingPower(p, ability), ability, res.castTime);
         if (eff.vsRootedMult !== undefined && rooted) dmg *= eff.vsRootedMult;
+        if (isSpell) dmg *= spellDamageMultFromAuras(p);
         const crit = ctx.rng.chance(consumeNextAttackCrit(ctx, p) ? 1 : critChance);
         if (crit) dmg *= isSpell ? 1.5 : 2;
         if (!isSpell) dmg *= 1 - armorReduction(ctx.effectiveArmor(target), p.level);
+        if (isSpell) noteSpellHit(ctx, p, crit);
         ctx.dealDamage(
           p,
           target,
@@ -256,8 +341,10 @@ export function runEffects(
         let dmg =
           ctx.rng.range(seal.value2 ?? 10, seal.value3 ?? 15) +
           directHitBonus(p.spellPower, ability, res.castTime);
+        dmg *= spellDamageMultFromAuras(p);
         const crit = ctx.rng.chance(consumeNextAttackCrit(ctx, p) ? 1 : ctx.spellCrit(p));
         if (crit) dmg *= 1.5;
+        noteSpellHit(ctx, p, crit);
         ctx.dealDamage(p, target, Math.round(dmg), crit, 'holy', ability.name, 'hit');
         break;
       }
@@ -273,6 +360,7 @@ export function runEffects(
           ctx.resolvedAbility(target.castingAbility, target.id)?.def ??
           ABILITIES[target.castingAbility];
         if (
+          hasCastShield(target) ||
           !interruptedDef ||
           interruptedDef.school === 'physical' ||
           interruptedDef.uninterruptible
@@ -347,17 +435,21 @@ export function runEffects(
         const dotSp = !hybrid
           ? dotTickBonus(abilityScalingPower(p, ability), ability, eff.duration, eff.interval)
           : 0;
+        const dotValue = dotBase + dotSp;
         ctx.applyAura(target, {
           id: ability.id,
           name: ability.name,
           kind: 'dot',
           remaining: eff.duration,
           duration: eff.duration,
-          value: dotBase + dotSp,
+          value: isSpell
+            ? Math.max(1, Math.round(dotValue * spellDamageMultFromAuras(p)))
+            : dotValue,
           tickInterval: eff.interval,
           tickTimer: eff.interval,
           sourceId: p.id,
           school: ability.school,
+          leechPct: eff.leechPct,
         });
         ctx.enterCombat(p, target);
         break;
@@ -412,12 +504,28 @@ export function runEffects(
         ctx.enterCombat(p, target);
         break;
       }
+      case 'silence': {
+        if (!target || target.dead) break;
+        const remaining = ctx.diminishedCrowdControlDuration(p, target, 'lockout', eff.duration);
+        if (remaining === null) break;
+        ctx.applyAura(target, {
+          id: `${ability.id}_silence`,
+          name: ability.name,
+          kind: 'silence',
+          remaining,
+          duration: remaining,
+          value: 0,
+          sourceId: p.id,
+          school: ability.school,
+        });
+        ctx.enterCombat(p, target);
+        break;
+      }
       case 'incapacitate': {
         if (!target || target.dead) break;
-        const remaining =
-          ability.id === 'fear'
-            ? ctx.diminishedCrowdControlDuration(p, target, 'fear', eff.duration)
-            : eff.duration;
+        const remaining = ability.fearDr
+          ? ctx.diminishedCrowdControlDuration(p, target, 'fear', eff.duration)
+          : eff.duration;
         if (remaining === null) break;
         ctx.applyAura(target, {
           id: `${ability.id}_incap`,
@@ -425,7 +533,7 @@ export function runEffects(
           kind: 'incapacitate',
           remaining,
           duration: remaining,
-          value: ability.id === 'fear' ? ctx.rng.range(-Math.PI, Math.PI) : 0,
+          value: ability.fearDr ? ctx.rng.range(-Math.PI, Math.PI) : 0,
           sourceId: p.id,
           school: ability.school,
           breaksOnDamage: true,
@@ -491,6 +599,7 @@ export function runEffects(
         for (const m of ctx.hostilesInRadius(p, aoeCenter, eff.radius)) {
           if (!ctx.hasLineOfSight(p, m)) continue;
           let dmg = ctx.rng.range(eff.min, eff.max) + aoeSpBonus;
+          if (isSpell) dmg *= spellDamageMultFromAuras(p);
           // Armor only mitigates physical damage, mirroring the single-target
           // path above — spell-school AoE (Arcane Explosion, Consecration) is
           // not reduced by the target's armor.
@@ -506,6 +615,22 @@ export function runEffects(
             false,
             threatOpts,
           );
+        }
+        break;
+      }
+      case 'aoeHeal': {
+        ctx.emit({
+          type: 'spellfx',
+          sourceId: p.id,
+          targetId: p.id,
+          school: ability.school,
+          fx: 'nova',
+        });
+        const aoeHealBonus = directHealBonus(p.spellPower, res.castTime, true);
+        for (const m of ctx.friendliesInRadius(p, p.pos, eff.radius)) {
+          if (!ctx.hasLineOfSight(p, m)) continue;
+          const healAmount = ctx.rng.range(eff.min, eff.max) + aoeHealBonus;
+          ctx.applyHeal(p, m, healAmount, ability.name);
         }
         break;
       }
@@ -586,11 +711,43 @@ export function runEffects(
         }
         break;
       }
+      case 'aoeAllyAttackPower': {
+        // The friendly mirror of aoeAttackPower: an AP BUFF on the caster and
+        // nearby allies (Trueshot Aura), riding the PR3a friendlies seam.
+        for (const m of ctx.friendliesInRadius(p, p.pos, eff.radius)) {
+          ctx.applyAura(m, {
+            id: `${ability.id}_ap`,
+            name: ability.name,
+            kind: 'buff_ap',
+            remaining: eff.duration,
+            duration: eff.duration,
+            value: eff.amount,
+            sourceId: p.id,
+            school: ability.school,
+          });
+        }
+        break;
+      }
+      case 'aoeAllyHaste': {
+        for (const m of ctx.friendliesInRadius(p, p.pos, eff.radius)) {
+          ctx.applyAura(m, {
+            id: ability.id,
+            name: ability.name,
+            kind: 'buff_haste',
+            remaining: eff.duration,
+            duration: eff.duration,
+            value: eff.mult,
+            sourceId: p.id,
+            school: ability.school,
+          });
+        }
+        break;
+      }
       case 'aoeRoot': {
         ctx.emit({
-          type: 'spellfx',
-          sourceId: p.id,
-          targetId: p.id,
+          ...(p.castAim
+            ? { type: 'spellfxAt' as const, x: p.castAim.x, z: p.castAim.z, radius: eff.radius }
+            : { type: 'spellfx' as const, sourceId: p.id, targetId: p.id }),
           school: ability.school,
           fx: 'nova',
         });
@@ -600,10 +757,15 @@ export function runEffects(
           res.castTime,
           true,
         );
-        for (const m of ctx.hostilesInRadius(p, p.pos, eff.radius)) {
+        const rootOnly = eff.min === 0 && eff.max === 0;
+        const center = p.castAim ?? p.pos;
+        for (const m of ctx.hostilesInRadius(p, center, eff.radius)) {
           if (!ctx.hasLineOfSight(p, m)) continue;
-          const dmg = ctx.rng.range(eff.min, eff.max) + aoeRootSp;
-          ctx.dealDamage(p, m, Math.round(dmg), false, ability.school, ability.name, 'hit');
+          if (!rootOnly) {
+            let dmg = ctx.rng.range(eff.min, eff.max) + aoeRootSp;
+            if (isSpell) dmg *= spellDamageMultFromAuras(p);
+            ctx.dealDamage(p, m, Math.round(dmg), false, ability.school, ability.name, 'hit');
+          }
           if (!m.dead && ctx.isHostileTo(p, m)) {
             ctx.applyRootAura(
               p,
@@ -617,10 +779,77 @@ export function runEffects(
         }
         break;
       }
+      case 'aoeFear': {
+        ctx.emit({
+          type: 'spellfx',
+          sourceId: p.id,
+          targetId: p.id,
+          school: ability.school,
+          fx: 'nova',
+        });
+        for (const m of ctx.hostilesInRadius(p, p.pos, eff.radius)) {
+          if (!ctx.hasLineOfSight(p, m)) continue;
+          const remaining = ctx.diminishedCrowdControlDuration(p, m, 'fear', eff.duration);
+          if (remaining === null) continue;
+          ctx.applyAura(m, {
+            id: 'fear_incap',
+            name: ability.name,
+            kind: 'incapacitate',
+            remaining,
+            duration: remaining,
+            value: ctx.rng.range(-Math.PI, Math.PI),
+            sourceId: p.id,
+            school: ability.school,
+            breaksOnDamage: true,
+          });
+          ctx.enterCombat(p, m);
+        }
+        break;
+      }
+      case 'consumeAura': {
+        if (!target || target.dead) {
+          ctx.error(p.id, 'Nothing to consume.');
+          break;
+        }
+        const auraIdx = consumeMatchingAura(ctx, p, target, eff);
+        if (auraIdx < 0) {
+          ctx.error(p.id, 'Nothing to consume.');
+          break;
+        }
+        const consumed = target.auras[auraIdx];
+        target.auras.splice(auraIdx, 1);
+        ctx.emit({ type: 'aura', targetId: target.id, name: consumed.name, gained: false });
+        if (eff.deal) {
+          let dmg =
+            ctx.rng.range(eff.deal.min, eff.deal.max) +
+            directHitBonus(abilityScalingPower(p, ability), ability, res.castTime);
+          if (isSpell) dmg *= spellDamageMultFromAuras(p);
+          const crit = ctx.rng.chance(consumeNextAttackCrit(ctx, p) ? 1 : ctx.spellCrit(p));
+          if (crit) dmg *= isSpell ? 1.5 : 2;
+          if (!isSpell) dmg *= 1 - armorReduction(ctx.effectiveArmor(target), p.level);
+          if (isSpell) noteSpellHit(ctx, p, crit);
+          ctx.dealDamage(
+            p,
+            target,
+            Math.round(dmg),
+            crit,
+            ability.school,
+            ability.name,
+            'hit',
+            false,
+            threatOpts,
+          );
+        }
+        if (eff.heal) {
+          const healAmount =
+            ctx.rng.range(eff.heal.min, eff.heal.max) + directHealBonus(p.spellPower, res.castTime);
+          ctx.applyHeal(p, target, healAmount, ability.name);
+        }
+        break;
+      }
       case 'selfBuff': {
         // forms, stances and stealth are toggles: casting again cancels
-        const isFormKind =
-          eff.kind === 'form_bear' || eff.kind === 'form_cat' || eff.kind === 'form_travel';
+        const isFormKind = isFormAuraKind(eff.kind);
         const isToggle =
           isFormKind ||
           eff.kind === 'defensive_stance' ||
@@ -640,10 +869,7 @@ export function runEffects(
         if (isFormKind) {
           for (let i = p.auras.length - 1; i >= 0; i--) {
             const a = p.auras[i];
-            if (
-              (a.kind === 'form_bear' || a.kind === 'form_cat' || a.kind === 'form_travel') &&
-              a.kind !== eff.kind
-            ) {
+            if (isFormAuraKind(a.kind) && a.kind !== eff.kind) {
               p.auras.splice(i, 1);
               ctx.emit({ type: 'aura', targetId: p.id, name: a.name, gained: false });
             }
@@ -682,6 +908,10 @@ export function runEffects(
         p.resource = Math.min(p.maxResource, p.resource + eff.amount);
         break;
       }
+      case 'clearCooldowns': {
+        for (const id of eff.abilities) p.cooldowns.delete(id);
+        break;
+      }
       case 'selfDamagePctMax': {
         const dmg = Math.round(p.maxHp * eff.pct);
         p.hp = Math.max(1, p.hp - dmg);
@@ -706,6 +936,31 @@ export function runEffects(
         p.chargePath = ctx.findChargePath(p, target);
         if (p.resourceType === 'rage') p.resource = Math.min(p.maxResource, p.resource + 9);
         ctx.enterCombat(p, target);
+        break;
+      }
+      case 'repositionToAim': {
+        if (eff.breakRoots) removeRootAuras(ctx, p);
+        const aim = p.castAim ?? p.pos;
+        sweptReposition(ctx, p, aim.x, aim.z);
+        break;
+      }
+      case 'blinkForward': {
+        if (eff.breakRoots) removeRootAuras(ctx, p);
+        let distance = eff.distance;
+        let facing = p.facing;
+        const target = p.targetId !== null ? (ctx.entities.get(p.targetId) ?? null) : null;
+        if (ability.id === 'shadowstep' && target && !target.dead) {
+          const dx = target.pos.x - p.pos.x;
+          const dz = target.pos.z - p.pos.z;
+          const toTarget = Math.hypot(dx, dz);
+          if (toTarget <= 1.5) break;
+          facing = Math.atan2(dx, dz);
+          p.facing = facing;
+          distance = Math.min(toTarget - 1.5, eff.distance);
+        }
+        const x = p.pos.x + Math.sin(facing) * distance;
+        const z = p.pos.z + Math.cos(facing) * distance;
+        sweptReposition(ctx, p, x, z);
         break;
       }
       case 'sunder': {

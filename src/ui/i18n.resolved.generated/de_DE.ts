@@ -85,6 +85,9 @@ export const de_DE: EnTranslations = {
       "title": "Talente",
       "classTab": "Klasse",
       "specTab": "Spezialisierung",
+      "choicesTab": "Entscheidungen",
+      "rowUnlockToast": "Neue Talentwahl verfügbar!",
+      "rowUnlocks": "Wird auf Stufe {level} freigeschaltet",
       "available": "Verfügbar",
       "spent": "Ausgegeben",
       "pointSource": "Ihr erhaltet pro Stufe von {first} bis {cap} 1 Talentpunkt. Steigt auf, um mehr Punkte zu bekommen.",
@@ -131,7 +134,7 @@ export const de_DE: EnTranslations = {
       "nothingStaged": "Keine Änderungen zum Anwenden.",
       "pickSpecFirst": "Wählt eine Spezialisierung, um diesen Baum zu öffnen.",
       "unlockBanner": "Talente freigeschaltet!",
-      "unlockHint": "Ihr habt Euren ersten Talentpunkt verdient: Drückt N, um Talente zu öffnen.",
+      "unlockHint": "Talententscheidungen sind verfügbar: Drückt N, um Talente zu öffnen.",
       "copy": "Kopieren",
       "close": "Schließen",
       "cancel": "Abbrechen",
@@ -143,6 +146,8 @@ export const de_DE: EnTranslations = {
         "noTree": "Eure Klasse hat noch keinen Talentbaum.",
         "locked": "Ihr habt die Talente noch nicht freigeschaltet; sie beginnen auf Stufe {level}.",
         "noSpec": "keine Spezialisierung",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Talente: {head} — {spent}/{total} Punkte ausgegeben ({breakdown}).",
         "breakdownClass": "Klasse {classPts}",
         "breakdownSpec": "Klasse {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const de_DE: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Talente und Spezialisierungen",
-      "intro": "Talente sind die Art, wie du eine Klasse zu deiner eigenen machst. Sie sind optional, nachsichtig und leicht zu ändern, sodass du ohne Sorge experimentieren kannst.",
+      "intro": "Talente machen eine Klasse zu Eurer eigenen. Sie sind optional, verzeihend und leicht zu ändern, damit Ihr ohne Sorge experimentieren könnt.",
       "whatHeading": "Was Talente bewirken",
-      "whatBody": "Während du aufsteigst, verdienst du Talentpunkte, die du in kleine, dauerhafte Verbesserungen deiner Fähigkeiten und Werte investierst. Sie prägen, wie sich eine Klasse anfühlt, und lenken sie zu mehr Schaden, robusterer Verteidigung oder stärkerer Heilung.",
+      "whatBody": "Beim Stufenaufstieg werden Talentreihen mit wenigen Entscheidungen freigeschaltet. Jede Wahl fügt Fähigkeiten, Werten oder Werkzeugen eine dauerhafte Verbesserung hinzu und prägt, wie sich Eure Klasse im Kampf anfühlt.",
       "howHeading": "Wie sie funktionieren",
-      "howBody": "Talente schalten sich auf Stufe 10 frei, und du verdienst weiter Punkte, während du zur Höchststufe aufsteigst. Du verteilst sie im Talentfenster deiner Klasse, und du kannst mehr als eine Verteilung speichern, um zwischen Builds zu wechseln.",
-      "shareNote": "Ein fertiger Build lässt sich in einen kurzen, teilbaren Code kopieren und einem Freund geben, der ihn direkt in sein eigenes Talentfenster einfügt, um ihn zu laden.",
+      "howBody": "Reihen werden beim Stufenaufstieg freigeschaltet, Spezialisierungen ab Stufe 10. Wählt eine Spezialisierung für ihre Signaturfähigkeit und Meisterschaft, dann nutzt den Reiter Entscheidungen und wählt eine Option aus jeder freigeschalteten Reihe.",
+      "shareNote": "Ein fertiger Build kann als kurzer teilbarer Code kopiert und an einen Freund gegeben werden, der ihn direkt in sein Talentfenster einfügt.",
       "resetTitle": "Nichts ist endgültig",
-      "resetNote": "Du kannst deine Talente jederzeit außerhalb des Kampfes zurücksetzen, eine frühe Wahl ist also nie eine Falle. Probier Dinge aus, schau, was dir gefällt, und ändere deine Meinung frei.",
+      "resetNote": "Ihr könnt Eure Entscheidungen jederzeit außerhalb des Kampfes zurücksetzen, also ist eine frühe Wahl nie eine Falle. Probiert Dinge aus, seht was Euch gefällt und ändert frei Eure Meinung.",
       "specsHeading": "Spezialisierungen nach Klasse",
-      "specsBody": "Jede Klasse hat eine Handvoll Spezialisierungen, jede mit ihrer eigenen Rolle und einem charakteristischen Schwerpunkt. Hier ist der Aufbau aller. Öffne eine Klasse für ihr volles Repertoire."
+      "specsBody": "Jede Klasse hat mehrere Spezialisierungen, jede mit eigener Rolle und Signaturausrichtung. Hier seht Ihr ihre Grundform. Öffnet eine Klasse für ihr vollständiges Kit."
     },
     "arenaPage": {
       "heading": "Arena und PvP",
@@ -3163,6 +3168,7 @@ export const de_DE: EnTranslations = {
       "notEnoughMana": "Nicht genug Mana!",
       "notEnoughResource": "Nicht genug {resource}!",
       "notEnoughHealth": "Nicht genug Gesundheit.",
+      "nothingToConsume": "Nichts zu verzehren.",
       "targetMustDodge": "Euer Ziel muss zuerst ausweichen.",
       "requiresCombo": "Diese Fähigkeit benötigt Combopunkte.",
       "requiresForm": "Ihr müsst in {form}form sein.",
@@ -4337,6 +4343,318 @@ export const de_DE: EnTranslations = {
       "berserker_rage": {
         "name": "Berserkerwut",
         "description": "Ihr verfallt in Berserkerwut und erzeugt 20 Wut. (Krieger-Talent)"
+      },
+      "heroic_leap": {
+        "name": "Heldenhafter Sprung",
+        "description": "Springt zum Zielgebiet und fügt Gegnern in der Nähe {damage} körperlichen Schaden zu. (Krieger Talent)"
+      },
+      "pummel": {
+        "name": "Zuschlagen",
+        "description": "Unterbricht das Zauberwirken und verhindert 4 Sek. lang Zauber dieser Schule. (Krieger Talent)"
+      },
+      "shield_wall": {
+        "name": "Schildwall",
+        "description": "Errichtet euren Schildwall und erhöht die Rüstung 10 Sek. lang stark. (Krieger Talent)"
+      },
+      "last_stand": {
+        "name": "Letztes Gefecht",
+        "description": "Erhöht die Ausdauer 15 Sek. lang vorübergehend und erhöht so die maximale Gesundheit. (Krieger Talent)"
+      },
+      "bladestorm": {
+        "name": "Klingensturm",
+        "description": "Ihr werdet zu einem Sturm aus Stahl und trefft Gegner in der Nähe jede Sekunde für {damage}. (Krieger Talent)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Verwandelt euch in einen Koloss und erhöht die Angriffskraft 20 Sek. lang. (Krieger Talent)"
+      },
+      "rallying_cry": {
+        "name": "Sammelruf",
+        "description": "Stoßt einen Sammelruf aus, der die Angriffskraft naher Verbündeter 10 Sek. lang erhöht. (Krieger Talent)"
+      },
+      "counterspell": {
+        "name": "Gegenzauber",
+        "description": "Kontert gegnerisches Zauberwirken und verhindert 6 Sek. lang Zauber dieser Schule. (Magier Talent)"
+      },
+      "ice_lance": {
+        "name": "Eislanze",
+        "description": "Schleudert einen Eissplitter, der {damage} Frostschaden verursacht. Verursacht dreifachen Schaden gegen verwurzelte Ziele."
+      },
+      "presence_of_mind": {
+        "name": "Geistesgegenwart",
+        "description": "Macht euren nächsten Zauber mit Zauberzeit sofort. Hält 60 Sek. an. (Magier Talent)"
+      },
+      "blink": {
+        "name": "Blinzeln",
+        "description": "Teleportiert euch 15 m nach vorn und bricht Wurzeln. (Magier Talent)"
+      },
+      "ice_block": {
+        "name": "Eisblock",
+        "description": "Schließt euch in Eis ein und absorbiert 8 Sek. lang eine massive Schadensmenge. (Magier Talent)"
+      },
+      "deep_freeze": {
+        "name": "Tieffrieren",
+        "description": "Friert das Ziel tief ein, verursacht {damage} Frostschaden und betäubt es 4 Sek. lang. (Magier Talent)"
+      },
+      "meteor": {
+        "name": "Meteor",
+        "description": "Ruft einen Meteor auf das Zielgebiet herab, verursacht {damage} Feuerschaden und verbrennt den Boden. (Magier Talent)"
+      },
+      "evocation": {
+        "name": "Hervorrufung",
+        "description": "Stellt rasch Mana wieder her. (Magier Talent)"
+      },
+      "rebuke": {
+        "name": "Zurechtweisung",
+        "description": "Unterbricht das Zauberwirken und verhindert 4 Sek. lang Zauber dieser Schule. (Paladin-Talent)"
+      },
+      "crusader_strike": {
+        "name": "Kreuzfahrerstoß",
+        "description": "Trifft das Ziel für Waffenschaden plus {damage} Heiligschaden. (Paladin-Talent)"
+      },
+      "holy_wrath": {
+        "name": "Heiliger Zorn",
+        "description": "Entfesselt heilige Macht und fügt Gegnern in der Nähe {damage} Schaden zu. (Paladin-Talent)"
+      },
+      "divine_shield": {
+        "name": "Gottesschild",
+        "description": "Schützt Euch mit heiliger Macht und absorbiert 8 Sek. lang eine enorme Schadensmenge. (Paladin-Talent)"
+      },
+      "avenging_wrath": {
+        "name": "Zornige Vergeltung",
+        "description": "Ruft vergeltende Macht herab und erhöht Angriffskraft und Zaubermacht 20 Sek. lang. (Paladin-Talent)"
+      },
+      "hammer_of_wrath": {
+        "name": "Hammer des Zorns",
+        "description": "Schleudert einen heiligen Hammer auf einen verwundeten Gegner und verursacht {damage} Heiligschaden. Nur unter 20% Gesundheit einsetzbar. (Paladin-Talent)"
+      },
+      "counter_shot": {
+        "name": "Gegenschuss",
+        "description": "Unterbricht das Zauberwirken und verhindert 4 Sek. lang Zauber dieser Schule. (Jäger-Talent)"
+      },
+      "frost_trap": {
+        "name": "Frostfalle",
+        "description": "Friert Gegner im Zielgebiet 3 Sek. lang fest. (Jäger-Talent)"
+      },
+      "mend_pet": {
+        "name": "Tier heilen",
+        "description": "Heilt ein freundliches Ziel über 15 Sek. um {damage}. (Jäger-Talent)"
+      },
+      "multi_shot": {
+        "name": "Mehrfachschuss",
+        "description": "Feuert mehrere Geschosse ab und trifft Gegner in der Nähe für {damage}. (Jäger-Talent)"
+      },
+      "deterrence": {
+        "name": "Abschreckung",
+        "description": "Erhöht Eure Ausweichchance 10 Sek. lang um 50%. (Jäger-Talent)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Aspekt der Wildnis",
+        "description": "Inspiriert nahe Verbündete mit wilder Stärke und erhöht 5 Min. lang die Angriffskraft. (Jäger-Talent)"
+      },
+      "kick": {
+        "name": "Tritt",
+        "description": "Unterbricht das Zauberwirken und verhindert 4 Sek. lang Zauber dieser Schule. (Schurken-Talent)"
+      },
+      "preparation": {
+        "name": "Vorbereitung",
+        "description": "Beendet die Abklingzeit von Sprinten, Entrinnen und Verschwinden. (Schurken-Talent)"
+      },
+      "ghostly_strike": {
+        "name": "Geisterhafter Stoß",
+        "description": "Trifft den Gegner für Waffenschaden plus {damage} und erhöht kurzzeitig das Ausweichen. Gewährt 1 Combopunkt. (Schurken-Talent)"
+      },
+      "cloak_of_shadows": {
+        "name": "Mantel der Schatten",
+        "description": "Hüllt Euch in Schatten und absorbiert 5 Sek. lang Schaden. (Schurken-Talent)"
+      },
+      "shadowstep": {
+        "name": "Schattenschritt",
+        "description": "Schreitet durch die Schatten auf Euer Ziel zu. (Schurken-Talent)"
+      },
+      "silence": {
+        "name": "Stille",
+        "description": "Bringt das Ziel 4 Sek. lang zum Schweigen. (Priester-Talent)"
+      },
+      "psychic_scream": {
+        "name": "Psychischer Schrei",
+        "description": "Versetzt Gegner in der Nähe bis zu 4 Sek. lang in Furcht. Schaden kann den Effekt brechen. (Priester-Talent)"
+      },
+      "inner_focus": {
+        "name": "Innerer Fokus",
+        "description": "Macht Euren nächsten Zauber kostenlos. Hält 60 Sek. lang an. (Priester-Talent)"
+      },
+      "desperate_prayer": {
+        "name": "Verzweifeltes Gebet",
+        "description": "Heilt Euch sofort um {damage}. (Priester-Talent)"
+      },
+      "prayer_of_healing": {
+        "name": "Gebet der Heilung",
+        "description": "Heilt Verbündete in der Nähe um {damage}. (Priester-Talent)"
+      },
+      "mind_sear": {
+        "name": "Gedankenexplosion",
+        "description": "Kanalisiert Schattenenergie im Zielgebiet und fügt Gegnern in der Nähe jede Sekunde {damage} Schaden zu. (Priester-Talent)"
+      },
+      "earthbind": {
+        "name": "Erdbindung",
+        "description": "Bindet Gegner in der Nähe an die Erde und verwurzelt sie 2 Sek. lang. (Schamanen-Talent)"
+      },
+      "healing_stream": {
+        "name": "Strom der Heilung",
+        "description": "Stellt ein freundliches Ziel über 12 Sek. wieder her. (Schamanen-Talent)"
+      },
+      "chain_lightning": {
+        "name": "Kettenblitzschlag",
+        "description": "Schleudert Blitze in das Zielgebiet und fügt Gegnern in der Nähe {damage} Schaden zu. (Schamanen-Talent)"
+      },
+      "bloodlust": {
+        "name": "Kampfrausch",
+        "description": "Peitscht nahe Verbündete in Raserei und erhöht 15 Sek. lang die Angriffsgeschwindigkeit. (Schamanen-Talent)"
+      },
+      "spell_lock": {
+        "name": "Zaubersperre",
+        "description": "Unterbricht das Zauberwirken und verhindert 5 Sek. lang Zauber dieser Schule. (Hexenmeister-Talent)"
+      },
+      "howl_of_terror": {
+        "name": "Schreckensgeheul",
+        "description": "Versetzt Gegner in der Nähe bis zu 3 Sek. lang in Furcht. Schaden kann den Effekt brechen. (Hexenmeister-Talent)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Fluch der Erschöpfung",
+        "description": "Verflucht das Ziel und verringert 12 Sek. lang die Bewegungsgeschwindigkeit um 30%. (Hexenmeister-Talent)"
+      },
+      "death_coil": {
+        "name": "Todesmantel",
+        "description": "Trifft den Gegner mit {damage} Schattenschaden und versetzt ihn danach 3 Sek. lang in Schrecken. Diese Version heilt den Zaubernden nicht. (Hexenmeister-Talent)"
+      },
+      "chaos_bolt": {
+        "name": "Chaosblitz",
+        "description": "Schleudert einen chaotischen Feuerblitz für {damage} Feuerschaden. (Hexenmeister-Talent)"
+      },
+      "metamorphosis": {
+        "name": "Metamorphose",
+        "description": "Nehmt dämonische Macht an und erhöht 20 Sek. lang Rüstung und Angriffskraft. (Hexenmeister-Talent)"
+      },
+      "skull_bash": {
+        "name": "Schädelstoß",
+        "description": "Unterbricht das Zauberwirken und verhindert 4 Sek. lang Zauber dieser Schule. (Druiden-Talent)"
+      },
+      "innervate": {
+        "name": "Anregen",
+        "description": "Stellt sofort 200 Eurer aktuellen Ressource wieder her. (Druiden-Talent)"
+      },
+      "frenzied_regeneration": {
+        "name": "Rasende Regeneration",
+        "description": "Regeneriert Gesundheit über 10 Sek. Nur in Bärengestalt. (Druiden-Talent)"
+      },
+      "berserk": {
+        "name": "Berserker",
+        "description": "Erhöht 15 Sek. lang die Angriffskraft. (Druiden-Talent)"
+      },
+      "tranquility": {
+        "name": "Gelassenheit",
+        "description": "Kanalisiert erneuernde Energie und heilt jede Sekunde Verbündete in der Nähe. (Druiden-Talent)"
+      },
+      "holy_shock": {
+        "name": "Heiliger Schock",
+        "description": "Schockt ein freundliches Ziel mit Heiliger Energie und heilt es um {damage}. (Heilig-Signatur)"
+      },
+      "holy_shield": {
+        "name": "Heiliger Schild",
+        "description": "Schützt Euch 10 Sek. lang mit Heiliger Macht, erhöht die Rüstung um 90 und trifft Nahkampfangreifer mit 12 Heiligschaden. (Schutz-Signatur)"
+      },
+      "repentance": {
+        "name": "Buße",
+        "description": "Versetzt den Gegner bis zu 6 Sek. lang in einen Zustand der Meditation. Jeder Schaden bricht den Effekt. (Vergeltungs-Signatur)"
+      },
+      "bestial_wrath": {
+        "name": "Zorn des Wildtiers",
+        "description": "Versetzt Euch in einen bestialischen Zorn und erhöht die Angriffskraft 15 Sek. lang um 55. (Tierherrschafts-Signatur)"
+      },
+      "trueshot_aura": {
+        "name": "Aura des Volltreffers",
+        "description": "Inspiriert nahe Verbündete und erhöht die Angriffskraft 5 Min. lang um 35. (Treffsicherheits-Signatur)"
+      },
+      "wyvern_sting": {
+        "name": "Stich des Flügeldrachen",
+        "description": "Sticht den Gegner aus der Distanz und macht ihn bis zu 4 Sek. lang handlungsunfähig. Jeder Schaden bricht den Effekt. (Überlebens-Signatur)"
+      },
+      "arcane_power": {
+        "name": "Arkane Macht",
+        "description": "Erhöht Zauberschaden um 20% und Zaubertempo um 10% für 10 Sek. (Arkan-Signatur)"
+      },
+      "combustion": {
+        "name": "Verbrennung",
+        "description": "Erhöht die kritische Zaubertrefferchance 15 Sek. lang um 50%. (Feuer-Signatur)"
+      },
+      "icy_veins": {
+        "name": "Eisige Adern",
+        "description": "Erhöht das Zaubertempo 10 Sek. lang um 30% und verhindert Unterbrechung sowie Zauberzeitverlust. (Frost-Signatur)"
+      },
+      "cone_of_cold": {
+        "name": "Kältekegel",
+        "description": "Trifft nahe Gegner mit Frost und verursacht {damage} Frostschaden. (Magiertalent)"
+      },
+      "cold_blood": {
+        "name": "Kaltblütigkeit",
+        "description": "Bündelt Eure Mordlust, sodass Euer nächster Angriff ein kritischer Treffer ist. (Meucheln-Signatur)"
+      },
+      "blade_flurry": {
+        "name": "Klingenwirbel",
+        "description": "Entfesselt einen Klingenwirbel und erhöht das Angriffstempo 12 Sek. lang um 20%. (Kampf-Signatur)"
+      },
+      "hemorrhage": {
+        "name": "Blutsturz",
+        "description": "Trifft den Gegner für Waffenschaden plus {damage} und verursacht 12 Sek. lang Blutungsschaden. Gewährt 1 Combopunkt. (Täuschungs-Signatur)"
+      },
+      "power_infusion": {
+        "name": "Machtinfusion",
+        "description": "Erfüllt ein freundliches Ziel mit Macht und erhöht seine Zaubermacht 15 Sek. lang um 28. (Disziplin-Signatur)"
+      },
+      "holy_nova": {
+        "name": "Heilige Nova",
+        "description": "Verursacht eine Explosion Heiligen Lichts, heilt nahe Verbündete um {damage} und schädigt nahe Gegner. (Heilig-Signatur)"
+      },
+      "shadowform": {
+        "name": "Schattenform",
+        "description": "Nehmt Schattenform an und verstärkt Schattenmagie, bis Ihr zurückwechselt. Erneut wirken, um zur normalen Gestalt zurückzukehren. (Schatten-Signatur)"
+      },
+      "elemental_mastery": {
+        "name": "Elementarbeherrschung",
+        "description": "Ruft Elementarbeherrschung an und macht Euren nächsten Zauber sofort wirkbar. (Elementar-Signatur)"
+      },
+      "shamanistic_rage": {
+        "name": "Schamanistische Wut",
+        "description": "Entfesselt schamanistische Wut und stellt 160 Mana wieder her. (Verstärkungs-Signatur)"
+      },
+      "natures_swiftness": {
+        "name": "Schnelligkeit der Natur",
+        "description": "Ruft die Natur an, um Euren nächsten Zauber sofort wirkbar zu machen. (Wiederherstellungs-Signatur)"
+      },
+      "siphon_life": {
+        "name": "Lebensentzug",
+        "description": "Entzieht dem Gegner Leben, verursacht über 30 Sek. {damage} Schattenschaden und heilt Euch um den verursachten Schaden. (Gebrechen-Signatur)"
+      },
+      "fel_domination": {
+        "name": "Teufelsbeherrschung",
+        "description": "Beherrscht Teufelsenergien und macht Euren nächsten Zauber sofort wirkbar. (Dämonologie-Signatur)"
+      },
+      "conflagrate": {
+        "name": "Feuersbrunst",
+        "description": "Verbraucht Euer Feuerbrand auf dem Gegner, um ihn zu entzünden und {damage} Feuerschaden zu verursachen. (Zerstörungs-Signatur)"
+      },
+      "moonkin_form": {
+        "name": "Mondkingestalt",
+        "description": "Nehmt Mondkingestalt an und verstärkt Eure Zauber, bis Ihr zurückwechselt. Erneut wirken, um zur normalen Gestalt zurückzukehren. (Gleichgewichts-Signatur)"
+      },
+      "feral_charge": {
+        "name": "Wilde Attacke",
+        "description": "Stürmt einen Gegner an und wurzelt ihn 1 Sek. lang. 8-25 m Reichweite. (Wildheits-Signatur)"
+      },
+      "swiftmend": {
+        "name": "Rasche Heilung",
+        "description": "Verbraucht einen Heilung-über-Zeit-Effekt auf einem freundlichen Ziel, um es um {damage} zu heilen. (Wiederherstellungs-Signatur)"
       },
       "summon_imp": {
         "name": "Wichtel beschwören",

@@ -263,6 +263,7 @@ export interface SimContextCallbacks {
     duration: number,
   ): number | null;
   hostilesInRadius(source: Entity, pos: Vec3, radius: number): Entity[];
+  friendliesInRadius(source: Entity, pos: Vec3, radius: number): Entity[];
   breakStealth(entity: Entity): void;
 
   // Shared entry point (stays on Sim, exposed here): taunt forces a mob's target.
@@ -358,8 +359,8 @@ export interface SimContextCallbacks {
   // both consume refreshKnownAbilities: the talent path always passes announce=false
   // (a silent re-resolve, no learnAbility spam); the level-up path passes announce=true.
   // G1a's talent module also consumes the core `error` sink (declared above). The talent
-  // PUBLIC API (applyTalents/spendTalent/setSpec/respec/saveLoadout/switchLoadout/
-  // deleteLoadout/talentPoints) is NOT on this seam: Sim keeps thin wrapper methods that
+  // PUBLIC API (applyTalents/setSpec/respec/saveLoadout/switchLoadout/
+  // deleteLoadout) is NOT on this seam: Sim keeps thin wrapper methods that
   // delegate into the module (server/HUD/tests call the `Sim` facade directly).
   refreshKnownAbilities(meta: PlayerMeta, announce: boolean): void;
   syncPetLevel(owner: Entity): void;
@@ -394,6 +395,15 @@ export interface SimContextCallbacks {
   swingIntervalMult(e: Entity): number;
   mobEffectiveMeleeRange(mob: Entity): number;
   mobCanSwim(template: { family?: string; canSwim?: boolean } | undefined): boolean;
+  resolveMove(
+    fromX: number,
+    fromZ: number,
+    nx: number,
+    nz: number,
+    r: number,
+    e: Entity,
+    ignoreFences?: boolean,
+  ): { x: number; z: number };
   resolveMovePoint(nx: number, nz: number, r: number, e: Entity): { x: number; z: number };
   // --- pet / delve-companion / boss-mechanic branches (owners: P1 / delve / M3-N1) ---
   updatePet(pet: Entity): void;
@@ -757,6 +767,7 @@ export function createSimContext(host: SimContextHost): SimContext {
     applyKnockback: host.applyKnockback,
     diminishedCrowdControlDuration: host.diminishedCrowdControlDuration,
     hostilesInRadius: host.hostilesInRadius,
+    friendliesInRadius: host.friendliesInRadius,
     breakStealth: host.breakStealth,
     applyTaunt: host.applyTaunt,
     summonPet: host.summonPet,
@@ -819,6 +830,7 @@ export function createSimContext(host: SimContextHost): SimContext {
     swingIntervalMult: host.swingIntervalMult,
     mobEffectiveMeleeRange: host.mobEffectiveMeleeRange,
     mobCanSwim: host.mobCanSwim,
+    resolveMove: host.resolveMove,
     resolveMovePoint: host.resolveMovePoint,
     updatePet: host.updatePet,
     isDelveCompanionMob: host.isDelveCompanionMob,

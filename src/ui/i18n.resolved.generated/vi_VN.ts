@@ -85,6 +85,9 @@ export const vi_VN: EnTranslations = {
       "title": "Thiên phú",
       "classTab": "Lớp",
       "specTab": "Chuyên môn",
+      "choicesTab": "Lựa chọn",
+      "rowUnlockToast": "Có lựa chọn thiên phú mới!",
+      "rowUnlocks": "Mở khóa ở cấp {level}",
       "available": "Khả dụng",
       "spent": "Đã dùng",
       "pointSource": "Nhận 1 điểm tài năng mỗi cấp từ cấp {first} đến {cap}. Lên cấp để có thêm điểm.",
@@ -143,6 +146,8 @@ export const vi_VN: EnTranslations = {
         "noTree": "Lớp nhân vật của bạn chưa có cây thiên phú.",
         "locked": "Bạn chưa mở khóa thiên phú — chúng bắt đầu ở cấp {level}.",
         "noSpec": "chưa có chuyên môn",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Thiên phú: {head} — đã dùng {spent}/{total} điểm ({breakdown}).",
         "breakdownClass": "Lớp {classPts}",
         "breakdownSpec": "Lớp {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const vi_VN: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Tài năng và chuyên môn hóa",
-      "intro": "Tài năng là cách bạn biến một lớp nhân vật thành của riêng mình. Chúng là tùy chọn, dễ tha thứ và dễ thay đổi, nên bạn có thể thử nghiệm mà không phải lo sợ.",
+      "intro": "Tài năng là cách bạn biến lớp nhân vật thành của riêng mình. Chúng là tùy chọn, dễ sửa và dễ đổi, nên bạn có thể thử nghiệm mà không sợ.",
       "whatHeading": "Tài năng làm gì",
-      "whatBody": "Khi lên cấp, bạn kiếm được điểm tài năng để tiêu vào những nâng cấp nhỏ, vĩnh viễn cho các kỹ năng và chỉ số của mình. Chúng định hình cảm giác của một lớp nhân vật, nghiêng nó về hướng sát thương nhiều hơn, phòng thủ vững chắc hơn, hoặc trị liệu mạnh hơn.",
+      "whatBody": "Khi lên cấp, các hàng tài năng mở ra với một nhóm lựa chọn nhỏ. Mỗi lựa chọn thêm một nâng cấp vĩnh viễn cho kỹ năng, chỉ số hoặc bộ công cụ, định hình cảm giác của lớp trong chiến đấu.",
       "howHeading": "Cách chúng hoạt động",
-      "howBody": "Tài năng mở ra ở cấp 10, và bạn tiếp tục kiếm điểm khi leo dần lên cấp tối đa. Bạn tiêu chúng trong bảng tài năng của lớp nhân vật, và có thể lưu nhiều hơn một bố cục để hoán đổi giữa các lối xây dựng.",
-      "shareNote": "Một cấu hình hoàn chỉnh có thể được sao thành một mã chia sẻ ngắn rồi trao cho một người bạn, người đó dán thẳng vào bảng tài năng của mình để nạp nó.",
+      "howBody": "Các hàng mở khi bạn lên cấp, còn chuyên môn hóa mở ở cấp 10. Chọn một chuyên môn hóa vì kỹ năng đặc trưng và tinh thông của nó, rồi dùng thẻ Lựa chọn để chọn một tùy chọn từ mỗi hàng đã mở.",
+      "shareNote": "Một build hoàn chỉnh có thể sao chép thành mã ngắn để chia sẻ cho bạn bè, họ dán thẳng vào bảng tài năng của mình để tải.",
       "resetTitle": "Không có gì là vĩnh viễn",
-      "resetNote": "Bạn có thể đặt lại tài năng bất cứ khi nào bạn ở ngoài chiến đấu, nên một lựa chọn sớm không bao giờ là cái bẫy. Cứ thử, xem bạn thích gì, và đổi ý thoải mái.",
+      "resetNote": "Bạn có thể đặt lại lựa chọn bất cứ lúc nào khi ngoài chiến đấu, nên lựa chọn sớm không bao giờ là cái bẫy. Hãy thử, xem bạn thích gì và đổi tự do.",
       "specsHeading": "Chuyên môn hóa theo lớp",
-      "specsBody": "Mỗi lớp nhân vật có một vài chuyên môn hóa, mỗi cái có vai trò riêng và một trọng tâm đặc trưng. Đây là hình hài của tất cả chúng. Mở một lớp để xem trọn bộ kỹ năng của nó."
+      "specsBody": "Mỗi lớp có vài chuyên môn hóa, mỗi chuyên môn hóa có vai trò và trọng tâm riêng. Đây là hình dạng tổng quát của tất cả. Mở một lớp để xem toàn bộ bộ kỹ năng."
     },
     "arenaPage": {
       "heading": "Đấu Trường và PvP",
@@ -3163,6 +3168,7 @@ export const vi_VN: EnTranslations = {
       "notEnoughMana": "Không đủ mana!",
       "notEnoughResource": "Không đủ {resource}!",
       "notEnoughHealth": "Không đủ sinh lực.",
+      "nothingToConsume": "Không có gì để hấp thụ.",
       "targetMustDodge": "Mục tiêu của bạn phải né được trước đã.",
       "requiresCombo": "Kỹ năng đó cần điểm liên hoàn.",
       "requiresForm": "Bạn phải ở Hình {form}.",
@@ -4337,6 +4343,318 @@ export const vi_VN: EnTranslations = {
       "berserker_rage": {
         "name": "Cuồng Nộ Berserker",
         "description": "Bước vào cơn cuồng nộ berserker, tạo 20 nộ khí. (Tài năng Chiến Binh)"
+      },
+      "heroic_leap": {
+        "name": "Salto heroico",
+        "description": "Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)"
+      },
+      "pummel": {
+        "name": "Zurrar",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)"
+      },
+      "shield_wall": {
+        "name": "Muro de escudo",
+        "description": "Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)"
+      },
+      "last_stand": {
+        "name": "Última carga",
+        "description": "Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)"
+      },
+      "bladestorm": {
+        "name": "Filotormenta",
+        "description": "Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)"
+      },
+      "rallying_cry": {
+        "name": "Grito de convocación",
+        "description": "Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)"
+      },
+      "counterspell": {
+        "name": "Contrahechizo",
+        "description": "Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)"
+      },
+      "ice_lance": {
+        "name": "Lanza de hielo",
+        "description": "Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados."
+      },
+      "presence_of_mind": {
+        "name": "Presencia mental",
+        "description": "Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)"
+      },
+      "blink": {
+        "name": "Traslación",
+        "description": "Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)"
+      },
+      "ice_block": {
+        "name": "Bloque de hielo",
+        "description": "Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)"
+      },
+      "deep_freeze": {
+        "name": "Congelación profunda",
+        "description": "Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)"
+      },
+      "meteor": {
+        "name": "Meteoro",
+        "description": "Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)"
+      },
+      "evocation": {
+        "name": "Evocación",
+        "description": "Restaura maná rápidamente. (Talento de mago)"
+      },
+      "rebuke": {
+        "name": "Quở trách",
+        "description": "Ngắt niệm phép và chặn phép thuộc trường đó trong 4 giây. (tài năng Paladin)"
+      },
+      "crusader_strike": {
+        "name": "Đòn Thập Tự",
+        "description": "Đánh mục tiêu bằng sát thương vũ khí cộng {damage} sát thương Thánh. (tài năng Paladin)"
+      },
+      "holy_wrath": {
+        "name": "Thịnh nộ Thánh",
+        "description": "Phóng thích sức mạnh thánh, gây {damage} sát thương cho kẻ địch gần đó. (tài năng Paladin)"
+      },
+      "divine_shield": {
+        "name": "Khiên Thần Thánh",
+        "description": "Che chở bạn bằng sức mạnh thánh, hấp thụ lượng sát thương cực lớn trong 8 giây. (tài năng Paladin)"
+      },
+      "avenging_wrath": {
+        "name": "Thịnh nộ Báo Thù",
+        "description": "Gọi sức mạnh báo thù, tăng sức tấn công và sức mạnh phép trong 20 giây. (tài năng Paladin)"
+      },
+      "hammer_of_wrath": {
+        "name": "Búa Thịnh Nộ",
+        "description": "Ném búa thánh vào kẻ địch bị thương, gây {damage} sát thương Thánh. Chỉ dùng được khi máu dưới 20%. (tài năng Paladin)"
+      },
+      "counter_shot": {
+        "name": "Bắn Phản Kích",
+        "description": "Ngắt niệm phép và chặn phép thuộc trường đó trong 4 giây. (tài năng Thợ săn)"
+      },
+      "frost_trap": {
+        "name": "Bẫy Băng Giá",
+        "description": "Đóng băng kẻ địch tại vùng mục tiêu trong 3 giây. (tài năng Thợ săn)"
+      },
+      "mend_pet": {
+        "name": "Chữa lành Thú Cưng",
+        "description": "Chữa lành mục tiêu thân thiện {damage} trong 15 giây. (tài năng Thợ săn)"
+      },
+      "multi_shot": {
+        "name": "Bắn Đa Mục Tiêu",
+        "description": "Bắn nhiều mũi tên, đánh trúng kẻ địch gần đó với {damage} sát thương. (tài năng Thợ săn)"
+      },
+      "deterrence": {
+        "name": "Ngăn Chặn",
+        "description": "Tăng cơ hội né tránh của bạn thêm 50% trong 10 giây. (tài năng Thợ săn)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Dáng Vẻ Hoang Dã",
+        "description": "Truyền sức mạnh hoang dã cho đồng minh gần đó, tăng sức tấn công trong 5 phút. (tài năng Thợ săn)"
+      },
+      "kick": {
+        "name": "Đá",
+        "description": "Ngắt niệm phép và chặn phép thuộc trường đó trong 4 giây. (tài năng Rogue)"
+      },
+      "preparation": {
+        "name": "Chuẩn Bị",
+        "description": "Kết thúc hồi chiêu của Sprint, Evasion và Vanish. (tài năng Rogue)"
+      },
+      "ghostly_strike": {
+        "name": "Đòn Đánh Ma Quái",
+        "description": "Đánh kẻ địch bằng sát thương vũ khí cộng {damage} và tăng né tránh trong chốc lát. Cho 1 điểm combo. (tài năng Rogue)"
+      },
+      "cloak_of_shadows": {
+        "name": "Áo Choàng Bóng Tối",
+        "description": "Bao phủ bạn bằng bóng tối, hấp thụ sát thương trong 5 giây. (tài năng Rogue)"
+      },
+      "shadowstep": {
+        "name": "Bước Bóng Tối",
+        "description": "Bước qua bóng tối về phía mục tiêu. (tài năng Rogue)"
+      },
+      "silence": {
+        "name": "Câm Lặng",
+        "description": "Làm câm lặng mục tiêu trong 4 giây. (tài năng Rogue)"
+      },
+      "psychic_scream": {
+        "name": "Tiếng Thét Tâm Linh",
+        "description": "Làm kẻ địch gần đó hoảng sợ tối đa 4 giây. Sát thương có thể phá hiệu ứng. (tài năng Priest)"
+      },
+      "inner_focus": {
+        "name": "Tập Trung Nội Tâm",
+        "description": "Làm phép tiếp theo không tốn tài nguyên. Kéo dài 60 giây. (tài năng Priest)"
+      },
+      "desperate_prayer": {
+        "name": "Lời Cầu Tuyệt Vọng",
+        "description": "Chữa lành bạn ngay lập tức {damage}. (tài năng Priest)"
+      },
+      "prayer_of_healing": {
+        "name": "Lời Cầu Chữa Lành",
+        "description": "Chữa lành đồng minh gần đó {damage}. (tài năng Priest)"
+      },
+      "mind_sear": {
+        "name": "Thiêu Đốt Tâm Trí",
+        "description": "Dẫn năng lượng Bóng Tối vào vùng mục tiêu, gây {damage} sát thương mỗi giây cho kẻ địch gần đó. (tài năng Priest)"
+      },
+      "earthbind": {
+        "name": "Trói Đất",
+        "description": "Trói kẻ địch gần đó vào đất, giữ chân chúng trong 2 giây. (tài năng Shaman)"
+      },
+      "healing_stream": {
+        "name": "Dòng Chữa Lành",
+        "description": "Hồi phục một mục tiêu thân thiện trong 12 giây. (tài năng Shaman)"
+      },
+      "chain_lightning": {
+        "name": "Sét Chuỗi",
+        "description": "Phóng sét vào vùng mục tiêu, gây {damage} sát thương cho kẻ địch gần đó. (tài năng Shaman)"
+      },
+      "bloodlust": {
+        "name": "Khát Máu",
+        "description": "Kích động đồng minh gần đó, tăng tốc độ tấn công trong 15 giây. (tài năng Shaman)"
+      },
+      "spell_lock": {
+        "name": "Khóa Phép",
+        "description": "Ngắt niệm phép và chặn phép thuộc trường đó trong 5 giây. (tài năng Warlock)"
+      },
+      "howl_of_terror": {
+        "name": "Tiếng Hú Kinh Hoàng",
+        "description": "Làm kẻ địch gần đó hoảng sợ tối đa 3 giây. Sát thương có thể phá hiệu ứng. (tài năng Warlock)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Lời Nguyền Kiệt Sức",
+        "description": "Nguyền rủa mục tiêu, giảm tốc độ di chuyển 30% trong 12 giây. (tài năng Warlock)"
+      },
+      "death_coil": {
+        "name": "Vòng Xoáy Tử Vong",
+        "description": "Đánh kẻ địch bằng {damage} sát thương Bóng Tối, rồi làm chúng kinh hoàng trong 3 giây. Phiên bản này không chữa cho người thi triển. (tài năng Warlock)"
+      },
+      "chaos_bolt": {
+        "name": "Tia Hỗn Mang",
+        "description": "Phóng tia lửa hỗn mang gây {damage} sát thương Lửa. (tài năng Warlock)"
+      },
+      "metamorphosis": {
+        "name": "Biến Hình",
+        "description": "Nhận sức mạnh ác quỷ, tăng giáp và sức tấn công trong 20 giây. (tài năng Warlock)"
+      },
+      "skull_bash": {
+        "name": "Đập Sọ",
+        "description": "Ngắt niệm phép và chặn phép thuộc trường đó trong 4 giây. (tài năng Druid)"
+      },
+      "innervate": {
+        "name": "Tiếp Sức",
+        "description": "Hồi ngay 200 tài nguyên hiện tại của bạn. (tài năng Druid)"
+      },
+      "frenzied_regeneration": {
+        "name": "Tái Sinh Cuồng Loạn",
+        "description": "Hồi máu trong 10 giây. Chỉ trong Dạng Gấu. (tài năng Druid)"
+      },
+      "berserk": {
+        "name": "Cuồng Bạo",
+        "description": "Tăng sức tấn công trong 15 giây. (tài năng Druid)"
+      },
+      "tranquility": {
+        "name": "An Nhiên",
+        "description": "Dẫn năng lượng hồi phục, chữa lành đồng minh gần đó mỗi giây. (tài năng Druid)"
+      },
+      "holy_shock": {
+        "name": "Sốc Thánh",
+        "description": "Gây sốc một mục tiêu đồng minh bằng năng lượng Thánh, hồi cho họ {damage}. (dấu ấn Thánh)"
+      },
+      "holy_shield": {
+        "name": "Khiên Thánh",
+        "description": "Bảo vệ bạn bằng sức mạnh Thánh trong 10 giây, tăng giáp thêm 90 và đánh kẻ tấn công cận chiến gây 12 sát thương Thánh. (dấu ấn Bảo Hộ)"
+      },
+      "repentance": {
+        "name": "Sám Hối",
+        "description": "Đưa kẻ địch vào trạng thái thiền định tối đa 6 giây. Bất kỳ sát thương nào cũng phá hiệu ứng. (dấu ấn Trừng Phạt)"
+      },
+      "bestial_wrath": {
+        "name": "Cơn Thịnh Nộ Dã Thú",
+        "description": "Đưa bạn vào cơn giận dã thú, tăng sức mạnh tấn công thêm 55 trong 15 giây. (dấu ấn Thuần Thú)"
+      },
+      "trueshot_aura": {
+        "name": "Hào Quang Bắn Chuẩn",
+        "description": "Truyền cảm hứng cho đồng minh gần đó, tăng sức mạnh tấn công thêm 35 trong 5 phút. (dấu ấn Thiện Xạ)"
+      },
+      "wyvern_sting": {
+        "name": "Cú Chích Rồng Bay",
+        "description": "Chích kẻ địch từ xa, làm chúng bất động tối đa 4 giây. Bất kỳ sát thương nào cũng phá hiệu ứng. (dấu ấn Sinh Tồn)"
+      },
+      "arcane_power": {
+        "name": "Sức Mạnh Bí Thuật",
+        "description": "Tăng sát thương phép 20% và tốc độ phép 10% trong 10 giây. (kỹ năng đặc trưng Arcane)"
+      },
+      "combustion": {
+        "name": "Thiêu Đốt",
+        "description": "Tăng tỉ lệ chí mạng phép 50% trong 15 giây. (kỹ năng đặc trưng Fire)"
+      },
+      "icy_veins": {
+        "name": "Huyết Mạch Băng Giá",
+        "description": "Tăng tốc độ phép 30% và ngăn gián đoạn cùng đẩy lùi thi triển trong 10 giây. (kỹ năng đặc trưng Frost)"
+      },
+      "cone_of_cold": {
+        "name": "Nón Lạnh",
+        "description": "Tấn công kẻ địch gần đó bằng băng, gây {damage} sát thương Frost. (tài năng Mage)"
+      },
+      "cold_blood": {
+        "name": "Máu Lạnh",
+        "description": "Tập trung sát ý để đòn tấn công tiếp theo của bạn là một cú chí mạng. (dấu ấn Ám Sát)"
+      },
+      "blade_flurry": {
+        "name": "Loạn Đao",
+        "description": "Tung ra một loạt lưỡi dao, tăng tốc độ tấn công thêm 20% trong 12 giây. (dấu ấn Chiến Đấu)"
+      },
+      "hemorrhage": {
+        "name": "Xuất Huyết",
+        "description": "Đánh kẻ địch gây sát thương vũ khí cộng {damage} và gây sát thương chảy máu trong 12 giây. Nhận 1 điểm combo. (dấu ấn Tinh Tế)"
+      },
+      "power_infusion": {
+        "name": "Truyền Sức Mạnh",
+        "description": "Truyền sức mạnh cho một mục tiêu đồng minh, tăng sức mạnh phép thêm 28 trong 15 giây. (dấu ấn Kỷ Luật)"
+      },
+      "holy_nova": {
+        "name": "Nova Thánh",
+        "description": "Gây một vụ nổ ánh sáng Thánh, hồi cho đồng minh gần đó {damage} và gây sát thương cho kẻ địch gần đó. (dấu ấn Thánh)"
+      },
+      "shadowform": {
+        "name": "Dạng Bóng Tối",
+        "description": "Nhận dạng bóng tối, cường hóa ma thuật bóng tối cho đến khi bạn đổi lại. Thi triển lần nữa để trở về dạng thường. (dấu ấn Bóng Tối)"
+      },
+      "elemental_mastery": {
+        "name": "Tinh Thông Nguyên Tố",
+        "description": "Kêu gọi tinh thông nguyên tố, khiến phép tiếp theo của bạn thi triển tức thì. (dấu ấn Nguyên Tố)"
+      },
+      "shamanistic_rage": {
+        "name": "Cơn Thịnh Nộ Pháp Sư Linh Hồn",
+        "description": "Giải phóng cơn thịnh nộ pháp sư linh hồn, hồi 160 mana. (dấu ấn Cường Hóa)"
+      },
+      "natures_swiftness": {
+        "name": "Sự Nhanh Nhẹn của Thiên Nhiên",
+        "description": "Kêu gọi thiên nhiên để khiến phép tiếp theo của bạn thi triển tức thì. (dấu ấn Phục Hồi)"
+      },
+      "siphon_life": {
+        "name": "Hút Sự Sống",
+        "description": "Hút sự sống từ kẻ địch, gây {damage} sát thương Bóng Tối trong 30 giây và hồi cho bạn bằng lượng sát thương đã gây. (dấu ấn Đau Khổ)"
+      },
+      "fel_domination": {
+        "name": "Khống Chế Ma Năng",
+        "description": "Khống chế năng lượng ma quỷ, khiến phép tiếp theo của bạn thi triển tức thì. (dấu ấn Quỷ Học)"
+      },
+      "conflagrate": {
+        "name": "Bùng Cháy",
+        "description": "Tiêu thụ Thiêu Đốt của bạn trên kẻ địch để đốt chúng, gây {damage} sát thương Lửa. (dấu ấn Hủy Diệt)"
+      },
+      "moonkin_form": {
+        "name": "Dạng Cú Mặt Trăng",
+        "description": "Nhận dạng cú mặt trăng, cường hóa thi triển phép cho đến khi bạn đổi lại. Thi triển lần nữa để trở về dạng thường. (dấu ấn Cân Bằng)"
+      },
+      "feral_charge": {
+        "name": "Xung Phong Hoang Dã",
+        "description": "Xung phong vào kẻ địch và trói chân chúng trong 1 giây. Tầm 8-25 m. (dấu ấn Hoang Dã)"
+      },
+      "swiftmend": {
+        "name": "Hồi Phục Nhanh",
+        "description": "Tiêu thụ một hiệu ứng hồi máu theo thời gian trên mục tiêu đồng minh để hồi cho họ {damage}. (dấu ấn Phục Hồi)"
       },
       "summon_imp": {
         "name": "Triệu Hồi Tiểu Quỷ",

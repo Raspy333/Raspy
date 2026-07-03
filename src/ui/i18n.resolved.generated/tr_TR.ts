@@ -85,6 +85,9 @@ export const tr_TR: EnTranslations = {
       "title": "Yetenekler",
       "classTab": "Sınıf",
       "specTab": "Uzmanlık",
+      "choicesTab": "Seçimler",
+      "rowUnlockToast": "Yeni yetenek seçimi mevcut!",
+      "rowUnlocks": "{level}. seviyede açılır",
       "available": "Mevcut",
       "spent": "Harcanan",
       "pointSource": "{first}. seviyeden {cap}. seviyeye kadar her seviyede 1 yetenek puanı kazanırsın. Daha fazla puan için seviye atla.",
@@ -143,6 +146,8 @@ export const tr_TR: EnTranslations = {
         "noTree": "Sınıfının henüz bir yetenek ağacı yok.",
         "locked": "Henüz yetenekleri açmadın — {level}. seviyede başlarlar.",
         "noSpec": "uzmanlık yok",
+        "rowsSummary": "Talents: {head}, {picked}/{unlocked} choice rows picked.",
+        "specLocked": " Specializations unlock at level {level}.",
         "summary": "Yetenekler: {head} — {spent}/{total} puan harcandı ({breakdown}).",
         "breakdownClass": "Sınıf {classPts}",
         "breakdownSpec": "Sınıf {classPts}, {spec} {specPts}",
@@ -1596,16 +1601,16 @@ export const tr_TR: EnTranslations = {
     },
     "talentsPage": {
       "heading": "Yetenekler ve uzmanlıklar",
-      "intro": "Yetenekler, bir sınıfı kendinize özgü hale getirme yolunuzdur. İsteğe bağlı, hoşgörülü ve değiştirmesi kolaydır, bu yüzden korkmadan denemeler yapabilirsiniz.",
+      "intro": "Yetenekler bir sınıfı sana ait hale getirmenin yoludur. İsteğe bağlıdır, affedicidir ve kolayca değişir, bu yüzden korkmadan deneyebilirsin.",
       "whatHeading": "Yetenekler ne işe yarar",
-      "whatBody": "Seviye atladıkça, yeteneklerinize ve özelliklerinize küçük, kalıcı geliştirmeler yapmak için yetenek puanları kazanırsınız. Bunlar bir sınıfın hissini şekillendirir; onu daha fazla hasara, daha sağlam savunmaya ya da daha güçlü iyileştirmeye yöneltir.",
+      "whatBody": "Seviye aldıkça az sayıda seçenek içeren yetenek sıraları açılır. Her seçim yeteneklerine, niteliklerine veya araçlarına kalıcı bir geliştirme ekler ve sınıfın savaşta nasıl hissettirdiğini şekillendirir.",
       "howHeading": "Nasıl çalışırlar",
-      "howBody": "Yetenekler 10. seviyede açılır ve seviye tavanına tırmandıkça puan kazanmaya devam edersiniz. Bunları sınıfınızın yetenek panelinde harcarsınız ve birden fazla düzeni kaydederek yapılarınız arasında geçiş yapabilirsiniz.",
-      "shareNote": "Tamamlanmış bir kurgu, paylaşılabilir kısa bir koda kopyalanıp bir arkadaşa verilebilir; o da onu yüklemek için doğrudan kendi yetenek paneline yapıştırır.",
+      "howBody": "Sıralar seviye aldıkça açılır, uzmanlıklar ise 10. seviyede açılır. İmza yeteneği ve ustalığı için bir uzmanlık seç, sonra Seçimler sekmesinde açılmış her sıradan bir seçenek seç.",
+      "shareNote": "Tamamlanmış bir dizilim kısa bir paylaşım kodu olarak kopyalanıp bir arkadaşa verilebilir; o da bunu kendi yetenek paneline yapıştırarak yükler.",
       "resetTitle": "Hiçbir şey kalıcı değildir",
-      "resetNote": "Yeteneklerinizi dövüş dışında olduğunuz her an sıfırlayabilirsiniz, bu yüzden erken bir seçim asla bir tuzak değildir. Bir şeyler deneyin, neyi sevdiğinizi görün ve fikrinizi serbestçe değiştirin.",
+      "resetNote": "Savaşta değilken seçimlerini istediğin zaman sıfırlayabilirsin, bu yüzden erken bir seçim asla tuzak değildir. Dene, neyi sevdiğini gör ve özgürce değiştir.",
       "specsHeading": "Sınıfa göre uzmanlıklar",
-      "specsBody": "Her sınıfın, her biri kendi rolüne ve kendine özgü bir odağına sahip birkaç uzmanlığı vardır. İşte hepsinin genel görünümü. Tam donanımı için bir sınıfı açın."
+      "specsBody": "Her sınıfta birkaç uzmanlık vardır; her birinin kendi rolü ve imza odağı bulunur. Hepsinin genel şekli burada. Tam set için bir sınıf aç."
     },
     "arenaPage": {
       "heading": "Arena ve PvP",
@@ -3163,6 +3168,7 @@ export const tr_TR: EnTranslations = {
       "notEnoughMana": "Yeterli mana yok!",
       "notEnoughResource": "Yeterli {resource} yok!",
       "notEnoughHealth": "Yeterli can yok.",
+      "nothingToConsume": "Tüketilecek bir şey yok.",
       "targetMustDodge": "Önce hedefinin sıyrılması gerekir.",
       "requiresCombo": "O yetenek kombo puanı gerektirir.",
       "requiresForm": "{form} Formunda olmalısın.",
@@ -4337,6 +4343,318 @@ export const tr_TR: EnTranslations = {
       "berserker_rage": {
         "name": "Cinnet Öfkesi",
         "description": "Bir cinnet öfkesine girerek 20 öfke üretir. (Savaşçı yeteneği)"
+      },
+      "heroic_leap": {
+        "name": "Salto heroico",
+        "description": "Salta al área objetivo e inflige {damage} de daño físico a los enemigos cercanos. (Talento de guerrero)"
+      },
+      "pummel": {
+        "name": "Zurrar",
+        "description": "Interrumpe el lanzamiento de hechizos e impide lanzar hechizos de esa escuela durante 4 s. (Talento de guerrero)"
+      },
+      "shield_wall": {
+        "name": "Muro de escudo",
+        "description": "Alza tu muro de escudo y aumenta mucho la armadura durante 10 s. (Talento de guerrero)"
+      },
+      "last_stand": {
+        "name": "Última carga",
+        "description": "Aumenta temporalmente el Aguante durante 15 s, lo que aumenta la salud máxima. (Talento de guerrero)"
+      },
+      "bladestorm": {
+        "name": "Filotormenta",
+        "description": "Te conviertes en una tormenta de acero y golpeas a los enemigos cercanos cada segundo por {damage}. (Talento de guerrero)"
+      },
+      "avatar": {
+        "name": "Avatar",
+        "description": "Te transformas en un coloso y aumentas el poder de ataque durante 20 s. (Talento de guerrero)"
+      },
+      "rallying_cry": {
+        "name": "Grito de convocación",
+        "description": "Sueltas un grito de convocación que aumenta el poder de ataque de los aliados cercanos durante 10 s. (Talento de guerrero)"
+      },
+      "counterspell": {
+        "name": "Contrahechizo",
+        "description": "Contrarresta el lanzamiento enemigo e impide lanzar hechizos de esa escuela durante 6 s. (Talento de mago)"
+      },
+      "ice_lance": {
+        "name": "Lanza de hielo",
+        "description": "Lanza un fragmento de hielo que inflige {damage} de daño de Escarcha. Inflige triple daño a objetivos enraizados."
+      },
+      "presence_of_mind": {
+        "name": "Presencia mental",
+        "description": "Hace que tu siguiente hechizo con tiempo de lanzamiento sea instantáneo. Dura 60 s. (Talento de mago)"
+      },
+      "blink": {
+        "name": "Traslación",
+        "description": "Te teletransporta 15 m hacia delante y rompe raíces. (Talento de mago)"
+      },
+      "ice_block": {
+        "name": "Bloque de hielo",
+        "description": "Te encierra en hielo y absorbe una enorme cantidad de daño durante 8 s. (Talento de mago)"
+      },
+      "deep_freeze": {
+        "name": "Congelación profunda",
+        "description": "Congela profundamente al objetivo, inflige {damage} de daño de Escarcha y lo aturde durante 4 s. (Talento de mago)"
+      },
+      "meteor": {
+        "name": "Meteoro",
+        "description": "Invoca un meteoro en el área objetivo, inflige {damage} de daño de Fuego y quema el suelo. (Talento de mago)"
+      },
+      "evocation": {
+        "name": "Evocación",
+        "description": "Restaura maná rápidamente. (Talento de mago)"
+      },
+      "rebuke": {
+        "name": "Azar",
+        "description": "Büyü kullanımını keser ve o okuldan büyüleri 4 sn. engeller. (Paladin yeteneği)"
+      },
+      "crusader_strike": {
+        "name": "Haçlı Darbesi",
+        "description": "Hedefe silah hasarı artı {damage} Kutsal hasar verir. (Paladin yeteneği)"
+      },
+      "holy_wrath": {
+        "name": "Kutsal Gazap",
+        "description": "Kutsal gücü serbest bırakır ve yakındaki düşmanlara {damage} hasar verir. (Paladin yeteneği)"
+      },
+      "divine_shield": {
+        "name": "İlahi Kalkan",
+        "description": "Seni kutsal güçle korur, 8 sn. boyunca çok büyük miktarda hasar emer. (Paladin yeteneği)"
+      },
+      "avenging_wrath": {
+        "name": "İntikamcı Gazap",
+        "description": "İntikamcı gücü çağırır, saldırı gücünü ve büyü gücünü 20 sn. artırır. (Paladin yeteneği)"
+      },
+      "hammer_of_wrath": {
+        "name": "Gazap Çekici",
+        "description": "Yaralı bir düşmana kutsal çekiç fırlatır ve {damage} Kutsal hasar verir. Yalnızca canı 20% altındayken kullanılabilir. (Paladin yeteneği)"
+      },
+      "counter_shot": {
+        "name": "Karşı Atış",
+        "description": "Büyü kullanımını keser ve o okuldan büyüleri 4 sn. engeller. (Avcı yeteneği)"
+      },
+      "frost_trap": {
+        "name": "Buz Tuzağı",
+        "description": "Hedef alandaki düşmanları 3 sn. yerinde dondurur. (Avcı yeteneği)"
+      },
+      "mend_pet": {
+        "name": "Yoldaşı İyileştir",
+        "description": "Dost bir hedefi 15 sn. boyunca {damage} iyileştirir. (Avcı yeteneği)"
+      },
+      "multi_shot": {
+        "name": "Çoklu Atış",
+        "description": "Birden fazla mermi atar, yakındaki düşmanlara {damage} hasar verir. (Avcı yeteneği)"
+      },
+      "deterrence": {
+        "name": "Caydırma",
+        "description": "Kaçınma şansını 10 sn. boyunca 50% artırır. (Avcı yeteneği)"
+      },
+      "aspect_of_the_wild": {
+        "name": "Vahşi Doğa Sureti",
+        "description": "Yakındaki müttefiklere vahşi güç verir, saldırı gücünü 5 dk. artırır. (Avcı yeteneği)"
+      },
+      "kick": {
+        "name": "Tekme",
+        "description": "Büyü kullanımını keser ve o okuldan büyüleri 4 sn. engeller. (Rogue yeteneği)"
+      },
+      "preparation": {
+        "name": "Hazırlık",
+        "description": "Sprint, Evasion ve Vanish bekleme sürelerini bitirir. (Rogue yeteneği)"
+      },
+      "ghostly_strike": {
+        "name": "Hayalet Darbe",
+        "description": "Düşmana silah hasarı artı {damage} vurur ve kısa süreliğine kaçınmayı artırır. 1 kombo puanı verir. (Rogue yeteneği)"
+      },
+      "cloak_of_shadows": {
+        "name": "Gölgeler Pelerini",
+        "description": "Seni gölgelerle sarar, 5 sn. hasar emer. (Rogue yeteneği)"
+      },
+      "shadowstep": {
+        "name": "Gölge Adımı",
+        "description": "Gölgelerin içinden hedefine doğru adım atarsın. (Rogue yeteneği)"
+      },
+      "silence": {
+        "name": "Sessizlik",
+        "description": "Hedefi 4 sn. susturur. (Rogue yeteneği)"
+      },
+      "psychic_scream": {
+        "name": "Psişik Çığlık",
+        "description": "Yakındaki düşmanları en fazla 4 sn. korkutur. Hasar etkiyi bozabilir. (Rahip yeteneği)"
+      },
+      "inner_focus": {
+        "name": "İç Odak",
+        "description": "Sonraki büyünü ücretsiz yapar. 60 sn. sürer. (Rahip yeteneği)"
+      },
+      "desperate_prayer": {
+        "name": "Çaresiz Dua",
+        "description": "Seni anında {damage} iyileştirir. (Rahip yeteneği)"
+      },
+      "prayer_of_healing": {
+        "name": "Şifa Duası",
+        "description": "Yakındaki müttefikleri {damage} iyileştirir. (Rahip yeteneği)"
+      },
+      "mind_sear": {
+        "name": "Zihin Yakma",
+        "description": "Hedef alanda Gölge enerjisi kanalize eder, yakındaki düşmanlara her saniye {damage} hasar verir. (Rahip yeteneği)"
+      },
+      "earthbind": {
+        "name": "Toprak Bağı",
+        "description": "Yakındaki düşmanları toprağa bağlar ve 2 sn. kökler. (Shaman yeteneği)"
+      },
+      "healing_stream": {
+        "name": "Şifa Akışı",
+        "description": "Dost bir hedefi 12 sn. boyunca yeniler. (Shaman yeteneği)"
+      },
+      "chain_lightning": {
+        "name": "Zincir Şimşek",
+        "description": "Hedef alana şimşekler savurur, yakındaki düşmanlara {damage} hasar verir. (Shaman yeteneği)"
+      },
+      "bloodlust": {
+        "name": "Kana Susama",
+        "description": "Yakındaki müttefikleri çılgınlığa iter, saldırı hızını 15 sn. artırır. (Shaman yeteneği)"
+      },
+      "spell_lock": {
+        "name": "Büyü Kilidi",
+        "description": "Büyü kullanımını keser ve o okuldan büyüleri 5 sn. engeller. (Warlock yeteneği)"
+      },
+      "howl_of_terror": {
+        "name": "Dehşet Uluması",
+        "description": "Yakındaki düşmanları en fazla 3 sn. korkutur. Hasar etkiyi bozabilir. (Warlock yeteneği)"
+      },
+      "curse_of_exhaustion": {
+        "name": "Tükeniş Laneti",
+        "description": "Hedefi lanetler, hareket hızını 12 sn. boyunca 30% azaltır. (Warlock yeteneği)"
+      },
+      "death_coil": {
+        "name": "Ölüm Sarmalı",
+        "description": "Düşmana {damage} Gölge hasarı verir, sonra onu 3 sn. dehşete düşürür. Bu sürüm kullananı iyileştirmez. (Warlock yeteneği)"
+      },
+      "chaos_bolt": {
+        "name": "Kaos Oku",
+        "description": "Kaotik bir ateş oku fırlatır ve {damage} Ateş hasarı verir. (Warlock yeteneği)"
+      },
+      "metamorphosis": {
+        "name": "Metamorfoz",
+        "description": "İblis gücüne bürünür, zırhı ve saldırı gücünü 20 sn. artırır. (Warlock yeteneği)"
+      },
+      "skull_bash": {
+        "name": "Kafatası Darbesi",
+        "description": "Büyü kullanımını keser ve o okuldan büyüleri 4 sn. engeller. (Druid yeteneği)"
+      },
+      "innervate": {
+        "name": "Canlandırma",
+        "description": "Geçerli kaynağından anında 200 yeniler. (Druid yeteneği)"
+      },
+      "frenzied_regeneration": {
+        "name": "Çılgın Yenilenme",
+        "description": "10 sn. boyunca can yeniler. Yalnızca Ayı Formu. (Druid yeteneği)"
+      },
+      "berserk": {
+        "name": "Berserk",
+        "description": "Saldırı gücünü 15 sn. artırır. (Druid yeteneği)"
+      },
+      "tranquility": {
+        "name": "Sükunet",
+        "description": "Yenileyici enerji kanalize eder, yakındaki müttefikleri her saniye iyileştirir. (Druid yeteneği)"
+      },
+      "holy_shock": {
+        "name": "Kutsal Şok",
+        "description": "Dost bir hedefi Kutsal enerjiyle sarsar ve onu {damage} kadar iyileştirir. (Kutsal imza)"
+      },
+      "holy_shield": {
+        "name": "Kutsal Kalkan",
+        "description": "Seni 10 sn boyunca Kutsal güçle korur, zırhı 90 artırır ve yakın dövüş saldırganlarına 12 Kutsal hasar verir. (Koruma imzası)"
+      },
+      "repentance": {
+        "name": "Tövbe",
+        "description": "Düşmanı en fazla 6 sn boyunca meditasyon durumuna sokar. Herhangi bir hasar etkiyi bozar. (İntikam imzası)"
+      },
+      "bestial_wrath": {
+        "name": "Vahşi Gazap",
+        "description": "Seni vahşi bir öfkeye sokar, saldırı gücünü 15 sn boyunca 55 artırır. (Canavar Ustalığı imzası)"
+      },
+      "trueshot_aura": {
+        "name": "Keskin Nişan Aurası",
+        "description": "Yakındaki müttefiklere ilham verir, saldırı gücünü 5 dk boyunca 35 artırır. (Nişancılık imzası)"
+      },
+      "wyvern_sting": {
+        "name": "Viverna Sokması",
+        "description": "Düşmanı uzaktan sokar ve en fazla 4 sn boyunca etkisiz bırakır. Herhangi bir hasar etkiyi bozar. (Hayatta Kalma imzası)"
+      },
+      "arcane_power": {
+        "name": "Gizemli Güç",
+        "description": "Büyü hasarını %20 ve büyü hızını %10 artırır, 10 sn sürer. (Gizem imza yeteneği)"
+      },
+      "combustion": {
+        "name": "Yakma",
+        "description": "Büyü kritik şansını %50 artırır, 15 sn sürer. (Ateş imza yeteneği)"
+      },
+      "icy_veins": {
+        "name": "Buzlu Damarlar",
+        "description": "Büyü hızını %30 artırır ve 10 sn boyunca büyü kesintisini ve geri itmeyi önler. (Buz imza yeteneği)"
+      },
+      "cone_of_cold": {
+        "name": "Soğuk Konisi",
+        "description": "Yakındaki düşmanları buzla vurur ve {damage} Buz hasarı verir. (Büyücü yeteneği)"
+      },
+      "cold_blood": {
+        "name": "Soğukkanlılık",
+        "description": "Öldürme niyetini odaklar, böylece sonraki saldırın kritik vuruş olur. (Suikast imzası)"
+      },
+      "blade_flurry": {
+        "name": "Bıçak Yağmuru",
+        "description": "Bir bıçak yağmuru salar, saldırı hızını 12 sn boyunca 20% artırır. (Çarpışma imzası)"
+      },
+      "hemorrhage": {
+        "name": "Kanama",
+        "description": "Düşmana silah hasarı artı {damage} vurur ve 12 sn boyunca kanama hasarı verir. 1 kombo puanı kazandırır. (İncelik imzası)"
+      },
+      "power_infusion": {
+        "name": "Güç Aşılaması",
+        "description": "Dost bir hedefe güç aşılar, büyü gücünü 15 sn boyunca 28 artırır. (Disiplin imzası)"
+      },
+      "holy_nova": {
+        "name": "Kutsal Nova",
+        "description": "Kutsal ışık patlaması yaratır, yakındaki müttefikleri {damage} kadar iyileştirir ve yakındaki düşmanlara hasar verir. (Kutsal imza)"
+      },
+      "shadowform": {
+        "name": "Gölge Formu",
+        "description": "Gölge formuna girer, geri dönene kadar gölge büyüsünü güçlendirirsin. Normal forma dönmek için tekrar kullan. (Gölge imzası)"
+      },
+      "elemental_mastery": {
+        "name": "Element Ustalığı",
+        "description": "Element ustalığını çağırır, sonraki büyünü anında yapar. (Element imzası)"
+      },
+      "shamanistic_rage": {
+        "name": "Şamanistik Öfke",
+        "description": "Şamanistik öfkeyi serbest bırakır, 160 mana yeniler. (Güçlendirme imzası)"
+      },
+      "natures_swiftness": {
+        "name": "Doğanın Çabukluğu",
+        "description": "Doğayı çağırarak sonraki büyünü anında yapar. (Restorasyon imzası)"
+      },
+      "siphon_life": {
+        "name": "Can Sömürüsü",
+        "description": "Düşmandan can sömürür, 30 sn boyunca {damage} Gölge hasarı verir ve verilen hasar kadar seni iyileştirir. (Istırap imzası)"
+      },
+      "fel_domination": {
+        "name": "İblis Enerjisi Hakimiyeti",
+        "description": "İblis enerjilerine hükmeder, sonraki büyünü anında yapar. (Demonoloji imzası)"
+      },
+      "conflagrate": {
+        "name": "Tutuşturma",
+        "description": "Düşmandaki Yakma etkini tüketerek onu {damage} Ateş hasarıyla tutuşturur. (Yıkım imzası)"
+      },
+      "moonkin_form": {
+        "name": "Aykuşu Formu",
+        "description": "Aykuşu formuna girer, geri dönene kadar büyü yapmayı güçlendirirsin. Normal forma dönmek için tekrar kullan. (Denge imzası)"
+      },
+      "feral_charge": {
+        "name": "Yabani Hücum",
+        "description": "Bir düşmana hücum eder ve onu 1 sn köklersin. 8-25 m menzil. (Yabanilik imzası)"
+      },
+      "swiftmend": {
+        "name": "Hızlı İyileştirme",
+        "description": "Dost bir hedefteki zamanla iyileştirme etkisini tüketerek onu {damage} kadar iyileştirir. (Restorasyon imzası)"
       },
       "summon_imp": {
         "name": "İblisçik Çağırma",
