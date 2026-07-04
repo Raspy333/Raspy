@@ -185,16 +185,16 @@ import {
 } from './pathfind';
 import * as petAi from './pet/pet_ai';
 import * as petCommands from './pet/pet_commands';
+import { type CraftResult, craftItem as craftItemImpl } from './professions/crafting';
 import {
   drainGatheringGrants,
   emptyGatheringProficiency,
-  gatherNodeById,
   gatheringSkillsView,
+  gatherNodeById,
   harvestNode as harvestNodeImpl,
   isNodeHarvestableBy,
   normalizeGatheringProficiency,
 } from './professions/gathering';
-import { type CraftResult, craftItem as craftItemImpl } from './professions/crafting';
 import type { ProfessionRecipeRecord as RecipeDef } from './professions/types';
 import {
   craftSkillsFor,
