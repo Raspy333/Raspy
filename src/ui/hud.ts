@@ -7001,6 +7001,12 @@ export class Hud {
       }
       case 'castStart': {
         const ent = sim.entities.get(ev.entityId);
+        // Chain Heal uses a custom one-shot healing cast clip (cast_chain_heal)
+        // instead of the earthy nature cast loop its school would otherwise pick.
+        if (ent && ev.ability === 'chain_heal') {
+          this.combat('cast_chain_heal', ent.pos.x, ent.pos.y, ent.pos.z, 0.6);
+          return;
+        }
         const key = castKeyForAbility(ev.ability);
         if (ent && key) {
           sfx.loop(`cast:${ev.entityId}`, key, 0.45 * COMBAT_GAIN, ent.pos.x, ent.pos.y, ent.pos.z);
@@ -12415,6 +12421,7 @@ function abilityEffectText(res: ResolvedAbility, scaling?: AbilityScaling): stri
     (eff) =>
       eff.type === 'directDamage' ||
       eff.type === 'heal' ||
+      eff.type === 'chainHeal' ||
       eff.type === 'weaponDamage' ||
       eff.type === 'weaponStrike' ||
       eff.type === 'aoeDamage' ||
@@ -12426,6 +12433,7 @@ function abilityEffectText(res: ResolvedAbility, scaling?: AbilityScaling): stri
     switch (primary.type) {
       case 'directDamage':
       case 'heal':
+      case 'chainHeal':
       case 'aoeDamage':
       case 'aoeRoot':
       case 'drainTick':
