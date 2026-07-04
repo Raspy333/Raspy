@@ -28,12 +28,13 @@ import {
   type WordTier,
 } from './chat_filter_db';
 import {
-  accountForToken,
+  accountAndScopeForToken,
   accountMailTarget,
   findAccount,
   isAdminAccount,
   pool,
   saveToken,
+  scopeAllowsMutation,
   setAccountDeactivated,
   touchLogin,
 } from './db';
@@ -143,9 +144,13 @@ function getBlockedIpsForAccount(
 async function adminAccountId(req: http.IncomingMessage): Promise<number | null> {
   const m = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization ?? '');
   if (!m) return null;
-  const accountId = await accountForToken(m[1]);
-  if (accountId === null) return null;
-  return (await isAdminAccount(accountId)) ? accountId : null;
+  const info = await accountAndScopeForToken(m[1]);
+  if (!info) return null;
+  // The whole admin API is privileged reads + mutations, so a read-scoped token
+  // (an OAuth / companion-app token) must never reach it, even on an admin
+  // account. Require a full-session token, matching scopeAllowsMutation elsewhere.
+  if (!scopeAllowsMutation(info.scope)) return null;
+  return (await isAdminAccount(info.accountId)) ? info.accountId : null;
 }
 
 async function handleLogin(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
