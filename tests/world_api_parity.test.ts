@@ -1,6 +1,6 @@
 // W0c: the IWorld structural-parity gate.
 //
-// `IWorld` (src/world_api.ts, 170 members) is the ONE seam render/ui depend
+// `IWorld` (src/world_api.ts, 171 members) is the ONE seam render/ui depend
 // on. `tsc` already proves both the offline `Sim` and the online `ClientWorld` satisfy
 // it structurally, but the interface is erased at build: there is NO runtime member
 // list, so nothing catches a present-but-throws stub or a kind flip (method vs read).
@@ -71,7 +71,7 @@ interface IWorldMember {
   readonly kind: IWorldMemberKind;
 }
 
-// The 170 members of `interface IWorld`, in interface order (world_api.ts).
+// The 171 members of `interface IWorld`, in interface order (world_api.ts).
 // Partition: 42 `data` + 128 `method` (read-returning + command-void + async).
 // biome-ignore lint/suspicious/noExportsInTest: IWORLD_MEMBERS is the W0c pinned structural-parity contract (the authoritative IWorld member list)
 export const IWORLD_MEMBERS = [
@@ -354,8 +354,8 @@ beforeAll(() => {
 
 describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => {
   it('pins total / data / method counts', () => {
-    expect(IWORLD_MEMBERS.length).toBe(170);
-    expect(DATA_MEMBERS.length).toBe(42);
+    expect(IWORLD_MEMBERS.length).toBe(171);
+    expect(DATA_MEMBERS.length).toBe(43);
     expect(METHOD_MEMBERS.length).toBe(128);
   });
 
@@ -366,7 +366,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
 
   // Sorted-name `toEqual` snapshots: a dropped, renamed, or kind-flipped member reddens
   // these deliberately, forcing a reviewed edit. NOT length-only.
-  it('the full sorted member set is exactly the pinned 170', () => {
+  it('the full sorted member set is exactly the pinned 171', () => {
     expect(IWORLD_MEMBERS.map((m) => m.name).sort()).toEqual([
       'abandonPet',
       'abandonQuest',
@@ -542,7 +542,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     ]);
   });
 
-  it('the sorted data-kind set is exactly the pinned 42', () => {
+  it('the sorted data-kind set is exactly the pinned 43', () => {
     expect(DATA_MEMBERS.map((m) => m.name).sort()).toEqual([
       'accountCosmetics',
       'activeLoadout',
@@ -765,7 +765,7 @@ describe('membership, not equality: world extras do not fail the gate', () => {
 //       a MISSING name (if the array omits a key, Exclude<> is a non-never union and tsc
 //       fails) -- (1)+(2) together make each array EXACTLY its facet key-set;
 //   (3) the 22 arrays are pairwise DISJOINT (a member filed in two facets reddens);
-//   (4) their union, sorted, equals the pinned 170-name IWORLD_MEMBERS set (a member
+//   (4) their union, sorted, equals the pinned 171-name IWORLD_MEMBERS set (a member
 //       dropped from the split reddens).
 // This is the rigorous form, NOT the tautological `keyof IWorld === keyof (A & B & ...)`
 // (IWorld extends them, so that self-equality proves nothing): it asserts against the
@@ -1102,10 +1102,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the 22 fa
     expect(overlaps, `members filed in more than one facet:\n${overlaps.join('\n')}`).toEqual([]);
   });
 
-  it('the union of the 22 facets equals the pinned 170-member IWORLD_MEMBERS set', () => {
+  it('the union of the 22 facets equals the pinned 171-member IWORLD_MEMBERS set', () => {
     const union = Object.values(FACET_MEMBER_ARRAYS).flatMap((arr) => [...arr]);
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(170);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(170);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(171);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(171);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);

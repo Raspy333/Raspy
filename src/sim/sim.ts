@@ -6557,11 +6557,7 @@ export class Sim {
   }
 
   get craftSkills(): Record<string, number> {
-    return this.craftSkillsFor(this.primaryId);  // Read-only gathering-profession proficiency surface for IWorld. Stubbed
-  // directly on IWorld pending issue #1164 (a broader professions facet); see
-  // that issue for the eventual reconciliation.
-  gatheringProficiencyFor(pid: number): Record<string, number> {
-    return { ...(this.players.get(pid)?.gatheringProficiency ?? emptyGatheringProficiency()) };
+    return this.craftSkillsFor(this.primaryId);
   }
 
   // Read-only gathering-profession proficiency surface for IWorld. Stubbed
@@ -6574,8 +6570,6 @@ export class Sim {
   get gatheringProficiency(): Record<string, number> {
     return this.gatheringProficiencyFor(this.primaryId);
   }
-  get gatheringProficiency(): Record<string, number> {
-    return this.gatheringProficiencyFor(this.primaryId);  }
 
   delveShopOffers(delveId: string): DelveShopOffer[] {
     return this.delveShopOffersFor(delveId, this.primaryId);
