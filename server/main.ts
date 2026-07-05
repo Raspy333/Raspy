@@ -33,6 +33,12 @@ import {
 import { handleAdminApi, parsePageParams } from './admin';
 import { currentSitePresenceUsers, recordSitePresenceSample } from './admin_db';
 import { permissionsForRoles } from './admin_permissions';
+import {
+  handleAldrinConfirm,
+  handleAldrinQuote,
+  handleAldrinStatus,
+  handleAldrinStripeWebhook,
+} from './aldrin_club_http';
 import { loadAntibotConfig } from './antibot_config_db';
 import {
   hashPassword,
@@ -1480,6 +1486,26 @@ async function handleApi(req: http.IncomingMessage, res: http.ServerResponse): P
       if (accountId === null) return;
       if (githubRateLimited(req, accountId)) return json(res, 429, { error: 'rate limited' });
       return handleGitHubUnlink(req, res, accountId);
+    }
+    // Aldrin Club subscription. Account-scoped status/quote/confirm; the Stripe
+    // webhook is public but verified by its Stripe-Signature, not a bearer token.
+    if (req.method === 'GET' && url === '/api/aldrin') {
+      const accountId = await bearerActiveAccount(req, res);
+      if (accountId === null) return;
+      return handleAldrinStatus(req, res, accountId);
+    }
+    if (req.method === 'POST' && url === '/api/aldrin/quote') {
+      const accountId = await bearerActiveAccount(req, res);
+      if (accountId === null) return;
+      return handleAldrinQuote(req, res, accountId);
+    }
+    if (req.method === 'POST' && url === '/api/aldrin/confirm') {
+      const accountId = await bearerActiveAccount(req, res);
+      if (accountId === null) return;
+      return handleAldrinConfirm(req, res, accountId);
+    }
+    if (req.method === 'POST' && url === '/api/aldrin/stripe/webhook') {
+      return handleAldrinStripeWebhook(req, res);
     }
     // $WOC balance proxy — keeps the Solana RPC endpoint (and any key in it)
     // server-side so it never ships in the client bundle. Public (on-chain
