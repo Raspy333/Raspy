@@ -1,6 +1,6 @@
 // W0c: the IWorld structural-parity gate.
 //
-// `IWorld` (src/world_api.ts, 170 members) is the ONE seam render/ui depend
+// `IWorld` (src/world_api.ts, 173 members) is the ONE seam render/ui depend
 // on. `tsc` already proves both the offline `Sim` and the online `ClientWorld` satisfy
 // it structurally, but the interface is erased at build: there is NO runtime member
 // list, so nothing catches a present-but-throws stub or a kind flip (method vs read).
@@ -9,7 +9,7 @@
 // IWORLD_MEMBERS below is the hand-maintained member list, the W0c analog of the
 // append-only CALLBACK_KEYS in tests/sim_context.test.ts. It is APPEND-ONLY WITH THE
 // INTERFACE: whenever a future slice adds (or removes/renames) a member on `IWorld`,
-// it lands the matching edit here in the SAME commit. The count pins (170 / 42 / 128)
+// it lands the matching edit here in the SAME commit. The count pins (173 / 44 / 129)
 // plus the sorted-name `toEqual` snapshots (modeled on the anti-loosening exclude-set
 // pin in tests/parity/harness.test.ts:131-162) are what force that: a dropped or
 // renamed member reddens deliberately, never silently.
@@ -37,10 +37,6 @@ import { OVERHEAD_EMOTE_IDS, type PlayerClass } from '../src/sim/types';
 // The 22 facet interfaces the W1 split produced (src/world_api/<facet>.ts). Imported
 // type-only to pin each facet's runtime member array to its interface key-set below.
 import type { IWorldChat } from '../src/world_api/chat';
-// The overhead-emote runtime surface the chat facet derives locally (see the
-// exhaustiveness guard at the bottom of this file): the seam imports sim/ for TYPES
-// only, so world_api/chat.ts rebuilds its id set from OVERHEAD_EMOTES instead of
-// value-importing OVERHEAD_EMOTE_IDS. This guard pins the two lists in lockstep.
 import { isOverheadEmoteId, OVERHEAD_EMOTES } from '../src/world_api/chat';
 import type { IWorldCombat } from '../src/world_api/combat';
 import type { IWorldCosmetics } from '../src/world_api/cosmetics';
@@ -71,8 +67,8 @@ interface IWorldMember {
   readonly kind: IWorldMemberKind;
 }
 
-// The 170 members of `interface IWorld`, in interface order (world_api.ts).
-// Partition: 42 `data` + 128 `method` (read-returning + command-void + async).
+// The 173 members of `interface IWorld`, in interface order (world_api.ts).
+// Partition: 44 `data` + 129 `method` (read-returning + command-void + async).
 // biome-ignore lint/suspicious/noExportsInTest: IWORLD_MEMBERS is the W0c pinned structural-parity contract (the authoritative IWorld member list)
 export const IWORLD_MEMBERS = [
   // --- core world / player roster + economy reads (data) ---
@@ -110,9 +106,9 @@ export const IWORLD_MEMBERS = [
   { name: 'startAutoAttack', kind: 'method' },
   { name: 'stopAutoAttack', kind: 'method' },
   { name: 'interact', kind: 'method' },
+  { name: 'harvestCorpse', kind: 'method' },
   { name: 'lootCorpse', kind: 'method' },
   { name: 'autoLoot', kind: 'method' },
-  { name: 'harvestCorpse', kind: 'method' },
   { name: 'submitLootRoll', kind: 'method' },
   { name: 'activeLootRolls', kind: 'method' }, // read-returning (2/6)
   { name: 'pickUpObject', kind: 'method' },
@@ -236,6 +232,9 @@ export const IWORLD_MEMBERS = [
   { name: 'professionsState', kind: 'data' },
   { name: 'nodeHarvestableByMe', kind: 'method' }, // read-returning
   { name: 'harvestNode', kind: 'method' },
+  { name: 'recipeList', kind: 'data' },
+  { name: 'lastCraftResult', kind: 'data' },
+  { name: 'craftItem', kind: 'method' },
   { name: 'raidLockouts', kind: 'method' }, // read-returning (5/6)
   { name: 'leaderboard', kind: 'method' }, // async
   { name: 'guildLeaderboard', kind: 'method' }, // async
@@ -299,7 +298,7 @@ function withDomStubs<T>(fn: () => T): T {
 }
 
 // A real ClientWorld whose FIELD INITIALIZERS have run (a raw
-// `Object.create(ClientWorld.prototype)` bareClient would be missing all 37 data
+// `Object.create(ClientWorld.prototype)` bareClient would be missing all 36 data
 // props). Pass a non-empty `base` so the ctor builds a `ws://localhost/ws` URL instead
 // of touching `location`; `.close()` clears the stubbed input timer.
 function makeClientWorld(): ClientWorld {
@@ -355,9 +354,9 @@ beforeAll(() => {
 
 describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => {
   it('pins total / data / method counts', () => {
-    expect(IWORLD_MEMBERS.length).toBe(170);
-    expect(DATA_MEMBERS.length).toBe(42);
-    expect(METHOD_MEMBERS.length).toBe(128);
+    expect(IWORLD_MEMBERS.length).toBe(173);
+    expect(DATA_MEMBERS.length).toBe(44);
+    expect(METHOD_MEMBERS.length).toBe(129);
   });
 
   it('has no duplicate member names', () => {
@@ -367,7 +366,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
 
   // Sorted-name `toEqual` snapshots: a dropped, renamed, or kind-flipped member reddens
   // these deliberately, forcing a reviewed edit. NOT length-only.
-  it('the full sorted member set is exactly the pinned 170', () => {
+  it('the full sorted member set is exactly the pinned 173', () => {
     expect(IWORLD_MEMBERS.map((m) => m.name).sort()).toEqual([
       'abandonPet',
       'abandonQuest',
@@ -405,6 +404,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'convertPartyToRaid',
       'convertRaidToParty',
       'copper',
+      'craftItem',
       'craftSkills',
       'deleteLoadout',
       'delveBuyShopItem',
@@ -449,6 +449,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'interact',
       'inventory',
       'known',
+      'lastCraftResult',
       'leaderboard',
       'leaveDelve',
       'leaveDungeon',
@@ -496,6 +497,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'questsDone',
       'raidLockouts',
       'realm',
+      'recipeList',
       'releaseSpirit',
       'renamePet',
       'reportTelemetry',
@@ -562,6 +564,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'equipment',
       'inventory',
       'known',
+      'lastCraftResult',
       'lifetimeXp',
       'loadouts',
       'lockpickState',
@@ -577,6 +580,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'questLog',
       'questsDone',
       'realm',
+      'recipeList',
       'restedXp',
       'socialInfo',
       'talentRole',
@@ -589,7 +593,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
     ]);
   });
 
-  it('the sorted method-kind set is exactly the pinned 128', () => {
+  it('the sorted method-kind set is exactly the pinned 129', () => {
     expect(METHOD_MEMBERS.map((m) => m.name).sort()).toEqual([
       'abandonPet',
       'abandonQuest',
@@ -618,6 +622,7 @@ describe('IWORLD_MEMBERS is the pinned IWorld contract (anti-loosening)', () => 
       'companionUpgrade',
       'convertPartyToRaid',
       'convertRaidToParty',
+      'craftItem',
       'deleteLoadout',
       'delveBuyShopItem',
       'delveInteract',
@@ -764,7 +769,7 @@ describe('membership, not equality: world extras do not fail the gate', () => {
 //       a MISSING name (if the array omits a key, Exclude<> is a non-never union and tsc
 //       fails) -- (1)+(2) together make each array EXACTLY its facet key-set;
 //   (3) the 22 arrays are pairwise DISJOINT (a member filed in two facets reddens);
-//   (4) their union, sorted, equals the pinned 170-name IWORLD_MEMBERS set (a member
+//   (4) their union, sorted, equals the pinned 173-name IWORLD_MEMBERS set (a member
 //       dropped from the split reddens).
 // This is the rigorous form, NOT the tautological `keyof IWorld === keyof (A & B & ...)`
 // (IWorld extends them, so that self-equality proves nothing): it asserts against the
@@ -813,9 +818,9 @@ type _ExhaustTargeting = AssertNever<
 
 const FACET_INTERACTION = [
   'interact',
+  'harvestCorpse',
   'lootCorpse',
   'autoLoot',
-  'harvestCorpse',
   'pickUpObject',
 ] as const satisfies readonly (keyof IWorldInteraction)[];
 type _ExhaustInteraction = AssertNever<
@@ -1043,12 +1048,15 @@ const FACET_PROFESSIONS = [
   'professionsState',
   'nodeHarvestableByMe',
   'harvestNode',
+  'recipeList',
+  'lastCraftResult',
+  'craftItem',
 ] as const satisfies readonly (keyof IWorldProfessions)[];
 type _ExhaustProfessions = AssertNever<
   Exclude<keyof IWorldProfessions, (typeof FACET_PROFESSIONS)[number]>
 >;
 
-// The 21-facet partition, keyed by facet for legible failure messages.
+// The 22-facet partition, keyed by facet for legible failure messages.
 const FACET_MEMBER_ARRAYS: Readonly<Record<string, readonly string[]>> = {
   entityRoster: FACET_ENTITY_ROSTER,
   combat: FACET_COMBAT,
@@ -1102,10 +1110,10 @@ describe('W1: aggregate IWorld member set equals the disjoint union of the 22 fa
     expect(overlaps, `members filed in more than one facet:\n${overlaps.join('\n')}`).toEqual([]);
   });
 
-  it('the union of the 22 facets equals the pinned 170-member IWORLD_MEMBERS set', () => {
+  it('the union of the 22 facets equals the pinned 173-member IWORLD_MEMBERS set', () => {
     const union = Object.values(FACET_MEMBER_ARRAYS).flatMap((arr) => [...arr]);
-    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(170);
-    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(170);
+    expect(union.length, 'union size before dedup (catches a duplicated member)').toBe(173);
+    expect(new Set(union).size, 'union size after dedup (catches a duplicated member)').toBe(173);
     const sortedUnion = [...union].sort();
     const pinned = IWORLD_MEMBERS.map((m) => m.name).sort();
     expect(sortedUnion).toEqual(pinned);
