@@ -908,6 +908,9 @@ export interface CharacterState {
   // that still carry it just ignore it (a player locked at deploy may loot once more, a
   // one-time, player-friendly transition), and their lockouts persist via raidLockouts
   // from then on.
+  // World-boss daily loot record. Optional so saves from before world bosses load
+  // cleanly (addPlayer falls back to an empty record).
+  worldBossDaily?: { date: string; looted: string[] };
   // Flat per-craft skill tracking (#1126; JSONB, additive back-compat: absent or
   // partial on older saves loads the missing crafts as 0, see normalizeCraftSkills).
   craftSkills?: Record<string, number>;
