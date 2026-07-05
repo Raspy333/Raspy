@@ -736,6 +736,32 @@ export const en_XA: EnTranslations = {
       "summaryMaster": "[Ļóóţ Šéţţíñĝš: Ɱášţéŕ Ļóóţ, Ɱášţéŕ Ļóóţéŕ {name}, ţĥŕéšĥóļð {threshold}.]",
       "summaryGroup": "[Ļóóţ Šéţţíñĝš: Ĝŕóúþ Ļóóţ.]"
     },
+    "corpseHarvest": {
+      "title": "[Ĥáŕʋéšţ]",
+      "harvestButton": "[Ĥáŕʋéšţ]",
+      "concentrateHint": "[Ƒéŵéŕ çĥóšéñ çóɱþóñéñţš ýíéļð á ĥíĝĥéŕ ţíéŕ éáçĥ.]",
+      "alreadyHarvested": "[Ţĥíš çóŕþšé ĥáš áļŕéáðý ƀééñ ĥáŕʋéšţéð.]",
+      "componentAria": "[Ĥáŕʋéšţ {component}]",
+      "components": {
+        "hide": "[Ĥíðé]",
+        "fang": "[Ƒáñĝ]",
+        "silk": "[Šíļķ]",
+        "venomSac": "[Ʋéñóɱ Šáç]",
+        "gills": "[Ĝíļļš]",
+        "claw": "[Çļáŵ]",
+        "horn": "[Ĥóŕñ]",
+        "tusk": "[Ţúšķ]"
+      }
+    },
+    "townFocus": {
+      "title": "[Ţóŵñ Ƒóçúš]",
+      "hint": "[Ƒóçúš þóíñţš áðð á ƀóñúš óñ ţóþ óƒ éʋéŕý çóɱþóñéñţ'š ƀášéļíñé ýíéļð. Úñƒóçúšéð çóɱþóñéñţš šţáý áţ ƀášéļíñé.]",
+      "budgetLabel": "[Þóíñţš ŕéɱáíñíñĝ: {remaining} / {budget}]",
+      "saveButton": "[Šáʋé Ƒóçúš]",
+      "notInTownHint": "[Ýóú ɱúšţ ƀé íñ ţóŵñ ţó šéţ ýóúŕ ƒóçúš.]",
+      "increaseAria": "[Íñçŕéášé ƒóçúš óñ {component}]",
+      "decreaseAria": "[Ðéçŕéášé ƒóçúš óñ {component}]"
+    },
     "party": {
       "promoteLeader": "[Þŕóɱóţé ţó Ļéáðéŕ]",
       "inviteUsage": "[Íñʋíţé ŵĥóɱ? Úšáĝé: /íñʋíţé <ñáɱé>.]"

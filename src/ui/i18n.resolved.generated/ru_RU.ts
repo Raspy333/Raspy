@@ -736,6 +736,32 @@ export const ru_RU: EnTranslations = {
       "summaryMaster": "Настройки добычи: мастер добычи, мастер добычи {name}, порог качества {threshold}.",
       "summaryGroup": "Настройки добычи: групповая добыча."
     },
+    "corpseHarvest": {
+      "title": "Сбор",
+      "harvestButton": "Собрать",
+      "concentrateHint": "Чем меньше выбрано компонентов, тем выше их качество.",
+      "alreadyHarvested": "Этот труп уже был собран.",
+      "componentAria": "Собрать {component}",
+      "components": {
+        "hide": "Шкура",
+        "fang": "Клык",
+        "silk": "Шелк",
+        "venomSac": "Мешок с ядом",
+        "gills": "Жабры",
+        "claw": "Коготь",
+        "horn": "Рог",
+        "tusk": "Бивень"
+      }
+    },
+    "townFocus": {
+      "title": "Фокус города",
+      "hint": "Очки фокуса добавляют бонус поверх базового выхода каждого компонента. Компоненты без фокуса остаются на базовом уровне.",
+      "budgetLabel": "Осталось очков: {remaining} / {budget}",
+      "saveButton": "Сохранить фокус",
+      "notInTownHint": "Чтобы задать фокус, нужно находиться в городе.",
+      "increaseAria": "Увеличить фокус на {component}",
+      "decreaseAria": "Уменьшить фокус на {component}"
+    },
     "party": {
       "promoteLeader": "Назначить лидером",
       "inviteUsage": "Кого пригласить? Использование: /invite <имя>."

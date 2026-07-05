@@ -30,7 +30,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 404,
-      "state": "a197e0be",
+      "state": "b35af6b4",
       "events": "ca1afc51",
       "rng": {
         "draws": 3,
@@ -74,6 +74,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -116,6 +117,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -154,6 +156,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         }
       ],
@@ -388,7 +391,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 404,
-      "state": "ac47b543",
+      "state": "3cb41335",
       "events": "00031d53",
       "rng": {
         "draws": 6,
@@ -432,6 +435,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -474,6 +478,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -512,6 +517,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         }
       ],
@@ -746,7 +752,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 404,
-      "state": "7bf92f8f",
+      "state": "d3563153",
       "events": "00031d53",
       "rng": {
         "draws": 9,
@@ -790,6 +796,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -832,6 +839,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -870,6 +878,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         }
       ],
@@ -1104,7 +1113,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 404,
-      "state": "7c00d20c",
+      "state": "e810458a",
       "events": "00031d53",
       "rng": {
         "draws": 12,
@@ -1148,6 +1157,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -1190,6 +1200,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -1228,6 +1239,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         }
       ],
@@ -1462,7 +1474,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 404,
-      "state": "d76ad8b6",
+      "state": "e2edccb4",
       "events": "6c23c6b5",
       "rng": {
         "draws": 15,
@@ -1473,7 +1485,7 @@
       "tick": 10,
       "time": 0.5,
       "nextId": 404,
-      "state": "7150e255",
+      "state": "1bcff1c9",
       "events": "741638a5",
       "rng": {
         "draws": 15,
@@ -1484,7 +1496,7 @@
       "tick": 10,
       "time": 0.5,
       "nextId": 404,
-      "state": "7150e255",
+      "state": "1bcff1c9",
       "events": "741638a5",
       "rng": {
         "draws": 15,
@@ -1529,6 +1541,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -1571,6 +1584,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         },
         {
@@ -1609,6 +1623,7 @@
             "choices": {},
             "ranks": {}
           },
+          "townFocus": {},
           "worldBossDaily": {}
         }
       ],
