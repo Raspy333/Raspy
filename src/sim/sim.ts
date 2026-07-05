@@ -187,8 +187,8 @@ import * as petCommands from './pet/pet_commands';
 import {
   drainGatheringGrants,
   emptyGatheringProficiency,
-  gatheringSkillsView,
   gatherNodeById,
+  gatheringSkillsView,
   harvestNode as harvestNodeImpl,
   isNodeHarvestableBy,
   normalizeGatheringProficiency,
