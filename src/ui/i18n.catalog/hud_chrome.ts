@@ -1150,6 +1150,20 @@ export const hudChromeStrings = {
       help: { label: 'Need Help', hint: 'Ask the community for help' },
     },
   },
+  // Crafting window (#1127): the minimal common-tier crafting action, one row
+  // per known recipe, a Craft button enabled only when every reagent is held.
+  crafting: {
+    title: 'Crafting',
+    close: 'Close crafting',
+    craft: 'Craft',
+    reagentsNeeded: 'Requires:',
+    reagentLine: '{name} x{have}/{required}',
+    empty: 'No recipes known yet.',
+    resultAria: 'Craft {name}',
+    craftedToast: 'Crafted: {name}',
+    insufficientMaterials: 'You do not have the materials for that.',
+    unknownRecipe: 'That recipe does not exist.',
+  },
   // Developer badge: a cosmetic honor for contributors by landed-commit count
   // (the ladder lives in src/sim/dev_tier.ts; the data is sourced from a verified
   // GitHub-OAuth link plus the repo's contributor stats). Shown on the player
@@ -1314,5 +1328,24 @@ export const hudChromeStrings = {
     mining: 'Mining',
     logging: 'Logging',
     herbalism: 'Herbalism',
+  },
+  // Archetype title (#1130): the named title granted by a character's currently
+  // active craft archetype (see src/sim/professions/archetype.ts). `none` is shown
+  // before the zone-1 acceptance quest has ever been completed (no "Jack of All
+  // Trades" fallback, just untitled). The ten per-craft names are keyed by the
+  // same craft id as CRAFT_RING (src/sim/content/professions.ts); keep both in sync.
+  archetypeTitle: {
+    label: 'Title',
+    none: 'None',
+    armorcrafting: 'Armorer',
+    weaponcrafting: 'Weaponsmith',
+    jewelcrafting: 'Jeweler',
+    alchemy: 'Alchemist',
+    engineering: 'Tinkerer',
+    cooking: 'Chef',
+    inscription: 'Scribe',
+    enchanting: 'Enchanter',
+    tailoring: 'Tailor',
+    leatherworking: 'Leathercrafter',
   },
 };

@@ -3042,6 +3042,17 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'entities.quests.q_mogger.completion':
     'Моггер наконец мертв. Поля Истврука стали безопаснее, а вы покидаете долину с еще одной историей, достойной пересказа.',
   'entities.quests.q_mogger.objectives.0.label': 'Моггер убит',
+  'entities.quests.q_archetype_acceptance.title': 'Ремесло по душе',
+  'entities.quests.q_archetype_acceptance.text':
+    'Рано или поздно каждый ремесленник Иствуда выбирает одно ремесло своим призванием. Докажи себя одним делом, {playerName}, и объяви свой путь.',
+  'entities.quests.q_archetype_acceptance.completion': 'Твой путь избран; иди по нему с честью.',
+  'entities.quests.q_archetype_acceptance.objectives.0.label': 'Лесной волк убит',
+  'entities.quests.q_prof_make_amends.title': 'Искупление',
+  'entities.quests.q_prof_make_amends.text':
+    'Чтобы оставить одно ремесло ради другого, ремесленник должен сперва искупить путь, которым не пошёл, {playerName}.',
+  'entities.quests.q_prof_make_amends.completion':
+    'Искупление свершилось; перед тобой открыт новый путь.',
+  'entities.quests.q_prof_make_amends.objectives.0.label': 'Лесной волк убит',
   'entities.quests.q_drowned_choir.title': 'Утонувший хор',
   'entities.quests.q_drowned_choir.text':
     'Бродяги действуют не одни. Среди них ходят Утонувшие служители — культ, что затонул вместе с храмом, всё ещё в истлевших облачениях, всё ещё поющий молитву с прибрежных скал. Заставь умолкнуть восьмерых из них и принеси мне шесть подношений, что они несут. Хочу знать, что они задумали поднести своей богине.',
@@ -5925,4 +5936,25 @@ export const ru_RU: Partial<Record<TranslationKey, string>> = {
   'hudChrome.gathering.mining': 'Горное дело',
   'hudChrome.gathering.logging': 'Лесозаготовка',
   'hudChrome.gathering.herbalism': 'Травничество',
+  'hudChrome.crafting.title': 'Крафт',
+  'hudChrome.crafting.close': 'Закрыть крафт',
+  'hudChrome.crafting.craft': 'Создать',
+  'hudChrome.crafting.reagentsNeeded': 'Требуется:',
+  'hudChrome.crafting.empty': 'Известных рецептов пока нет.',
+  'hudChrome.crafting.resultAria': 'Создать {name}',
+  'hudChrome.crafting.craftedToast': 'Создано: {name}',
+  'hudChrome.crafting.insufficientMaterials': 'У вас недостаточно материалов.',
+  'hudChrome.crafting.unknownRecipe': 'Такого рецепта не существует.',
+  'hudChrome.archetypeTitle.label': 'Титул',
+  'hudChrome.archetypeTitle.none': 'Нет',
+  'hudChrome.archetypeTitle.armorcrafting': 'Бронник',
+  'hudChrome.archetypeTitle.weaponcrafting': 'Оружейник',
+  'hudChrome.archetypeTitle.jewelcrafting': 'Ювелир',
+  'hudChrome.archetypeTitle.alchemy': 'Алхимик',
+  'hudChrome.archetypeTitle.engineering': 'Механик',
+  'hudChrome.archetypeTitle.cooking': 'Повар',
+  'hudChrome.archetypeTitle.inscription': 'Писарь',
+  'hudChrome.archetypeTitle.enchanting': 'Зачарователь',
+  'hudChrome.archetypeTitle.tailoring': 'Портной',
+  'hudChrome.archetypeTitle.leatherworking': 'Кожевник',
 };
