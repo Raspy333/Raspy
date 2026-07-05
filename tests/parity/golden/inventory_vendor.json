@@ -35,7 +35,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "239d8b47",
+      "state": "2867a09c",
       "events": "741638a5",
       "rng": {
         "draws": 0,
@@ -45,6 +45,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -137,7 +138,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "d978822d",
+      "state": "11acfaf6",
       "events": "531aebc5",
       "rng": {
         "draws": 0,
@@ -147,6 +148,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -247,7 +249,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "f60ac7e3",
+      "state": "42876322",
       "events": "a6017c57",
       "rng": {
         "draws": 0,
@@ -257,6 +259,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -362,7 +365,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "a880ab77",
+      "state": "0eb6e9fa",
       "events": "6eca1d53",
       "rng": {
         "draws": 0,
@@ -372,6 +375,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -477,7 +481,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "766b4d47",
+      "state": "3ef417e8",
       "events": "695c81aa",
       "rng": {
         "draws": 0,
@@ -487,6 +491,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -595,7 +600,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "c97f7289",
+      "state": "cf12d3fa",
       "events": "1df0a44d",
       "rng": {
         "draws": 0,
@@ -605,6 +610,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -726,7 +732,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "212cab1c",
+      "state": "80737165",
       "events": "fdae55a8",
       "rng": {
         "draws": 0,
@@ -736,6 +742,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -853,7 +860,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "3b9806a7",
+      "state": "5f0aa948",
       "events": "4b948de8",
       "rng": {
         "draws": 0,
@@ -863,6 +870,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -992,7 +1000,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "c82a7ecb",
+      "state": "15ae423a",
       "events": "3efe81a4",
       "rng": {
         "draws": 0,
@@ -1002,6 +1010,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -1135,7 +1144,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "abcebfba",
+      "state": "e203e405",
       "events": "fc57ebc8",
       "rng": {
         "draws": 0,
@@ -1145,6 +1154,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -1284,7 +1294,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "318ddd6b",
+      "state": "d0aadb56",
       "events": "7c2d5847",
       "rng": {
         "draws": 0,
@@ -1294,6 +1304,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -1433,7 +1444,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "c2079067",
+      "state": "5e212568",
       "events": "daa824d5",
       "rng": {
         "draws": 0,
@@ -1443,6 +1454,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [
@@ -1586,7 +1598,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "c2079067",
+      "state": "5e212568",
       "events": "741638a5",
       "rng": {
         "draws": 0,
@@ -1596,6 +1608,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "bags": [

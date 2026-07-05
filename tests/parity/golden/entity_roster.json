@@ -16,7 +16,7 @@
       "tick": 0,
       "time": 0,
       "nextId": 401,
-      "state": "97047752",
+      "state": "839f341b",
       "events": "741638a5",
       "rng": {
         "draws": 0,
@@ -26,6 +26,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "autoEquip": true,
@@ -118,7 +119,7 @@
       "tick": 2,
       "time": 0.1,
       "nextId": 403,
-      "state": "e44e06d0",
+      "state": "1d36a14b",
       "events": "7c091790",
       "rng": {
         "draws": 4,
@@ -129,7 +130,7 @@
       "tick": 4,
       "time": 0.2,
       "nextId": 403,
-      "state": "9a10bc2a",
+      "state": "d35f7c79",
       "events": "741638a5",
       "rng": {
         "draws": 4,
@@ -140,7 +141,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 403,
-      "state": "6a4169be",
+      "state": "b802f03d",
       "events": "741638a5",
       "rng": {
         "draws": 4,
@@ -150,6 +151,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "autoEquip": true,
@@ -243,7 +245,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 403,
-      "state": "61f499ab",
+      "state": "8b50d306",
       "events": "741638a5",
       "rng": {
         "draws": 4,
@@ -253,6 +255,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "autoEquip": true,
@@ -353,7 +356,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 403,
-      "state": "20503f47",
+      "state": "4e0ef4e2",
       "events": "f9ac9126",
       "rng": {
         "draws": 4,
@@ -363,6 +366,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "autoEquip": true,
@@ -468,7 +472,7 @@
       "tick": 6,
       "time": 0.3,
       "nextId": 403,
-      "state": "2df4d4aa",
+      "state": "d31cb1f9",
       "events": "741638a5",
       "rng": {
         "draws": 4,
@@ -479,7 +483,7 @@
       "tick": 7,
       "time": 0.35,
       "nextId": 403,
-      "state": "e7377282",
+      "state": "abc207c1",
       "events": "741638a5",
       "rng": {
         "draws": 4,
@@ -489,6 +493,7 @@
       "players": [
         {
           "activeLoadout": -1,
+          "archetype": {},
           "arena2v2Rating": 1500,
           "arenaRating": 1500,
           "autoEquip": true,
