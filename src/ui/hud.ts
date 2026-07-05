@@ -342,6 +342,7 @@ import {
 } from './wallet_balance';
 import { makeWindowFocus } from './window_focus';
 import { installWindowResize, markResizableWindow } from './window_resize';
+import { isWindowOpen } from './window_toggle';
 import { formatXp, xpBarView } from './xp_bar';
 import { XpBarPainter } from './xp_bar_painter';
 
@@ -1199,7 +1200,7 @@ export class Hud {
     // re-render the bag footer (and re-composite an open player card) when the
     // connected wallet's $WOC balance changes
     onWalletUiChange(() => {
-      if ($('#bags').style.display !== 'none') this.renderBags();
+      if (isWindowOpen($('#bags').style.display)) this.renderBags();
       this.recomposeOpenCard?.();
     });
     $('#pf-name').textContent = sim.player.name;
@@ -3921,7 +3922,7 @@ export class Hud {
     this.targetFrameMover?.relocalize();
     this.playerFrameMover?.relocalize();
     if (this.questlogWindow.isOpen) this.questlogWindow.render();
-    if ($('#bags').style.display !== 'none') this.renderBags();
+    if (isWindowOpen($('#bags').style.display)) this.renderBags();
     if (this.openVendorNpcId !== null && $('#vendor-window').style.display === 'block')
       this.renderVendor();
     if (this.marketWindow.isOpen) this.marketWindow.render();
@@ -6718,7 +6719,7 @@ export class Hud {
 
   toggleMap(): void {
     const el = $('#map-window');
-    if (el.style.display === 'block') {
+    if (isWindowOpen(el.style.display)) {
       el.style.display = 'none';
       return;
     }
@@ -9660,7 +9661,7 @@ export class Hud {
 
   toggleBags(): void {
     const el = $('#bags');
-    if (el.style.display !== 'none') {
+    if (isWindowOpen(el.style.display)) {
       // Close through the painter so focus returns to the opener (WCAG 2.4.3); close()
       // owns the hide + tooltip + pet-feed teardown, so keep only the audio cue here.
       audio.bagClose();
