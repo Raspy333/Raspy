@@ -10,7 +10,7 @@
 // Idempotent: existing files are skipped unless --force. Offline-only; the key is
 // read from the environment / local .env and never committed.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { SFX } from './sfx/sfx_prompts.mjs';
 
@@ -23,12 +23,12 @@ const manifestPath = path.join(root, 'src/game/sfx_manifest.generated.ts');
 
 const force = process.argv.includes('--force');
 
-try { process.loadEnvFile(); } catch { /* no .env — rely on the ambient env */ }
-const KEY = process.env.ELEVENLABS_API_KEY;
-if (!KEY) {
-  console.error('ELEVENLABS_API_KEY is not set (env or .env). Aborting.');
-  process.exit(1);
+try {
+  process.loadEnvFile();
+} catch {
+  /* no .env — rely on the ambient env */
 }
+const KEY = process.env.ELEVENLABS_API_KEY;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -65,9 +65,24 @@ let skipped = 0;
 let seconds = 0;
 const failed = [];
 
+// Only the generation step needs the API key; the manifest rebuild runs from
+// whatever .mp3 files are already on disk and works without a key.
+const needsKey = SFX.some((e) => !e.custom && (!existsSync(path.join(sfxDir, `${e.key}.mp3`)) || force));
+if (needsKey && !KEY) {
+  console.error('ELEVENLABS_API_KEY is not set (env or .env). Aborting.');
+  process.exit(1);
+}
+
 for (const entry of SFX) {
   const dest = path.join(sfxDir, `${entry.key}.mp3`);
-  if (existsSync(dest) && !force) { skipped++; continue; }
+  if (entry.custom) {
+    skipped++;
+    continue;
+  } // custom recording, never regenerate via API
+  if (existsSync(dest) && !force) {
+    skipped++;
+    continue;
+  }
   process.stdout.write(`sfx  ${entry.key} (${entry.duration}s${entry.loop ? ', loop' : ''})… `);
   try {
     const mp3 = await generate(entry);
@@ -94,7 +109,11 @@ for (const entry of SFX) {
     entries[entry.key] = { url: `/audio/sfx/${entry.key}.mp3`, loop: !!entry.loop };
   }
 }
-const sorted = Object.fromEntries(Object.keys(entries).sort().map((k) => [k, entries[k]]));
+const sorted = Object.fromEntries(
+  Object.keys(entries)
+    .sort()
+    .map((k) => [k, entries[k]]),
+);
 mkdirSync(path.dirname(manifestPath), { recursive: true });
 writeFileSync(
   manifestPath,
@@ -108,6 +127,10 @@ writeFileSync(
   ].join('\n'),
 );
 
-console.log(`\nDone: ${made} generated, ${skipped} skipped, ${Object.keys(sorted).length}/${SFX.length} clips on disk.`);
-console.log(`Billed ~${seconds.toFixed(1)} seconds of audio this run. Manifest: ${path.relative(root, manifestPath)}`);
+console.log(
+  `\nDone: ${made} generated, ${skipped} skipped, ${Object.keys(sorted).length}/${SFX.length} clips on disk.`,
+);
+console.log(
+  `Billed ~${seconds.toFixed(1)} seconds of audio this run. Manifest: ${path.relative(root, manifestPath)}`,
+);
 if (failed.length) console.log(`Failed (${failed.length}): ${failed.join(', ')}`);
