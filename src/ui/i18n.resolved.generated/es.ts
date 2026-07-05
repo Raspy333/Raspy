@@ -1175,10 +1175,10 @@ export const es: EnTranslations = {
       "lastSeenNever": "nunca"
     },
     "gathering": {
-      "title": "Gathering",
-      "mining": "Mining",
-      "logging": "Logging",
-      "herbalism": "Herbalism"
+      "title": "Recolección",
+      "mining": "Minería",
+      "logging": "Tala",
+      "herbalism": "Herboristería"
     }
   },
   "guide": {
