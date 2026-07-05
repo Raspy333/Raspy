@@ -736,6 +736,32 @@ export const zh_CN: EnTranslations = {
       "summaryMaster": "拾取设置：队长分配，分配者{name}，品质门槛{threshold}。",
       "summaryGroup": "拾取设置：小队拾取。"
     },
+    "corpseHarvest": {
+      "title": "采集",
+      "harvestButton": "采集",
+      "concentrateHint": "选择的部位越少，每个部位的品质越高。",
+      "alreadyHarvested": "这具尸体已经被采集过了。",
+      "componentAria": "采集{component}",
+      "components": {
+        "hide": "兽皮",
+        "fang": "尖牙",
+        "silk": "丝线",
+        "venomSac": "毒囊",
+        "gills": "鱼鳃",
+        "claw": "爪",
+        "horn": "角",
+        "tusk": "獠牙"
+      }
+    },
+    "townFocus": {
+      "title": "城镇专注",
+      "hint": "专注点会在每种材料的基础产出上叠加加成。未专注的材料保持基础产出不变。",
+      "budgetLabel": "剩余点数：{remaining} / {budget}",
+      "saveButton": "保存专注",
+      "notInTownHint": "你必须在城镇中才能设置专注。",
+      "increaseAria": "增加对{component}的专注",
+      "decreaseAria": "减少对{component}的专注"
+    },
     "party": {
       "promoteLeader": "提升为队长",
       "inviteUsage": "邀请谁？用法：/invite <名称>。"
