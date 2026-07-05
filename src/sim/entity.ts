@@ -42,6 +42,8 @@ function baseEntity(id: number, pos: Vec3): Entity {
     meleeHaste: 0,
     rangedHaste: 0,
     spellHaste: 0,
+    setProcs: [],
+    procReadyAt: undefined as unknown as Record<string, number>,
     critChance: 0.05,
     critRating: 0,
     hasteRating: 0,
@@ -348,9 +350,14 @@ export function recalcPlayerStats(
   const hasteFrac = setEff.haste + hasteFractionFromRating(e.hasteRating);
   // Haste drives all three channels: faster melee and ranged auto-attack swings
   // AND shorter spell casts/channels.
+  // hasteFrac already folds in the set-bonus haste AND the haste-rating contribution
+  // (see the hasteFrac derivation above), so all three channels use it. The set-proc
+  // wiring from the 4pc system rides alongside.
   e.meleeHaste = hasteFrac;
   e.rangedHaste = hasteFrac;
   e.spellHaste = hasteFrac;
+  e.setProcs = setEff.procs;
+  if (e.setProcs.length > 0 && !e.procReadyAt) e.procReadyAt = {};
   // Crit: ~1% per 20 agi at low level
   e.critChance =
     0.05 +
