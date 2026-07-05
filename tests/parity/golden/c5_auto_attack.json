@@ -14,8 +14,8 @@
     "rangedSwing Wand (mage, arcane, no armor, no dead zone)",
     "stopAutoAttack public entry"
   ],
-  "draws": 524,
-  "drawDigest": "bb89984b",
+  "draws": 526,
+  "drawDigest": "d0721fb9",
   "frames": [
     {
       "tick": 0,
@@ -35,7 +35,7 @@
       "tick": 5,
       "time": 0.25,
       "nextId": 410,
-      "state": "05c9d50e",
+      "state": "cbe41107",
       "events": "41facfe5",
       "rng": {
         "draws": 20,
@@ -46,7 +46,7 @@
       "tick": 10,
       "time": 0.5,
       "nextId": 410,
-      "state": "def33e74",
+      "state": "9b47f585",
       "events": "741638a5",
       "rng": {
         "draws": 20,
@@ -57,7 +57,7 @@
       "tick": 15,
       "time": 0.75,
       "nextId": 410,
-      "state": "627ef172",
+      "state": "51ed65e7",
       "events": "a851c364",
       "rng": {
         "draws": 23,
@@ -68,8 +68,8 @@
       "tick": 20,
       "time": 1,
       "nextId": 410,
-      "state": "6fadef55",
-      "events": "bbf1bb5a",
+      "state": "a358e943",
+      "events": "8d6697ec",
       "rng": {
         "draws": 26,
         "digest": "708cc4a7"
@@ -79,7 +79,7 @@
       "tick": 25,
       "time": 1.25,
       "nextId": 410,
-      "state": "65c8f938",
+      "state": "103282ae",
       "events": "644418f2",
       "rng": {
         "draws": 26,
@@ -90,7 +90,7 @@
       "tick": 30,
       "time": 1.5,
       "nextId": 410,
-      "state": "bd35c79f",
+      "state": "1d8b9b29",
       "events": "741638a5",
       "rng": {
         "draws": 26,
@@ -101,7 +101,7 @@
       "tick": 35,
       "time": 1.75,
       "nextId": 410,
-      "state": "7e1db5d3",
+      "state": "75333421",
       "events": "644418f2",
       "rng": {
         "draws": 26,
@@ -112,7 +112,7 @@
       "tick": 40,
       "time": 2,
       "nextId": 410,
-      "state": "1a2d0649",
+      "state": "28540ba5",
       "events": "8cd2311b",
       "rng": {
         "draws": 27,
@@ -123,8 +123,8 @@
       "tick": 45,
       "time": 2.25,
       "nextId": 410,
-      "state": "59e10844",
-      "events": "cafc3360",
+      "state": "a8b58024",
+      "events": "039b99cb",
       "rng": {
         "draws": 68,
         "digest": "4e54af34"
@@ -134,8 +134,8 @@
       "tick": 50,
       "time": 2.5,
       "nextId": 410,
-      "state": "5541fd28",
-      "events": "f151c0ac",
+      "state": "9158ad56",
+      "events": "1b4d63d3",
       "rng": {
         "draws": 93,
         "digest": "e53395e6"
@@ -145,7 +145,7 @@
       "tick": 55,
       "time": 2.75,
       "nextId": 410,
-      "state": "75a3f8d4",
+      "state": "3814b007",
       "events": "644418f2",
       "rng": {
         "draws": 105,
@@ -156,8 +156,8 @@
       "tick": 60,
       "time": 3,
       "nextId": 410,
-      "state": "fc7302d5",
-      "events": "2ae14ca7",
+      "state": "56d65162",
+      "events": "d3ee8cc2",
       "rng": {
         "draws": 129,
         "digest": "ae076555"
@@ -167,7 +167,7 @@
       "tick": 65,
       "time": 3.25,
       "nextId": 410,
-      "state": "ee3c1435",
+      "state": "b4130e98",
       "events": "644418f2",
       "rng": {
         "draws": 151,
@@ -178,7 +178,7 @@
       "tick": 70,
       "time": 3.5,
       "nextId": 410,
-      "state": "97a4125f",
+      "state": "9c4a0e2d",
       "events": "741638a5",
       "rng": {
         "draws": 173,
@@ -189,7 +189,7 @@
       "tick": 75,
       "time": 3.75,
       "nextId": 410,
-      "state": "b790af8d",
+      "state": "6ca9eb64",
       "events": "c11fc865",
       "rng": {
         "draws": 198,
@@ -200,51 +200,51 @@
       "tick": 80,
       "time": 4,
       "nextId": 410,
-      "state": "eef9107e",
+      "state": "e09b8d39",
       "events": "741638a5",
       "rng": {
-        "draws": 216,
-        "digest": "fc5370cf"
+        "draws": 217,
+        "digest": "8d7027e9"
       }
     },
     {
       "tick": 85,
       "time": 4.25,
       "nextId": 410,
-      "state": "b8851154",
-      "events": "0d5a01d5",
+      "state": "292912ad",
+      "events": "d15147a7",
       "rng": {
-        "draws": 256,
-        "digest": "caa0beb3"
+        "draws": 255,
+        "digest": "706898a9"
       }
     },
     {
       "tick": 90,
       "time": 4.5,
       "nextId": 410,
-      "state": "88535059",
-      "events": "a6334c0b",
+      "state": "d40a23a6",
+      "events": "821e0927",
       "rng": {
-        "draws": 285,
-        "digest": "eb174aa4"
+        "draws": 286,
+        "digest": "4be21118"
       }
     },
     {
       "tick": 95,
       "time": 4.75,
       "nextId": 410,
-      "state": "01ccc0ad",
-      "events": "e0d53673",
+      "state": "c4fb809c",
+      "events": "644418f2",
       "rng": {
-        "draws": 315,
-        "digest": "ccf6ee96"
+        "draws": 316,
+        "digest": "dd059d76"
       }
     },
     {
       "tick": 100,
       "time": 5,
       "nextId": 410,
-      "state": "e11e0085",
+      "state": "e87aff37",
       "events": "741638a5",
       "rng": {
         "draws": 341,
@@ -255,19 +255,19 @@
       "tick": 105,
       "time": 5.25,
       "nextId": 410,
-      "state": "c1f8d3bb",
-      "events": "644418f2",
+      "state": "f152cb98",
+      "events": "4eab644a",
       "rng": {
-        "draws": 374,
-        "digest": "1ef810ee"
+        "draws": 376,
+        "digest": "242f6ca3"
       }
     },
     {
       "tick": 110,
       "time": 5.5,
       "nextId": 410,
-      "state": "ca0b72fa",
-      "events": "47ebe52d",
+      "state": "dbdf0c40",
+      "events": "035da888",
       "rng": {
         "draws": 399,
         "digest": "d3aca4ad"
@@ -277,33 +277,33 @@
       "tick": 115,
       "time": 5.75,
       "nextId": 410,
-      "state": "c6c155c0",
+      "state": "2af8e81f",
       "events": "644418f2",
       "rng": {
-        "draws": 419,
-        "digest": "193892c1"
+        "draws": 423,
+        "digest": "56f3decf"
       }
     },
     {
       "tick": 120,
       "time": 6,
       "nextId": 410,
-      "state": "f07a07b1",
-      "events": "31ce185e",
+      "state": "6fc2140f",
+      "events": "d3e734f4",
       "rng": {
-        "draws": 478,
-        "digest": "852cf2d5"
+        "draws": 484,
+        "digest": "c031095f"
       }
     },
     {
       "tick": 120,
       "time": 6,
       "nextId": 410,
-      "state": "f07a07b1",
+      "state": "6fc2140f",
       "events": "741638a5",
       "rng": {
-        "draws": 478,
-        "digest": "852cf2d5"
+        "draws": 484,
+        "digest": "c031095f"
       },
       "label": "swings",
       "players": [
@@ -320,8 +320,8 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 149,
-            "damageTaken": 17
+            "damageDealt": 150,
+            "damageTaken": 22
           },
           "craftSkills": {},
           "delveClears": {},
@@ -360,7 +360,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 59,
-            "damageTaken": 14
+            "damageTaken": 7
           },
           "craftSkills": {},
           "delveClears": {},
@@ -398,8 +398,8 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 54,
-            "damageTaken": 27
+            "damageDealt": 52,
+            "damageTaken": 26
           },
           "craftSkills": {},
           "delveClears": {},
@@ -441,7 +441,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 86
+            "damageDealt": 68
           },
           "craftSkills": {},
           "delveClears": {},
@@ -483,7 +483,7 @@
           "cls": "mage",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 21
+            "damageDealt": 19
           },
           "craftSkills": {},
           "delveClears": {},
@@ -518,14 +518,14 @@
           "aiState": "idle",
           "attackPower": 102,
           "autoAttack": true,
-          "combatTimer": 2,
+          "combatTimer": 1.55,
           "comboUntil": -1,
           "critChance": 0.067,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.067,
           "fallStartY": -1.553351,
           "fiveSecondRule": 105,
-          "hp": 79983,
+          "hp": 79978,
           "id": 400,
           "inCombat": true,
           "kind": "player",
@@ -580,7 +580,7 @@
           "dodgeChance": 0.0835,
           "fallStartY": -3.203049,
           "fiveSecondRule": 105,
-          "hp": 79986,
+          "hp": 79993,
           "id": 401,
           "inCombat": true,
           "kind": "player",
@@ -641,7 +641,7 @@
           "dodgeChance": 0.0835,
           "fallStartY": -3.063027,
           "fiveSecondRule": 6,
-          "hp": 79973,
+          "hp": 79974,
           "id": 402,
           "inCombat": true,
           "kind": "player",
@@ -688,7 +688,7 @@
           "aiState": "idle",
           "attackPower": 95,
           "autoAttack": true,
-          "combatTimer": 0.7,
+          "combatTimer": 0.85,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
@@ -730,7 +730,7 @@
             "sta": 47,
             "str": 28
           },
-          "swingTimer": 0.95,
+          "swingTimer": 0.65,
           "targetId": 408,
           "templateId": "hunter",
           "weapon": {
@@ -796,7 +796,7 @@
         {
           "aggroTargetId": 400,
           "aiState": "attack",
-          "combatTimer": 2,
+          "combatTimer": 1.55,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -805,7 +805,7 @@
           "fallStartY": -1.689975,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499851,
+          "hp": 499850,
           "id": 405,
           "inCombat": true,
           "kind": "mob",
@@ -841,7 +841,7 @@
           "threat": [
             [
               400,
-              328
+              329
             ]
           ],
           "weapon": {
@@ -919,7 +919,7 @@
           "fallStartY": -3.078543,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499946,
+          "hp": 499948,
           "id": 407,
           "inCombat": true,
           "kind": "mob",
@@ -952,7 +952,7 @@
           "threat": [
             [
               402,
-              56
+              54
             ]
           ],
           "weapon": {
@@ -964,7 +964,7 @@
         {
           "aggroTargetId": 403,
           "aiState": "chase",
-          "combatTimer": 0.7,
+          "combatTimer": 0.85,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -973,14 +973,14 @@
           "fallStartY": 2.785314,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499914,
+          "hp": 499932,
           "id": 408,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
             "x": 30,
-            "y": 2.428731,
-            "z": -27.4
+            "y": 2.604337,
+            "z": -26.2
           },
           "level": 8,
           "lootFfaTimer": "Infinity",
@@ -1008,7 +1008,7 @@
           "threat": [
             [
               403,
-              87
+              69
             ]
           ],
           "wanderTarget": {
@@ -1035,7 +1035,7 @@
           "fallStartY": 2.551396,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499979,
+          "hp": 499981,
           "id": 409,
           "inCombat": true,
           "kind": "mob",
@@ -1070,7 +1070,7 @@
           "threat": [
             [
               404,
-              22
+              20
             ]
           ],
           "wanderTarget": {
@@ -1091,22 +1091,22 @@
       "tick": 125,
       "time": 6.25,
       "nextId": 410,
-      "state": "1b847ebf",
-      "events": "c4397681",
+      "state": "fbe89045",
+      "events": "94d42e2f",
       "rng": {
-        "draws": 516,
-        "digest": "e781610a"
+        "draws": 520,
+        "digest": "503b6fff"
       }
     },
     {
       "tick": 126,
       "time": 6.3,
       "nextId": 410,
-      "state": "41b982e3",
+      "state": "18245c75",
       "events": "741638a5",
       "rng": {
-        "draws": 524,
-        "digest": "bb89984b"
+        "draws": 526,
+        "digest": "d0721fb9"
       },
       "label": "after-stop",
       "players": [
@@ -1123,8 +1123,8 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 200,
-            "damageTaken": 19
+            "damageDealt": 251,
+            "damageTaken": 24
           },
           "craftSkills": {},
           "delveClears": {},
@@ -1163,7 +1163,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 59,
-            "damageTaken": 14
+            "damageTaken": 16
           },
           "craftSkills": {},
           "delveClears": {},
@@ -1201,7 +1201,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 54,
+            "damageDealt": 52,
             "damageTaken": 34
           },
           "craftSkills": {},
@@ -1244,7 +1244,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 86
+            "damageDealt": 68
           },
           "craftSkills": {},
           "delveClears": {},
@@ -1286,7 +1286,7 @@
           "cls": "mage",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 21
+            "damageDealt": 19
           },
           "craftSkills": {},
           "delveClears": {},
@@ -1328,7 +1328,7 @@
           "dodgeChance": 0.067,
           "fallStartY": -1.553351,
           "fiveSecondRule": 105.3,
-          "hp": 79981,
+          "hp": 79976,
           "id": 400,
           "inCombat": true,
           "kind": "player",
@@ -1374,14 +1374,14 @@
         {
           "aiState": "idle",
           "attackPower": 98,
-          "combatTimer": 0.9,
+          "combatTimer": 0.25,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.0835,
           "fallStartY": -3.203049,
           "fiveSecondRule": 105.3,
-          "hp": 79986,
+          "hp": 79984,
           "id": 401,
           "inCombat": true,
           "kind": "player",
@@ -1483,7 +1483,7 @@
           "aiState": "idle",
           "attackPower": 95,
           "autoAttack": true,
-          "combatTimer": 1,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
@@ -1525,7 +1525,7 @@
             "sta": 47,
             "str": 28
           },
-          "swingTimer": 0.65,
+          "swingTimer": 0.35,
           "targetId": 408,
           "templateId": "hunter",
           "weapon": {
@@ -1600,7 +1600,7 @@
           "fallStartY": -1.689975,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499800,
+          "hp": 499749,
           "id": 405,
           "inCombat": true,
           "kind": "mob",
@@ -1636,7 +1636,7 @@
           "threat": [
             [
               400,
-              438
+              489
             ]
           ],
           "weapon": {
@@ -1648,7 +1648,7 @@
         {
           "aggroTargetId": 401,
           "aiState": "attack",
-          "combatTimer": 0.9,
+          "combatTimer": 0.25,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -1714,7 +1714,7 @@
           "fallStartY": -3.078543,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499946,
+          "hp": 499948,
           "id": 407,
           "inCombat": true,
           "kind": "mob",
@@ -1747,7 +1747,7 @@
           "threat": [
             [
               402,
-              56
+              54
             ]
           ],
           "weapon": {
@@ -1759,7 +1759,7 @@
         {
           "aggroTargetId": 403,
           "aiState": "chase",
-          "combatTimer": 1,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -1768,14 +1768,14 @@
           "fallStartY": 2.785314,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499914,
+          "hp": 499932,
           "id": 408,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
             "x": 30,
-            "y": 2.428731,
-            "z": -27.4
+            "y": 2.604337,
+            "z": -26.2
           },
           "level": 8,
           "lootFfaTimer": "Infinity",
@@ -1803,7 +1803,7 @@
           "threat": [
             [
               403,
-              87
+              69
             ]
           ],
           "wanderTarget": {
@@ -1830,7 +1830,7 @@
           "fallStartY": 2.551396,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499979,
+          "hp": 499981,
           "id": 409,
           "inCombat": true,
           "kind": "mob",
@@ -1865,7 +1865,7 @@
           "threat": [
             [
               404,
-              22
+              20
             ]
           ],
           "wanderTarget": {
@@ -1886,11 +1886,11 @@
       "tick": 126,
       "time": 6.3,
       "nextId": 410,
-      "state": "41b982e3",
+      "state": "18245c75",
       "events": "741638a5",
       "rng": {
-        "draws": 524,
-        "digest": "bb89984b"
+        "draws": 526,
+        "digest": "d0721fb9"
       },
       "label": "final",
       "players": [
@@ -1907,8 +1907,8 @@
           "cls": "warrior",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 200,
-            "damageTaken": 19
+            "damageDealt": 251,
+            "damageTaken": 24
           },
           "craftSkills": {},
           "delveClears": {},
@@ -1947,7 +1947,7 @@
           "companionUpgrades": {},
           "counters": {
             "damageDealt": 59,
-            "damageTaken": 14
+            "damageTaken": 16
           },
           "craftSkills": {},
           "delveClears": {},
@@ -1985,7 +1985,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 54,
+            "damageDealt": 52,
             "damageTaken": 34
           },
           "craftSkills": {},
@@ -2028,7 +2028,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 86
+            "damageDealt": 68
           },
           "craftSkills": {},
           "delveClears": {},
@@ -2070,7 +2070,7 @@
           "cls": "mage",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 21
+            "damageDealt": 19
           },
           "craftSkills": {},
           "delveClears": {},
@@ -2112,7 +2112,7 @@
           "dodgeChance": 0.067,
           "fallStartY": -1.553351,
           "fiveSecondRule": 105.3,
-          "hp": 79981,
+          "hp": 79976,
           "id": 400,
           "inCombat": true,
           "kind": "player",
@@ -2158,14 +2158,14 @@
         {
           "aiState": "idle",
           "attackPower": 98,
-          "combatTimer": 0.9,
+          "combatTimer": 0.25,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
           "dodgeChance": 0.0835,
           "fallStartY": -3.203049,
           "fiveSecondRule": 105.3,
-          "hp": 79986,
+          "hp": 79984,
           "id": 401,
           "inCombat": true,
           "kind": "player",
@@ -2267,7 +2267,7 @@
           "aiState": "idle",
           "attackPower": 95,
           "autoAttack": true,
-          "combatTimer": 1,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "critChance": 0.0835,
           "detonateTimer": "Infinity",
@@ -2309,7 +2309,7 @@
             "sta": 47,
             "str": 28
           },
-          "swingTimer": 0.65,
+          "swingTimer": 0.35,
           "targetId": 408,
           "templateId": "hunter",
           "weapon": {
@@ -2384,7 +2384,7 @@
           "fallStartY": -1.689975,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499800,
+          "hp": 499749,
           "id": 405,
           "inCombat": true,
           "kind": "mob",
@@ -2420,7 +2420,7 @@
           "threat": [
             [
               400,
-              438
+              489
             ]
           ],
           "weapon": {
@@ -2432,7 +2432,7 @@
         {
           "aggroTargetId": 401,
           "aiState": "attack",
-          "combatTimer": 0.9,
+          "combatTimer": 0.25,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -2498,7 +2498,7 @@
           "fallStartY": -3.078543,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499946,
+          "hp": 499948,
           "id": 407,
           "inCombat": true,
           "kind": "mob",
@@ -2531,7 +2531,7 @@
           "threat": [
             [
               402,
-              56
+              54
             ]
           ],
           "weapon": {
@@ -2543,7 +2543,7 @@
         {
           "aggroTargetId": 403,
           "aiState": "chase",
-          "combatTimer": 1,
+          "combatTimer": 1.15,
           "comboUntil": -1,
           "critChance": 0.05,
           "detonateTimer": "Infinity",
@@ -2552,14 +2552,14 @@
           "fallStartY": 2.785314,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499914,
+          "hp": 499932,
           "id": 408,
           "inCombat": true,
           "kind": "mob",
           "leashAnchor": {
             "x": 30,
-            "y": 2.428731,
-            "z": -27.4
+            "y": 2.604337,
+            "z": -26.2
           },
           "level": 8,
           "lootFfaTimer": "Infinity",
@@ -2587,7 +2587,7 @@
           "threat": [
             [
               403,
-              87
+              69
             ]
           ],
           "wanderTarget": {
@@ -2614,7 +2614,7 @@
           "fallStartY": 2.551396,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 499979,
+          "hp": 499981,
           "id": 409,
           "inCombat": true,
           "kind": "mob",
@@ -2649,7 +2649,7 @@
           "threat": [
             [
               404,
-              22
+              20
             ]
           ],
           "wanderTarget": {

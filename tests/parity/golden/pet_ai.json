@@ -124,8 +124,8 @@
       "tick": 20,
       "time": 1,
       "nextId": 405,
-      "state": "d8c4e39b",
-      "events": "934af100",
+      "state": "3c1850f3",
+      "events": "1cf9ced6",
       "rng": {
         "draws": 14,
         "digest": "547eb3f4"
@@ -135,7 +135,7 @@
       "tick": 40,
       "time": 2,
       "nextId": 405,
-      "state": "e0cd1296",
+      "state": "81a0a234",
       "events": "741638a5",
       "rng": {
         "draws": 14,
@@ -146,7 +146,7 @@
       "tick": 60,
       "time": 3,
       "nextId": 405,
-      "state": "5c307898",
+      "state": "2697d08c",
       "events": "f379bd29",
       "rng": {
         "draws": 107,
@@ -157,7 +157,7 @@
       "tick": 80,
       "time": 4,
       "nextId": 405,
-      "state": "f03ef431",
+      "state": "d82f4701",
       "events": "741638a5",
       "rng": {
         "draws": 186,
@@ -168,7 +168,7 @@
       "tick": 100,
       "time": 5,
       "nextId": 405,
-      "state": "cfd8a8a1",
+      "state": "316a2c82",
       "events": "63dfb14d",
       "rng": {
         "draws": 307,
@@ -179,7 +179,7 @@
       "tick": 120,
       "time": 6,
       "nextId": 405,
-      "state": "90a6bf60",
+      "state": "beba1297",
       "events": "741638a5",
       "rng": {
         "draws": 418,
@@ -190,7 +190,7 @@
       "tick": 120,
       "time": 6,
       "nextId": 405,
-      "state": "b6d13ad8",
+      "state": "39b6fab3",
       "events": "741638a5",
       "rng": {
         "draws": 418,
@@ -212,7 +212,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 26
+            "damageDealt": 20
           },
           "craftSkills": {},
           "delveClears": {},
@@ -462,7 +462,7 @@
           "fiveSecondRule": 99,
           "forcedTargetTimer": -0.05,
           "hostile": true,
-          "hp": 49940,
+          "hp": 49946,
           "id": 404,
           "inCombat": true,
           "kind": "mob",
@@ -499,11 +499,11 @@
           "threat": [
             [
               400,
-              26
+              20
             ],
             [
               403,
-              60
+              54
             ]
           ],
           "weapon": {
@@ -518,7 +518,7 @@
       "tick": 140,
       "time": 7,
       "nextId": 405,
-      "state": "07e5a5c1",
+      "state": "a534aa9d",
       "events": "741638a5",
       "rng": {
         "draws": 518,
@@ -529,7 +529,7 @@
       "tick": 160,
       "time": 8,
       "nextId": 405,
-      "state": "647a28bd",
+      "state": "984b16dd",
       "events": "741638a5",
       "rng": {
         "draws": 637,
@@ -540,7 +540,7 @@
       "tick": 180,
       "time": 9,
       "nextId": 405,
-      "state": "00495b18",
+      "state": "28e1d960",
       "events": "741638a5",
       "rng": {
         "draws": 777,
@@ -551,7 +551,7 @@
       "tick": 180,
       "time": 9,
       "nextId": 405,
-      "state": "00495b18",
+      "state": "28e1d960",
       "events": "741638a5",
       "rng": {
         "draws": 777,
@@ -573,7 +573,7 @@
           "cls": "hunter",
           "companionUpgrades": {},
           "counters": {
-            "damageDealt": 26
+            "damageDealt": 20
           },
           "craftSkills": {},
           "delveClears": {},
@@ -810,7 +810,7 @@
           "fallStartY": 54.397438,
           "fiveSecondRule": 99,
           "hostile": true,
-          "hp": 49940,
+          "hp": 49946,
           "id": 404,
           "inCombat": true,
           "kind": "mob",
