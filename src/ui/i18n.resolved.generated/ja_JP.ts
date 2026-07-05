@@ -1032,6 +1032,18 @@ export const ja_JP: EnTranslations = {
         }
       }
     },
+    "crafting": {
+      "title": "製作",
+      "close": "製作を閉じる",
+      "craft": "製作",
+      "reagentsNeeded": "必要素材:",
+      "reagentLine": "{name} x{have}/{required}",
+      "empty": "既知のレシピはありません。",
+      "resultAria": "{name}を製作",
+      "craftedToast": "製作しました:{name}",
+      "insufficientMaterials": "材料が不足しています。",
+      "unknownRecipe": "そのレシピは存在しません。"
+    },
     "devBadge": {
       "title": "開発者",
       "tiers": {
@@ -5654,6 +5666,42 @@ export const ja_JP: EnTranslations = {
       },
       "silverleaf_sickle": {
         "name": "銀葉の鎌"
+      },
+      "thorium_mining_pick": {
+        "name": "トリウムの採掘ピック"
+      },
+      "arcanite_mining_pick": {
+        "name": "アーケナイトの採掘ピック"
+      },
+      "ashwood_axe": {
+        "name": "タモ材の斧"
+      },
+      "elderwood_axe": {
+        "name": "古木の斧"
+      },
+      "goldleaf_sickle": {
+        "name": "金葉の鎌"
+      },
+      "sunpetal_sickle": {
+        "name": "陽花弁の鎌"
+      },
+      "thorium_ore": {
+        "name": "トリウム鉱石"
+      },
+      "arcanite_bar": {
+        "name": "アーケナイトの延べ棒"
+      },
+      "ashwood_log": {
+        "name": "アッシュウッドの丸太"
+      },
+      "elderwood_log": {
+        "name": "エルダーウッドの丸太"
+      },
+      "goldleaf_herb": {
+        "name": "ゴールドリーフ草"
+      },
+      "sunpetal_herb": {
+        "name": "サンペタル草"
       },
       "bristleback_maul": {
         "name": "ギャロウグラスの大槌"

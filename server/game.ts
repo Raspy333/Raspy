@@ -2450,6 +2450,9 @@ export class GameServer {
       case 'harvest_node':
         if (typeof msg.node === 'string') sim.harvestNode(msg.node, pid);
         break;
+      case 'craft_item':
+        if (typeof msg.recipe === 'string') sim.craftItem(msg.recipe, pid);
+        break;
       case 'sell_all_junk':
         sim.sellAllJunk(pid);
         break;
@@ -3409,6 +3412,8 @@ export class GameServer {
     maybe('dclears', this.sim.delveClearsFor(anchorSession.pid));
     maybe('delveDaily', this.sim.delveDailyWire(anchorSession.pid));
     // Gathering profession proficiency (Mining/Logging/Herbalism), a small
+    // per-player map, so kept per-tick like the other small maps above.
+    maybe('gprof', this.sim.gatheringProficiencyFor(anchorSession.pid));
     // per-player read, so kept per-tick like the other small maps above. Wire
     // key `prof` and IWorld member `professionsState` are the settled names
     // for the professions facet (#1164, src/sim/professions/CLAUDE.md).

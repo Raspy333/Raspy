@@ -1032,6 +1032,18 @@ export const en_XA: EnTranslations = {
         }
       }
     },
+    "crafting": {
+      "title": "[Çŕáƒţíñĝ]",
+      "close": "[Çļóšé çŕáƒţíñĝ]",
+      "craft": "[Çŕáƒţ]",
+      "reagentsNeeded": "[Ŕéɋúíŕéš:]",
+      "reagentLine": "[{name} ẋ{have}/{required}]",
+      "empty": "[Ñó ŕéçíþéš ķñóŵñ ýéţ.]",
+      "resultAria": "[Çŕáƒţ {name}]",
+      "craftedToast": "[Çŕáƒţéð: {name}]",
+      "insufficientMaterials": "[Ýóú ðó ñóţ ĥáʋé ţĥé ɱáţéŕíáļš ƒóŕ ţĥáţ.]",
+      "unknownRecipe": "[Ţĥáţ ŕéçíþé ðóéš ñóţ éẋíšţ.]"
+    },
     "devBadge": {
       "title": "[Ðéʋéļóþéŕ]",
       "tiers": {
@@ -5654,6 +5666,42 @@ export const en_XA: EnTranslations = {
       },
       "silverleaf_sickle": {
         "name": "[Šíļʋéŕļéáƒ Šíçķļé]"
+      },
+      "thorium_mining_pick": {
+        "name": "[Ţĥóŕíúɱ Ɱíñíñĝ Þíçķ]"
+      },
+      "arcanite_mining_pick": {
+        "name": "[Áŕçáñíţé Ɱíñíñĝ Þíçķ]"
+      },
+      "ashwood_axe": {
+        "name": "[Ášĥŵóóð Áẋé]"
+      },
+      "elderwood_axe": {
+        "name": "[Éļðéŕŵóóð Áẋé]"
+      },
+      "goldleaf_sickle": {
+        "name": "[Ĝóļðļéáƒ Šíçķļé]"
+      },
+      "sunpetal_sickle": {
+        "name": "[Šúñþéţáļ Šíçķļé]"
+      },
+      "thorium_ore": {
+        "name": "[Ţĥóŕíúɱ Óŕé]"
+      },
+      "arcanite_bar": {
+        "name": "[Áŕçáñíţé Ɓáŕ]"
+      },
+      "ashwood_log": {
+        "name": "[Ášĥŵóóð Ļóĝ]"
+      },
+      "elderwood_log": {
+        "name": "[Éļðéŕŵóóð Ļóĝ]"
+      },
+      "goldleaf_herb": {
+        "name": "[Ĝóļðļéáƒ Ĥéŕƀ]"
+      },
+      "sunpetal_herb": {
+        "name": "[Šúñþéţáļ Ĥéŕƀ]"
       },
       "bristleback_maul": {
         "name": "[Ĝáļļóŵĝļášš Ĥáɱɱéŕ]"
