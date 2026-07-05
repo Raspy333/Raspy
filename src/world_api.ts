@@ -9,7 +9,7 @@
 // keep resolving to THIS file, never the sibling directory.
 //
 // ---------------------------------------------------------------------------
-// FACET MAP: the 22 domain facets (each IWorld member assigned exactly once; 169
+// FACET MAP: the 23 domain facets (each IWorld member assigned exactly once; 173
 // total). One interface per file under ./world_api/; aux types travel with their
 // facet. The authoritative member-per-facet split is the W0c parity test.
 //
@@ -36,14 +36,15 @@
 //   daily_rewards.ts    IWorldDailyRewards   daily WOC-holder rewards
 //   telemetry.ts        IWorldTelemetry      fire-and-forget metrics sink
 //   professions.ts      IWorldProfessions    skill/craft/recipe/node read surface (#1164; node
-//                                            harvest read + action landed in #1121)
+//                                            harvest read + action landed in #1121; recipe
+//                                            content + basic crafting action landed in #1127)
 //
 // THREE GATES pin this seam (run before any facet edit):
 //   tests/snapshots.test.ts        (W0a)  selfWireJson <-> applySnapshot round-trip;
 //                                          ALL_DELTA_KEYS (25) + TERSE_TO_IWORLD mapping.
 //   tests/command_schema.test.ts   (W0b)  COMMAND_NAMES universe; ClientWorld send-set
 //                                          subset-of dispatch-set; DISPATCH_ONLY (7).
-//   tests/world_api_parity.test.ts (W0c)  IWORLD_MEMBERS (169) present + same-kind on
+//   tests/world_api_parity.test.ts (W0c)  IWORLD_MEMBERS (173) present + same-kind on
 //                                          Sim + ClientWorld; aggregate == disjoint
 //                                          union of the 22 facets.
 // ---------------------------------------------------------------------------
@@ -114,7 +115,7 @@ export type { RaidLockout } from './world_api/dungeons';
 export type { MailInfo, MailKindView, MailMessageView } from './world_api/mail';
 export type { MarketInfo, MarketListingView } from './world_api/market';
 export type { PartyInfo, PartyMemberAura, PartyMemberInfo } from './world_api/party';
-export type { PlayerProfessionsView } from './world_api/professions';
+export type { CraftResultView, PlayerProfessionsView, RecipeDef } from './world_api/professions';
 export type {
   DevLeaderboardEntry,
   GuildLeaderboardEntry,
@@ -208,6 +209,7 @@ export const COMMAND_NAMES = [
   'buyback',
   'sell_all_junk',
   'harvest_node',
+  'craft_item',
   'change_skin',
   'unequip_mech_chroma',
   'claim_event_skin',
