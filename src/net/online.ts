@@ -936,7 +936,9 @@ export class ClientWorld implements IWorld {
   // issue lands the sim-side state + persistence only, so online play sees the
   // all-zero default until the wheel/mass-conservation follow-up wires a self-snap
   // field the way `dmarks`/`dcomp` do for delveMarks/companionUpgrades above.
-  craftSkills: Record<string, number> = emptyCraftSkills();  gatheringProficiency: Record<string, number> = {};  // Per-delve clears (key `${delveId}:${tierId}`), mirrored from the self-wire so
+  craftSkills: Record<string, number> = emptyCraftSkills();
+  gatheringProficiency: Record<string, number> = {};
+  // Per-delve clears (key `${delveId}:${tierId}`), mirrored from the self-wire so
   // delveShopOffers can resolve the shop lock badge client-side.
   delveClears: Record<string, number> = {};
   delveDaily: DelveDailyInfo = { date: '', firstClearXp: [], markClears: 0 };
