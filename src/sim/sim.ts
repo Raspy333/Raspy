@@ -835,7 +835,6 @@ export interface CharacterState {
   unlockedMilestones?: string[];
   // Rested XP pool. Optional so pre-rested-XP saves load cleanly (defaults to 0).
   restedXp?: number;
-  // Gathering profession proficiency (JSONB; optional so pre-professions saves
   // load cleanly, defaulting every profession to 0). Key is `professions`
   // (not `gatheringProficiency`), reserved by the settled professions
   // contract (src/sim/professions/CLAUDE.md, #1164) parallel to the existing
